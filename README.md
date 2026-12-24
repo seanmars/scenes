@@ -52,17 +52,15 @@ pnpm dev -p 3000
 
 #### 修改貼圖
 
-先刪除該材質的舊檔, 再重新打包. 以 `marble_white` 為例:
+重新打包萬神殿的貼圖. 只會處理有變動的材質.
 
 ```bash
-rm assets/cache/textures/marble_white_*.avif
 node tools/pack-textures.mjs ../textures/pbr assets/cache/textures
 ```
 
 城市的貼圖使用另一組路徑:
 
 ```bash
-rm assets/cache/textures-city/stucco_*.avif
 node tools/pack-textures.mjs assets/city/textures assets/cache/textures-city 1024
 ```
 
@@ -96,7 +94,7 @@ node tools/pack-textures.mjs assets/city/textures assets/cache/textures-city 102
    blender -b ../pantheon.blend -P tools/bake_light.py -- --probes assets/cache/gi/probes.npz --city assets/city/city.glb --out assets/cache/gi/bake
    ```
 
-4. 打包所有資產並 build, 約 2 分鐘. 平行步驟失敗時 script 不會停止, 請確認輸出沒有錯誤訊息.
+4. 打包所有資產並 build, 約 2 分鐘. 平行步驟失敗時會顯示 `FAILED` 和失敗的指令, 而且不會繼續 build.
 
    ```bash
    bash tools/pack-all.sh
