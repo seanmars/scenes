@@ -1,16 +1,31 @@
-import { readFile, writeFile, readdir, stat, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { bundle } from './bundle.mjs';
 
 const CACHE = 'assets/cache';
 const [out = 'dist/pantheon.html'] = process.argv.slice(2);
-const exists = (path) => stat(path).then(() => true, () => false);
+const LFS_POINTER = 'version https://git-lfs.github.com/spec/';
+
+async function load(path) {
+  const raw = await readFile(path).catch((error) => {
+    if (error.code !== 'ENOENT') throw error;
+    throw new Error(`missing build asset ${path}: restore it with git, or regenerate it with tools/pack-all.sh`);
+  });
+  if (raw.subarray(0, LFS_POINTER.length).toString() === LFS_POINTER) throw new Error(`${path} is only a Git LFS pointer: run "git lfs install" and "git lfs pull"`);
+  return raw;
+}
 
 async function asset(name, path, compress = true) {
-  const raw = await readFile(path);
+  const raw = await load(path);
   const bytes = compress ? gzipSync(raw, { level: 9 }) : raw;
   return { size: bytes.length, name, html: `<script type="application/x-asset" data-name="${name}" data-gzip="${compress ? 1 : 0}">${bytes.toString('base64')}</script>` };
+}
+
+async function textureAssets(folder) {
+  const names = JSON.parse(await load(`${CACHE}/${folder}/index.json`));
+  const files = names.flatMap((name) => [`${name}_a.avif`, `${name}_s.avif`]);
+  return Promise.all(files.map((file) => asset(`texture/${file}`, `${CACHE}/${folder}/${file}`, false)));
 }
 
 const listed = [
@@ -20,13 +35,9 @@ const listed = [
   ['light.bin', `${CACHE}/light.bin`], ['light.json', `${CACHE}/light.json`],
   ['collision.bin', `${CACHE}/gi/collision.bin`], ['collision-antiquity.bin', `${CACHE}/gi/collision-antiquity.bin`], ['collision.json', `${CACHE}/gi/collision.json`],
 ];
-const jobs = [];
-for (const [name, path] of listed) if (await exists(path)) jobs.push(asset(name, path));
-for (const folder of ['textures', 'textures-city']) {
-  if (!(await exists(`${CACHE}/${folder}`))) continue;
-  for (const file of await readdir(`${CACHE}/${folder}`)) if (file.endsWith('.avif')) jobs.push(asset(`texture/${file}`, `${CACHE}/${folder}/${file}`, false));
-}
-const [script, template, assets] = await Promise.all([bundle('src/main.js'), readFile('src/index.html', 'utf8'), Promise.all(jobs)]);
+const jobs = [...listed.map(([name, path]) => asset(name, path)), textureAssets('textures'), textureAssets('textures-city')];
+const assets = (await Promise.all(jobs)).flat();
+const [script, template] = await Promise.all([bundle('src/main.js'), readFile('src/index.html', 'utf8')]);
 const html = template.replace('<!--ASSETS-->', () => assets.map((a) => a.html).join('\n')).replace('<!--SCRIPT-->', () => script);
 await mkdir(dirname(out), { recursive: true });
 await writeFile(out, html);

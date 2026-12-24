@@ -1,4 +1,13 @@
 node_modules/
 dist/
 shots/
-assets/cache/
+assets/cache/*
+!assets/cache/*.bin
+!assets/cache/*.json
+!assets/cache/textures/
+!assets/cache/textures-city/
+!assets/cache/gi/
+assets/cache/gi/*
+!assets/cache/gi/collision.bin
+!assets/cache/gi/collision.json
+!assets/cache/gi/collision-antiquity.bin
