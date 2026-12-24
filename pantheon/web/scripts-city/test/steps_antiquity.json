@@ -1,0 +1,9 @@
+[
+ {"eval":"window.t.view({cam:[-19,-126,1.7],look:[4,-50,9.5],fov:65,sun:[46,232]})","wait":300,"out":"shots/city_rt_ad_court.png"},
+ {"eval":"window.t.view({cam:[9,-124,1.7],look:[28,-141,6.5],fov:60,sun:[44,215]})","wait":300,"out":"shots/city_rt_ad_corner.png"},
+ {"eval":"window.t.view({cam:[0,-160,1.7],look:[0,-100,4],fov:60,sun:[44,215]})","wait":300,"out":"shots/city_rt_ad_gate_out.png"},
+ {"eval":"window.t.view({cam:[-95,-205,105],look:[0,-50,0],fov:55,sun:[43,235]})","wait":300,"out":"shots/city_rt_ad_aerial.png"},
+ {"eval":"window.t.view({cam:[140,230,95],look:[10,20,5],fov:55,sun:[43,235]})","wait":300,"out":"shots/city_rt_ad_south.png"},
+ {"eval":"window.t.view({cam:[34,-46,1.7],look:[24,-54,5],fov:65,sun:[43,120]})","wait":300,"out":"shots/city_rt_ad_flank.png"},
+ {"eval":"window.t.view({cam:[-37,-40,1.7],look:[-46,40,6],fov:65,sun:[50,120]})","wait":300,"out":"shots/city_rt_ad_saepta.png"}
+]

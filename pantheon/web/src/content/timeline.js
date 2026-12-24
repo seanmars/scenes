@@ -1,0 +1,18 @@
+export const TIMELINE = [
+  { id: 'agrippa', year: -27, label: '約西元前 27 至 25 年', title: '第一座萬神殿', text: '阿格里帕在戰神廣場興建. 近代發掘顯示, 它的位置與朝向大致和今日相同.', uncertain: true, hotspot: 'inscription' },
+  { id: 'fire', year: 80, label: '西元 80 年', title: '大火', text: '提圖斯任內的大火燒及此區. 圖密善隨後修復.', uncertain: false },
+  { id: 'lightning', year: 110, label: '西元 110 年', title: '雷擊焚毀', text: '圖拉真任內, 建築再度燒毀.', uncertain: false },
+  { id: 'start', year: 114, label: '約西元 114 年', title: '現存建築動工', text: '磚戳支持圖拉真末年動工. 舊說為 118 年.', uncertain: true, hotspot: 'brick-stamps' },
+  { id: 'hadrian', year: 126, label: '約西元 126 年', title: '完工', text: '哈德良時期完成. 各家估計在 124 至 128 年之間.', uncertain: true, view: 'front', era: 'antiquity' },
+  { id: 'severan', year: 202, label: '西元 202 年', title: '塞維魯斯整修', text: '塞維魯斯與卡拉卡拉修復建築, 並在額枋刻下兩行小字.', uncertain: false, hotspot: 'inscription' },
+  { id: 'church', year: 609, label: '西元 609 年', title: '祝聖為教堂', text: '波尼法爵四世將它獻給聖母與諸殉道者.', uncertain: false, hotspot: 'church' },
+  { id: 'constans', year: 663, label: '西元 663 年', title: '銅瓦被拆走', text: '君士坦斯二世拆下穹頂銅瓦. 約 735 年改鋪鉛皮.', uncertain: false, hotspot: 'roof' },
+  { id: 'belfry', year: 1270, label: '1270 年', title: '中世紀鐘樓', text: '門廊上方加建一座鐘樓.', uncertain: false, hotspot: 'bell-towers' },
+  { id: 'raphael', year: 1520, label: '1520 年', title: '拉斐爾下葬', text: '建築從此也成為藝術家的墓地.', uncertain: false, hotspot: 'raphael' },
+  { id: 'bronze', year: 1625, label: '1625 年', title: '青銅桁架熔毀', text: '烏爾巴諾八世拆除桁架鑄造火砲, 隨後加建兩座鐘樓.', uncertain: false, hotspot: 'trusses' },
+  { id: 'alexander', year: 1667, label: '1662 至 1667 年', title: '整平廣場與補柱', text: '亞歷山大七世降低廣場地面, 補立東側兩根柱子.', uncertain: false, hotspot: 'east-columns' },
+  { id: 'posi', year: 1756, label: '約 1756 至 1757 年', title: '閣樓層改建', text: '古代彩色石飾面拆除, 換成波西的設計. 另有 1747 年之說.', uncertain: true, hotspot: 'attic' },
+  { id: 'towers', year: 1883, label: '1883 年', title: '鐘樓拆除', text: '義大利統一後, 國王葬入此處, 兩座鐘樓拆除.', uncertain: false, hotspot: 'kings' },
+  { id: 'terenzio', year: 1930, label: '1929 至 1934 年', title: '泰倫齊奧修復', text: '檢查穹頂屋面, 並在室內復原一段古代閣樓層.', uncertain: false, hotspot: 'attic' },
+  { id: 'today', year: 2023, label: '今日', title: '教堂與國家博物館', text: '彌撒照常舉行. 2023 年 7 月起, 參觀需要購票.', uncertain: false, view: 'centre', era: 'today' },
+];

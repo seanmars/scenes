@@ -1,0 +1,36 @@
+YOUR PART: "sky" - atmosphere, volumetric clouds, sun, moon, stars, lightning, rain, snow, birds.
+YOUR FOLDERS: src\sky\ (including src\sky\test\), shots\ (prefix sky_).
+
+INTERFACE (fixed)
+  export class SkySystem {
+    constructor(renderer, { quality })          quality: 'low'|'medium'|'high'|'ultra'
+    update(dt, env, camera)                     renders its lookup tables and the cloud map, time-sliced; must restore renderer state (render target, autoClear, viewport, scissor)
+    background                                  THREE.Mesh, a full-screen triangle at the far plane (depth test LEQUAL, no depth write, frustumCulled false, renderOrder -1000), uses camera matrices only
+    sunColor, moonColor                         THREE.Color, illuminance on a perpendicular surface at the ground after the atmosphere, WITHOUT cloud shadow; reddens and fades to 0 at the horizon
+    sunCloudTransmission                        number 0..1, smoothed average of direct light that passes the clouds
+    lobes                                       array of 6 THREE.Color: average sky radiance (clouds included, sun disc excluded) of the directions +X, -X, +Y (zenith lobe), -Y (ground bounce estimate), +Z, -Z, cosine-weighted per hemisphere
+    fogColor(dir) or horizon colours            THREE.Color helpers for haze: horizonSun, horizonAnti
+    glsl                                        string with: vec3 sampleSky(vec3 dir) -> linear HDR radiance with clouds, without sun disc;  float cloudShadow(vec3 worldPos) -> 0..1 drifting cloud shadows along the main light direction
+    uniforms                                    object of uniforms needed by that glsl; the lead merges it into other shaders. At most 2 samplers.
+    flash                                       number, current lightning intensity (0 most of the time, peaks 1..3), flashDir THREE.Vector3; event callback onThunder(delaySeconds, strength)
+    dispose()
+  }
+  export class Precipitation {
+    constructor({ exposureTexture, exposureBounds, quality })     exposureTexture: R32F top-down height map: world y of the highest surface at (x,z); exposureBounds: Vector4(minX, minZ, sizeX, sizeZ). A drop or flake below that height is hidden, so rain falls through the oculus but not through the dome.
+    group                                       THREE.Group, transparent, rendered by the lead after opaque and TAA, before bloom; no depth write; needs soft depth: read uniform uSceneDepth / uCameraNear / uCameraFar / uResolution
+    update(dt, env, camera, light)              light: { sunColor, sunDir, ambient: THREE.Color, exposureScale }
+  }
+  export class Birds { constructor(); group; update(dt, env, camera) }      a loose flock of swifts circling over the dome on clear evenings and by day, tiny, GPU-animated wings; pigeons are not needed
+  Test page: src/sky/test/sky.js with window.t.set({...}) and window.__ready.
+
+env (plain object, owned by the lead)
+  { time (s, for animation), sunDir, moonDir (unit Vector3, y up), moonPhase 0..1 (illuminated fraction), siderealAngle (rad), latitude (rad, 41.9 north; north is +Z, west is +X),
+    weather: { cloudCover 0..1, cloudDensity 0..1, cloudType 0 stratus..1 cumulus/cumulonimbus, haze 0..1, fog 0..1, rain 0..1, snow 0..1, storm 0..1, wind 0..1, windDir (rad) } }   all values change smoothly
+QUALITY GOALS
+  Atmosphere: Hillaire 2020 style tables (transmittance, multi-scattering, sky view) with ozone; believable gold and blue hour, belt of Venus, aerosol glow round the sun, haze that raises the milky horizon. Night: dark blue, not black; airglow; city glow near the horizon.
+  Clouds: ray-marched with 3D noise that you generate at start on the GPU (Perlin-Worley, 128^3 or 96^3, plus detail), Beer-powder light, silver lining, dual-lobe phase, sun colour from the transmittance table, ambient from the sky, cirrus layer above. Rendered into a hemisphere map
+    (denser near the horizon) a few tiles per frame, double-buffered with cross-fade, so that the cost is constant. No visible tile borders, no banding, no swimming. Must look photographic at sunset. Clear weather still has a few small cumuli and cirrus veils.
+  Overcast, rain, storm, fog and snow skies must look different from each other. Lightning lights clouds from inside and shows a branching bolt now and then.
+  Sun disc with limb darkening (radiance clamped to about 4000 so that bloom works), dimmed by clouds. Moon disc with procedural maria, correct phase lit from the sun direction, earthshine. Stars: a procedural catalogue with realistic magnitude and colour distribution, a subtle Milky Way, slow rotation with siderealAngle round the pole at 41.9 degrees, twinkle, hidden by clouds and daylight.
+  Rain: fast streaks in several depth layers around the camera (wrap-around volume, instanced quads stretched along the velocity, lit by ambient plus back-light from the sun, thin and subtle like in a photograph, not white lines), splashes on exposed ground, curtains of rain in the distance. Snow: soft flakes with turbulence and depth-dependent size. Rain inside the building only below the oculus (camera inside: respawn the volume so that the oculus column gets enough drops).
+BUDGET (RTX 3060, 1080p): sky + clouds 1.6 ms per frame, precipitation 0.6 ms, video memory 60 MB. Start-up below 400 ms.

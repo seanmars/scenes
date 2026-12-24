@@ -1,0 +1,37 @@
+PROJECT: "Pantheon" - a single offline HTML file, a museum-grade interactive three.js tour of the Pantheon in Rome.
+Free camera (WASD, Space, Shift, mouse, wheel zoom), real sun and moon for Rome, day and night, weather, archaeology content. Best possible visual quality.
+Root: D:\workspace\try\scenes\pantheon\web    Lead: main agent (engine, light baking, post-processing, integration). Several agents work in parallel.
+
+THE BUILDING ALREADY EXISTS: ..\pantheon.glb / ..\pantheon.blend. Dimensions: ..\scripts\dims.py. Renders: ..\renders\*.png. Reference photos: ..\ref\*.jpg. Sources: ..\ref\SOURCES.txt.
+Do not change anything of the building.
+
+AXES
+  Blender: metres, +Z up, facade toward -Y, +X to the right in the plan seen from above. Origin: rotunda centre on the interior floor.
+  three.js: (x, y, z) = (blender.x, blender.z, -blender.y). Facade (entrance) toward +Z. y up.
+  Compass, simplified for the plan: +Z(three) = north, +X = west, -X = east, -Z = south. The true axis is 5.5 degrees west of north; the lead applies this to sun and moon directions.
+  Ground of the piazza: y = -0.45. Interior and portico floor: y = 0. Dome top 44.85. Portico front z = +49.6. Building spans x -29..29, z -30..50.
+
+LIGHT UNITS (linear HDR, before auto exposure and AgX tone mapping, both done by the lead)
+  Clear noon sun on a perpendicular surface: illuminance 10 (radiance of a white diffuse surface = 10/pi). Clear noon sky on the horizontal: about 1.6 to 2.
+  Full moon: illuminance 0.03. Moonless night sky on the horizontal: about 0.003. Street lamp pool on the ground: about 0.15 to 0.4.
+
+PIPELINE
+  WebGL2 (three r188 WebGLRenderer), HDR half-float targets, reversed depth is OFF, TAA with jittered projection, GTAO, volumetric light, bloom, auto exposure.
+  Target machine: RTX 3060, 1080p and up, 60 fps for everything together. Your part must stay inside the budget in your section.
+  Everything must work from file:// without any network request. No CDN, no external fonts.
+
+TOOLS (Git Bash, from the root)
+  node tools/page.mjs src/<you>/test/x.js dist/test/x.html      bundles an ES module entry into one html page (non-minified)
+  node tools/shot.mjs dist/test/x.html --eval "window.t.set({hour:18})" --wait 1500 --size 1600x900 --out shots/<you>_x.png
+     headless Chrome on the real GPU; waits for window.__ready === true; prints console messages, page errors and [NETWORK] requests.
+     --steps steps.json takes [{ "eval": "...", "wait": 800, "out": "shots/a.png" }, ...] for many shots in one session. Prefer this.
+  Look at your shots with the Read tool. Judge them like an art director: compare with real photographs you remember, name what looks fake, fix it, repeat.
+  three is in node_modules. Python: `uv run --with numpy --with pillow --with scipy script.py`. Blender 5.2: `blender -b --factory-startup -P script.py -- args`. Do not use the Blender MCP server.
+  Do not add npm packages. three/examples/jsm imports are fine.
+
+RULES
+  Write only inside the folders named in your section. Do not edit files of others; note it in your final report and work around it.
+  Code style: ES modules, short functions, clear names, no comments that explain what code does. UTF-8 without BOM. No extra markdown or report files. No git commits.
+  Do not start other agents. Decide details yourself. Get a complete simple version with the agreed interface running early (the lead integrates it at once), then refine in place without changing the interface.
+  At least four visual rounds. Work until your part is finished, then end with a final report.
+     Report: status, files, how to use, known weaknesses, best shots.
