@@ -1,9 +1,11 @@
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { networkInterfaces } from 'node:os';
+import { parseArgs } from 'node:util';
 import { gzipSync } from 'node:zlib';
 
-const port = Number(process.env.PORT ?? 8080);
+const { values } = parseArgs({ options: { port: { type: 'string', short: 'p', default: process.env.PORT ?? '8080' } } });
+const port = Number(values.port);
 const body = gzipSync(await readFile('dist/pantheon.html'));
 
 const server = createServer((request, response) => {
