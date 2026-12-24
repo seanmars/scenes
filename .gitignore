@@ -5,3 +5,8 @@ __pycache__/
 **/renders/wip/
 *.tmp
 *.log
+.venv/
+.env
+.DS_Store
+Thumbs.db
+desktop.ini
