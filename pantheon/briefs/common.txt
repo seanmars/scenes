@@ -1,0 +1,45 @@
+PROJECT: a detailed, UV-mapped 3D model of the whole Pantheon in Rome (exterior and interior), built by Python scripts in Blender 5.2.
+Root: D:\workspace\try\scenes\pantheon. Several agents work in parallel, each on one part. t142 is the lead and integrates.
+
+READ FIRST
+  scripts\dims.py    all shared dimensions. Never re-decide a number that is there.
+  scripts\kit.py     MeshBuilder (face, grid, polygon, lathe, sweep, wall + Rect/Arch/Circle holes, reveal, box, unit_quad), place, text_mesh, box_uv, polar.
+  scripts\orders.py  columns, pilasters, modillions, moulding profiles. Currently simple stubs; agent "orders" is replacing the bodies. The signatures are fixed, so use them now.
+  scripts\stage.py   named camera views and lighting.   scripts\build.py  the runner.
+  ref\*.jpg          reference photos and measured drawings. Look at the ones named in your section with the Read tool.
+
+YOUR FILE
+  Write only the file(s) named in your section. Do not edit any other file; ask t142 when a shared file blocks you.
+  A part file is scripts\parts\<part>.py with a function build() that creates objects through mb.to_object("<Collection>") and kit.place(...).
+
+RUN (Git Bash, from the root; about 10 to 40 s)
+  blender -b --factory-startup -P scripts/build.py -- --parts <part> --views <v1,v2> --prefix <part> 2>&1 | grep -E 'PART|RENDERED|Error|error|File|line'
+  Custom camera: --cam=x,y,z --look=x,y,z --lens 35 --light ext|int     Extra parts for context: --parts a,b     --clip N cuts away everything nearer than N metres.
+  Images go to renders\wip\. Renders queue on a shared GPU lock, so keep the default resolution and samples. Do not use the Blender MCP server: it belongs to the lead.
+
+CONVENTIONS
+  Metres. +Z up, facade toward -Y, +X right. Azimuth 0 = entrance (-Y), counter-clockwise from above, 90 = +X, 180 = apse.
+  Faces are wound counter-clockwise from the visible side. Every face has UVs in metres (kit does the scaling), no stretching, wood and column grain along the member.
+  Use only the materials listed in kit.FALLBACK. Missing textures show as flat colours; they appear automatically once textures\pbr is filled.
+  Repeated elements share one mesh through kit.place. Model real mouldings and depth, not flat boxes; add small irregular offsets of UVs between separate slabs.
+  No visible gaps, no z-fighting (keep coincident layers at least 4 mm apart), no geometry sticking through a neighbour.
+  build.py prints a check per part: "problems" must be empty. Stay inside your triangle budget (unique triangles).
+  Code style: short functions, clear names, no comments that explain what code does. UTF-8 without BOM. No extra markdown or report files.
+
+SEAMS (who owns what)
+  Rotunda inner wall r = ROTUNDA_R: interior_lower owns z 0 to 12.90, interior_upper owns z 12.90 up to the oculus.
+  Entrance opening |x| <= 4.00: interior_lower and interior_upper leave it open. On the cylinder the arch edge is x^2 + (z-12.90)^2 = 4.00^2. block owns the passage and
+    its barrel vault and trims both to the cylinder y = -sqrt(21.70^2 - x^2).
+  Apse opening |x| <= 4.50: interior_upper cuts x^2 + (z-12.90)^2 = 4.50^2 out of the attic wall and owns both archivolts. interior_lower owns the apse walls and semidome,
+    including the short barrel piece from the plane y = 21.70 to the cylinder.
+  Main interior entablature z 10.60 to 12.90: interior_lower, across the exedra columns, around the inside of the apse, ending cleanly at the entrance jambs; block continues it along the passage walls.
+  Drum outer wall: drum_dome owns azimuth 36.2 to 323.8, plus the terrace, attic ring, step rings and dome over the full 360 degrees. block owns everything with |x| <= 16.65 and y from -35.07 to -22.
+  Portico entablature profile (z 14.15 / 15.15 / 16.20 / 17.25, faces at x = +-16.65 and y = -49.00): portico owns it from the front to y = -35.07, block continues the same profile on its flanks to the drum. Both use orders.portico_entablature_profile().
+  Oculus: interior_upper owns the inner cylinder r = 4.46 up to z 44.85; drum_dome owns everything on top from r = 4.46 outward.
+  Floors at z = 0: portico owns the stylobate, steps and paving for y -49.60 to -28.60. floor owns the rotunda, the exedrae, the apse and the passage up to y = -28.60.
+  Ground at z = -0.45: site.
+
+WORK STYLE
+  Do not start other agents. Work autonomously; decide details yourself from the references. Iterate: build, look at the render with the Read tool, compare with the reference photo, fix. At least three visual rounds.
+  Get a complete simple version running early, so that others can use it as context, then refine.
+  Report only when finished or truly blocked: hc send t142 "<part>: result, unique triangles, known weaknesses, best preview files".

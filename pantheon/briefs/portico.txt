@@ -1,0 +1,10 @@
+PART portico. File: scripts\parts\portico.py, collection "Portico". Budget 180k unique triangles besides orders meshes.
+Reference: ref\facade.jpg, ref\portico_corner.jpg, ref\portico_flank.jpg, ref\elevation_desgodetz_1682.jpg, ref\plan_dehio.jpg.
+- Stylobate with two or three marble steps on the front and sides down to Z_PIAZZA, paving (paving_portico) at z 0.
+- 16 columns: 8 in front in granite_grey (COLUMN_X_FRONT at COLUMN_Y_FRONT), 8 inside in granite_pink (COLUMN_X_INNER at COLUMN_Y_INNER). flutes=0, trim marble_weathered.
+- Entablature on front and flanks with soffit and inner face, modillions and dentils, inscription letters in bronze_patina (kit.text_mesh, a Roman capital font from C:/Windows/Fonts that matches the Trajan style, capital height about 0.70 m, width as in facade.jpg) standing just proud of the frieze.
+  Add the small two-line Severan inscription on the architrave as shallow letters (text in the Desgodetz elevation).
+- Pediment: ashlar tympanum of separate marble blocks with thin joints, set back about 0.5 m, with the scattered square cramp holes; raking cornices with modillions; apex at Z_PEDIMENT_APEX.
+- Inner architraves over the inner columns (x = +-6.90 and +-15.95) from the front to y -35.07, brick walls with arches on top of them up to the roof (see portico_corner.jpg).
+- Open timber roof as today: trusses, purlins, rafters and boards in wood_beam, visible from below. Roof covering: roof_tile, with modelled ridge and eaves edge.
+Views: front, corner, side, portico, portico_roof, inscription, capital.

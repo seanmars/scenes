@@ -1,0 +1,11 @@
+PART interior_lower. File: scripts\parts\interior_lower.py, collection "InteriorLower". Budget 250k unique triangles besides orders meshes.
+Reference: ref\interior_attic.jpg, ref\interior_panorama.jpg, ref\interior_reconstruction.jpg, ref\plan_dehio.jpg, ref\section_plan_elevation_meyers.jpg.
+- Wall r = ROTUNDA_R, z 0 to 12.90, seen from inside, with the six exedrae, the apse and the entrance opening. White marble plinth course about 1.2 m, then incrustation in raised slabs with real joints and thin frames:
+  marble_giallo fields with marble_green and marble_pavonazzetto borders, upper register between the capitals with porphyry_red and marble_green panels and roundels.
+- Exedrae: four trapezoidal (EXEDRA_TRAPEZOID_*), two semicircular (EXEDRA_SEMICIRCULAR_*, EXEDRA_SEMICIRCLE_*), each with two fluted columns (INNER_COLUMN_H, INNER_COLUMN_D, flutes=24; marble_giallo at the trapezoidal ones, marble_pavonazzetto at the semicircular ones, trim marble_white)
+  at EXEDRA_COLUMN_R and +-EXEDRA_COLUMN_OFFSET_ANGLE, fluted corner pilasters on the wall, back wall with three framed niches, marble cladding, ceiling at Z_EXEDRA_CEILING.
+- Main entablature 10.60 to 12.90: white marble architrave, porphyry_red frieze, white cornice with modillions and ornament_cornice strip, top ledge back to the wall plane.
+- Apse: semicircular wall with pilaster strips and panels, entablature running round it, semidome in mosaic_apse, two free-standing fluted columns at (+-APSE_FLANK_COLUMN_X, APSE_FLANK_COLUMN_Y) carrying a projecting piece of entablature. Simple marble altar table and steps.
+- Entrance side: matching pilasters beside the opening.
+- Eight aedicules (AEDICULE_*): podium, two columns (about 5.0 m high; porphyry_red, granite_grey or marble_giallo; flutes 24 only for giallo), entablature, triangular or segmental pediment, framed niche with marble_pavonazzetto back.
+Views: interior, interior_level, exedra, apse, aedicule, interior_entrance.

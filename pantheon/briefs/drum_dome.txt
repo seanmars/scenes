@@ -1,0 +1,11 @@
+PART drum_dome. File: scripts\parts\drum_dome.py, collection "DrumDome". Budget 200k unique triangles.
+Reference: ref\drum.jpg, ref\drum_side.jpg, ref\dome_exterior.jpg, ref\dome_steps_lead.jpg, ref\elevation_desgodetz_1682.jpg, ref\portico_corner.jpg, ref\oculus_rim_desgodetz_1682.jpg.
+- Drum wall r = DRUM_R in brick_roman from Z_PIAZZA to 31.00, azimuth 36.2 to 323.8, at least 160 segments, travertine-like base plinth (marble_weathered) about 0.75 m high.
+- Three cornices (Z_CORNICE_1..3, CORNICE_PROJECTIONS): first plain stepped brick and marble, second and third with marble modillions at about 1.1 m spacing, some modillions broken or missing.
+- Relieving arches in the second and third zone, as in the Desgodetz elevation and drum.jpg: eight large arches per zone (inner diameter 11.80) on the axes 0, 45, 90 ... where the drum is visible, smaller ones between them.
+  Build each as a curved band of radially laid bricks (brick_roman with u along the radius, so courses look radial) standing 2 to 3 cm proud of the wall, with the brick field inside slightly recessed.
+- Small round-headed or square windows with marble frames and dark reveals (void_dark at the back) in the second and third zone, small doors at the foot.
+- Terrace, attic ring in brick with small cornice, six step rings with rounded lead noses, dome shell in lead_sheet with radial seams, one stair flight running up the steps and the shell at azimuth 180 plus a second one at 0, bronze oculus rim. Numbers in dims.
+  Dome UV: keep the sheet size roughly constant by splitting the shell into bands, each with its own r_ref.
+- Rear buttress (remains of the Basilica of Neptune): |x| <= BUTTRESS_HALF_WIDTH, y to BUTTRESS_BACK_Y, top Z_BUTTRESS_TOP, brick, with a shallow niche and broken wall stumps on both sides.
+Views: side, rear, aerial, aerial_rear, corner, top.

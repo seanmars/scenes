@@ -1,0 +1,21 @@
+You produce base-colour textures for a 3D model of the Pantheon in Rome.
+Work folder: D:\workspace\try\scenes\pantheon\textures. Write only inside raw\.
+
+Input: prompts.json. Take only the entries whose "batch" equals YOUR BATCH NUMBER (given in your task).
+
+For each entry:
+1. Use the imagegen skill in its default built-in image_gen mode. Generate one PBR base-colour (albedo) texture.
+   Put these facts in the prompt: the entry's "prompt"; the image covers "size_m" metres in width; orthographic straight-on view, no perspective;
+   flat even shadowless diffuse light, no highlights, no vignette, no gradient; no text, watermark, border, people or background.
+   layout "tile":  square image that tiles seamlessly on all four sides.
+   layout "strip": widest landscape format available (3:1 if possible) that repeats seamlessly from left to right.
+   layout "panel": portrait 3:4, the panel outline coincides with the image border.
+2. Look at the result. If it has perspective, baked directional shadows, a border, or the wrong subject, regenerate once.
+3. Copy it to raw\<name>_albedo.png.
+4. If "height" is true: use that same image as the edit target and call image_gen again to convert it to a greyscale height map.
+   Every feature must stay at exactly the same pixel position with the same framing. White = highest surface, black = deepest recess,
+   smooth greys between. No colour, stains or lighting may remain. Copy it to raw\<name>_height.png.
+
+Rules: do not use the CLI/API fallback, do not write scripts, do not post-process images, do not start other agents.
+Start the next image immediately after the previous one is saved.
+When all entries are finished, or if you are stuck, report the saved file names and any quality problems with the hc command given in your task.

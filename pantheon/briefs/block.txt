@@ -1,0 +1,11 @@
+PART block. File: scripts\parts\block.py, collection "Block". Budget 200k unique triangles besides orders meshes.
+Reference: ref\portico_corner.jpg, ref\portico_flank.jpg, ref\door.jpg, ref\plan_dehio.jpg, ref\elevation_desgodetz_1682.jpg, ref\facade.jpg.
+- Transitional block between portico and rotunda: |x| <= BLOCK_HALF_WIDTH, front wall at BLOCK_FRONT_Y, antae out to BLOCK_ANTAE_FRONT_Y at x = +-6.90 and +-15.95, top at Z_BLOCK_TOP with a slightly sloped lead or brick roof.
+- Lower zone up to 14.15: marble_weathered revetment in large slabs with joints, some slabs missing on the flanks so that brick_roman shows behind (portico_flank.jpg); fluted pilasters
+  (height 14.15) on the flanks at FLANK_PILASTER_Y, on the antae and beside the central recess; relief_garland bands between pilasters (unit_quad strips, one strip 4 m wide, about 1.3 m high) with frames.
+  Portico entablature continues along the flanks to the drum with modillions.
+- Front wall inside the porch: two large round-headed niches (NICHE_X, NICHE_R, Z_NICHE_SPRINGING, semidome head), brick_roman with marble remains; central recess (RECESS_*) with coffered or plain barrel vault.
+- Door: marble frame with mouldings, bronze_patina pilasters at the sides, two leaves with sunk panels, frames and rows of studs, transom grille above. The leaves stand open inward about 80 degrees so that the rotunda is visible.
+- Passage: marble-clad walls (marble_giallo, marble_pavonazzetto, porphyry_red panels), continuation of the interior entablature, barrel vault, trimmed to the rotunda cylinder (see SEAMS).
+- Upper zone: brick_roman with cornices at Z_CORNICE_2 and Z_CORNICE_3 (marble modillions), the second pediment in brick relief (Z_UPPER_PEDIMENT_BASE to Z_UPPER_PEDIMENT_APEX), two small square openings, small windows on the flanks.
+Views: corner, side, front, portico, door, interior_entrance (with --parts block,interior_lower once that exists).

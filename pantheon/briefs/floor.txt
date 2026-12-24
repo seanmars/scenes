@@ -1,0 +1,14 @@
+PART floor and site. Files: scripts\parts\floor.py (collection "Floor") and scripts\parts\site.py (collection "Site"). Budget 80k unique triangles together.
+Reference: ref\floor.jpg, ref\interior_panorama.jpg, ref\interior_reconstruction.jpg, ref\section_plan_elevation_meyers.jpg.
+floor.py
+- Rotunda pavement at z 0, orthogonal grid aligned with the main axis, FLOOR_GRID_PITCH and FLOOR_PANEL, one panel centred on the origin. Panels alternate like a chessboard:
+  (a) square marble_giallo field with a large disc (radius about 1.32 m), porphyry_red at the centre panel and on alternate diagonals, granite_grey on the others;
+  (b) square with a porphyry_red frame (about 0.42 m wide) around a marble_pavonazzetto square.
+  Between the panels run marble_pavonazzetto bands made of separate slabs with thin joints. Each slab gets its own UV offset, and a 0/90 degree UV rotation, so that veins do not continue across joints.
+  Clip everything exactly at r = 21.72, then add a marble_white border ring where the wall stands.
+- 22 small drain slots near the centre panel (dark, about 6 cm), grouped as in the real floor.
+- Exedra, apse and passage floors in marble_pavonazzetto and marble_giallo slabs, passage to y = -28.60 with a marble_white threshold.
+site.py
+- Piazza at Z_PIAZZA in cobble_sampietrini: 220 m x 220 m, open where the building stands, tessellated so that UVs stay precise; travertine-like marble_weathered kerb strip around the building; a very gentle slope is not needed.
+- Shallow gutter band around the drum. No surrounding houses, no fountain.
+Views: floor_top, interior (alone is fine), top, corner.

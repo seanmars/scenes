@@ -1,0 +1,12 @@
+PART interior_upper. File: scripts\parts\interior_upper.py, collection "InteriorUpper". Budget 250k unique triangles.
+Reference: ref\interior_attic.jpg, ref\interior_panorama.jpg, ref\interior_reconstruction.jpg, ref\oculus_rim_desgodetz_1682.jpg, ref\section_plan_elevation_meyers.jpg.
+- Attic wall r = ROTUNDA_R, z 12.90 to 21.70, seen from inside: plinth band, marble_giallo and marble_pavonazzetto ground, white marble upper cornice (about 1.0 m, small dentils) ending at the springing line, porphyry_red band.
+  14 windows at ATTIC_WINDOW_AZIMUTHS (about 1.9 m wide, z 15.2 to 18.6) with moulded marble frames, triangular pediments, deep reveals, bronze grilles and void_dark behind.
+  Between them large framed panels (panel_attic via unit_quad on slightly curved or tessellated slabs, about 3.0 x 4.0 m) at azimuths 11.25 + 22.5 k; beside the two arches there is only room for narrow panels.
+  In ATTIC_RESTORED_AZIMUTH_RANGE show the restored Hadrianic design: small pilaster strips in porphyry_red with white capitals, porphyry and green panels and roundels, two square grille windows (see interior_reconstruction.jpg and the panorama right of the apse).
+- Semicircular cut-outs for the apse and entrance arches with projecting moulded archivolts in white marble (see SEAMS).
+- Dome: sphere of radius ROTUNDA_R centred at z = Z_SPRINGING, dome_concrete, 28 x 5 coffers (COFFER_*; one coffer column centred on azimuth 0). Each coffer has four receding steps (three in the top row).
+  The steps are eccentric: the lower ledges are deeper and the upper ones narrower, so that they look concentric from the floor centre. Crisp edges, no cracks between coffers and ribs. The smooth zone above the coffers runs to the oculus.
+  UV in metres with bands that keep the scale nearly constant.
+- Oculus: inner cylinder to Z_OCULUS_RIM with bronze_patina cornice ring (profile in the oculus drawing).
+Views: attic, dome_inner, interior_up, interior, interior_entrance.

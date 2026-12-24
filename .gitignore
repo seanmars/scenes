@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.blend[0-9]*
+*.blend@
+**/renders/wip/
+*.tmp
+*.log

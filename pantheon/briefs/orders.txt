@@ -1,0 +1,12 @@
+PART orders. File: scripts\orders.py (keep every signature and the caching). You may also create scripts\parts\orders_demo.py for previews.
+Reference: ref\capital.jpg, ref\portico_corner.jpg, ref\portico_flank.jpg, ref\interior_attic.jpg.
+Others are waiting for this. First add portico_entablature_profile() within minutes, then improve the bodies one by one and keep the file importable at every save (write to a temp file, then replace).
+
+1. portico_entablature_profile() -> dict with keys architrave, frieze, cornice: (out, up) profiles, out measured from the face plane, up measured from z 14.15.
+   Architrave 1.00 high with three fasciae and crowning moulding; frieze plain 1.05; cornice 1.05 with dentil bed, corona, cyma, projection PORTICO_CORNICE_PROJECTION. Leave a flat soffit where modillions can hang; also return modillion_z and modillion_out.
+2. column_mesh: Corinthian capital with two tiers of eight acanthus leaves (ribbed, lobed outline, tips curling forward), corner volutes, inner helices, bell, concave-sided abacus with fleuron.
+   Attic base (plinth, two tori, scotia, fillets). Shaft with entasis, apophyge and astragal. flutes=24 gives real fluting with fillets; interior columns have the lower third filled with cabling.
+   Shaft UV: u around, v along the height, in metres. Budget: 40k triangles per plain column, 60k fluted.
+3. pilaster_mesh: same design flattened, seven flutes, leaves on the front and the two returns. Budget 25k.
+4. modillion_mesh: scroll bracket with a leaf under it. Budget 1.5k. Moulding profiles: real classical curves (cyma recta, cyma reversa, ovolo) with 4 to 8 segments per curve.
+Trim material names may be marble_weathered or marble_white; UVs for trim in metres.
