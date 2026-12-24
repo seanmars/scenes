@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "dev": "node tools/build.mjs && node tools/serve.mjs",
     "build": "node tools/build.mjs",
     "shot": "node tools/shot.mjs"
   },
