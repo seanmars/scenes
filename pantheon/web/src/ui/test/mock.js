@@ -2,18 +2,16 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import building from '../../../dist/test/ui_building.js';
 import { AXIS_OFFSET, sunAt, sunTimes, skyDirection } from '../astronomy.js';
+import { ROTUNDA_R, APSE_CENTRE_R, APSE_R } from '../../dims.json';
 
 const COLOURS = {
   marble_white: '#d8d2c4', marble_pavonazzetto: '#b9aeb0', porphyry_red: '#5e2628', marble_giallo: '#b9854a', marble_green: '#33473a', ornament_cornice: '#cfc6b4', mosaic_apse: '#a8823c',
   relief_garland: '#c9c0ae', panel_attic: '#b8a58c', void_dark: '#0b0a09', bronze_patina: '#3b362c', marble_weathered: '#b5ab98', brick_roman: '#97694a', wood_beam: '#4b3524', lead_sheet: '#8d8f90',
   roof_tile: '#9d6a4e', dome_concrete: '#a59a88', granite_grey: '#8b8a88', granite_pink: '#94736a', paving_portico: '#9d9688', cobble_sampietrini: '#4a4744',
 };
-const HOUSES = [
-  [-62, 62, 108, 122, 19], [34, 48, 61, 108, 18], [38.5, 52, -34, 54, 17], [-48, -34, 61, 108, 19], [-52, -38.5, -34, 53, 18], [-52, 14, -57, -43, 17], [19, 52, -57, -43, 17],
-];
 const STATE = {
   hour: 16.2, day: 171, playing: false, timeScale: 5, weather: 'fair', mode: 'fly', noclip: false, speed: 6, fov: 56, sensitivity: 1, invertY: false, era: 'today',
-  section: { on: false, axis: 'x', offset: 0 }, overlays: { sphere: false, dims: false, axes: false, sunpath: false }, layers: { city: true, hotspots: true }, lights: { flood: 0.4, interior: 0.3, auto: true },
+  section: { on: false, axis: 'x', offset: 0 }, overlays: { sphere: false, dims: false, axes: false, sunpath: false }, layers: { surroundings: true, hotspots: true }, lights: { flood: 0.4, interior: 0.3, auto: true },
   quality: 'auto', exposure: 0, bloom: 0.4, volumetric: 1, volume: 0.6, muted: false, tour: null, pointerLocked: false, photo: false,
 };
 
@@ -35,13 +33,6 @@ function createScene(gltf) {
     node.material.userData.building = true;
   });
   scene.add(gltf.scene);
-  const stucco = new THREE.MeshLambertMaterial({ color: '#b98f66' });
-  for (const [x0, x1, z0, z1, height] of HOUSES) {
-    const house = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, height, z1 - z0), stucco);
-    house.position.set((x0 + x1) / 2, height / 2 - 0.45, (z0 + z1) / 2);
-    house.castShadow = house.receiveShadow = true;
-    scene.add(house);
-  }
   const sun = new THREE.DirectionalLight('#fff1da', 3.2);
   sun.castShadow = true;
   sun.shadow.mapSize.set(4096, 4096);
@@ -103,8 +94,8 @@ export async function createMock({ overlaysFactory } = {}) {
   const placeOf = ({ x, y, z }) => {
     const r = Math.hypot(x, z);
     if (y > 44) return r < 30 ? 'roof' : 'air';
-    if (r < 21.7) return 'rotunda';
-    if (r < 26 && !(Math.abs(x) < 4 && z > 0)) return 'exedra';
+    if (r < ROTUNDA_R) return 'rotunda';
+    if (r < APSE_CENTRE_R + APSE_R && !(Math.abs(x) < 4 && z > 0)) return 'exedra';
     if (Math.abs(x) < 4 && z > 0 && z < 29) return 'passage';
     if (Math.abs(x) < 17 && z > 28 && z < 50 && y < 15) return 'portico';
     return y > 25 ? 'air' : 'piazza';

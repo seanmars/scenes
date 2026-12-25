@@ -73,7 +73,28 @@ await hold('KeyW', 14500);
 const inside = await camera();
 check('walk through the door into the rotunda', ['rotunda', 'exedra'].includes(inside.place), `${inside.place} ${JSON.stringify(inside.p.map((v) => +v.toFixed(1)))}`);
 check('walking eye height', Math.abs(inside.p[1] - 1.68) < 0.1);
+
+const stroll = async (from, to) => {
+  await place(from, to, "app.set('mode','walk');app.set('speed',4);");
+  await hold('KeyW', 3500);
+  return camera();
+};
+const pew = await stroll([-3.4, 1.7, -2.5], [-3.4, 1.7, -20]);
+check('pews stop the walker', pew.p[2] > -6.9 && pew.p[2] < -5.5, `z ${pew.p[2].toFixed(2)}, first row -7.0`);
+const tomb = await stroll([-12, 1.7, -4.97], [-20, 1.7, -8.28]);
+const reached = Math.hypot(tomb.p[0], tomb.p[2]);
+check('ropes let the walker reach the tomb of Raphael', reached > 18.6 && reached < 21, `radius ${reached.toFixed(2)} m`);
 await page.evaluate("app.set('mode','fly')");
+
+const shownPoints = async (era) => {
+  await place([0, 1.75, 2], [0, 5, -20], `app.set('era','${era}');`);
+  await page.waitForTimeout(400);
+  return page.evaluate("[...document.querySelectorAll('.marker.is-shown')].map((node) => node.textContent)");
+};
+const today = await shownPoints('today');
+const ancient = await shownPoints('antiquity');
+check('church points only show today', today.some((text) => text.includes('主祭壇')) && !ancient.some((text) => text.includes('主祭壇')), `${today.length} points today, ${ancient.length} in AD 126`);
+await page.evaluate("app.set('era','today')");
 
 const probe = async (key, expression, expected) => { await page.keyboard.press(key); await page.waitForTimeout(200); const value = await page.evaluate(expression); check(`key ${key}`, value === expected, `${expression} = ${value}`); };
 await probe('KeyT', 'app.state.playing', true);
@@ -86,3 +107,4 @@ await probe('KeyM', 'app.state.overlays.sphere', true);
 check('no errors or network requests', problems.length === 0, problems.slice(0, 5).join(' | '));
 console.log(results.join('\n'));
 await browser.close();
+process.exitCode = results.some((line) => line.startsWith('FAIL')) ? 1 : 0;

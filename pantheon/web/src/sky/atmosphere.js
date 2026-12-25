@@ -233,7 +233,7 @@ uniform sampler2D uSkyAerosol;
 uniform vec3 uSunDir;
 uniform vec3 uMoonDir;
 uniform vec3 uAirglow;
-uniform vec3 uCityGlow;
+uniform vec3 uHorizonGlow;
 
 vec3 lightSky(vec3 dir, vec3 light, float offset, float v) {
   float c = dot(dir.xz, light.xz) / max(length(dir.xz) * length(light.xz), 1e-5);
@@ -247,7 +247,7 @@ vec3 clearSky(vec3 dir) {
   float elevation = asin(min(y, 1.0));
   float v = sqrt(elevation / (PI * 0.5));
   vec3 color = lightSky(dir, uSunDir, 0.0, v) + lightSky(dir, uMoonDir, 0.5, v);
-  color += uAirglow * (1.0 + 0.9 * exp(-y * 5.0)) + uCityGlow * (exp(-y * 9.0) + 0.12 * exp(-y * 2.2));
+  color += uAirglow * (1.0 + 0.9 * exp(-y * 5.0)) + uHorizonGlow * (exp(-y * 9.0) + 0.12 * exp(-y * 2.2));
   return color;
 }`;
 

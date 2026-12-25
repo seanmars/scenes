@@ -4,7 +4,7 @@
 # ///
 """Place irradiance probes on regular grids, drop those inside walls.
 
-uv run tools/probes.py <building.glb> <city.glb> <out folder>     three.js axes, metres
+uv run tools/probes.py <out folder> <building.glb> <landscape.glb>     three.js axes, metres
 """
 
 import json
@@ -15,13 +15,15 @@ import numpy as np
 import open3d as o3d
 
 sys.path.insert(0, str(Path(__file__).parent))
+sys.path.append(str(Path(__file__).resolve().parents[2] / "scripts"))
+import dims as D
 from glb import Glb, world_soup
 
 VOLUMES = [
     dict(name="interior", low=(-27.3, 0.15, -27.3), spacing=1.3, dims=(43, 35, 45)),
     dict(name="portico", low=(-20.0, -0.3, 21.2), spacing=1.25, dims=(33, 23, 27)),
     dict(name="shell", low=(-39.0, -0.3, -42.0), spacing=2.6, dims=(31, 20, 39)),
-    dict(name="city", low=(-60.0, -0.3, -64.0), spacing=4.0, dims=(31, 8, 49)),
+    dict(name="piazza", low=(-60.0, -0.3, -64.0), spacing=4.0, dims=(31, 8, 49)),
 ]
 RAYS = 96
 
@@ -51,8 +53,8 @@ def outside_solid(scene, points):
 
 def in_rotunda(p):
     radius = np.hypot(p[:, 0], p[:, 2])
-    passage = (np.abs(p[:, 0]) < 4.2) & (p[:, 2] > 18) & (p[:, 2] < 29.5) & (p[:, 1] < 17.2)
-    return ((radius < 26.6) & (p[:, 1] < 44.7)) | passage
+    passage = (np.abs(p[:, 0]) < D.ENTRANCE_HALF_WIDTH + 0.2) & (p[:, 2] > 18) & (p[:, 2] < 0.9 - D.DOOR_WALL_Y[0]) & (p[:, 1] < D.Z_ENTRANCE_ARCH_SPRINGING + D.ENTRANCE_HALF_WIDTH)
+    return ((radius < D.APSE_CENTRE_R + D.APSE_R + 0.27) & (p[:, 1] < D.Z_OCULUS_RIM - 0.15)) | passage
 
 
 def owned(name, points):
@@ -63,9 +65,9 @@ def owned(name, points):
 
 
 def main():
-    building, city, out = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
+    out, *models = map(Path, sys.argv[1:])
     out.mkdir(parents=True, exist_ok=True)
-    soup = np.concatenate([world_soup(Glb(building)), world_soup(Glb(city))])
+    soup = np.concatenate([world_soup(Glb(path)) for path in models])
     scene = o3d.t.geometry.RaycastingScene()
     scene.add_triangles(o3d.core.Tensor(soup.reshape(-1, 3)), o3d.core.Tensor(np.arange(len(soup) * 3, dtype=np.uint32).reshape(-1, 3)))
 

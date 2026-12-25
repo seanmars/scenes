@@ -82,12 +82,15 @@ for k, volume in enumerate(volumes):
 print(f"{len(names)} conditions, {valid_count} probes, {total} with virtual cells", flush=True)
 
 
+# Share of values below which a lamp set keeps its brightness. The icon lamps reach only a few probes.
+SOFT_LIMIT = {"lamp_icon": 0.9999}
+
 
 def spread(path):
     """Probe values plus interpolated virtual cells: (cells, 6 faces, rgb)."""
     values = np.load(path).reshape(valid_count, 18)
     if path.stem.startswith("lamp"):
-        limit = np.quantile(values, 0.998)
+        limit = np.quantile(values, SOFT_LIMIT.get(path.stem, 0.998))
         values = limit * np.tanh(values / limit)
     parts = []
     for k, (valid, source, weights) in enumerate(plans):

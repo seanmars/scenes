@@ -2,9 +2,9 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { bundle } from './bundle.mjs';
+import { collectCredits } from './credits.mjs';
 
-const CACHE = 'assets/cache';
-const [out = 'dist/pantheon.html'] = process.argv.slice(2);
+const [out = 'dist/pantheon.html', CACHE = 'assets/cache'] = process.argv.slice(2);
 const LFS_POINTER = 'version https://git-lfs.github.com/spec/';
 
 async function load(path) {
@@ -17,25 +17,31 @@ async function load(path) {
 }
 
 async function asset(name, path, compress = true) {
-  const raw = await load(path);
+  return embed(name, await load(path), compress);
+}
+
+function embed(name, raw, compress = true) {
   const bytes = compress ? gzipSync(raw, { level: 9 }) : raw;
   return { size: bytes.length, name, html: `<script type="application/x-asset" data-name="${name}" data-gzip="${compress ? 1 : 0}">${bytes.toString('base64')}</script>` };
 }
 
-async function textureAssets(folder) {
-  const names = JSON.parse(await load(`${CACHE}/${folder}/index.json`));
+async function textureAssets(names) {
   const files = names.flatMap((name) => [`${name}_a.avif`, `${name}_s.avif`]);
-  return Promise.all(files.map((file) => asset(`texture/${file}`, `${CACHE}/${folder}/${file}`, false)));
+  return Promise.all(files.map((file) => asset(`texture/${file}`, `${CACHE}/textures/${file}`, false)));
 }
 
 const listed = [
+  ['materials.json', `${CACHE}/textures/index.json`],
   ['pantheon.bin', `${CACHE}/pantheon.bin`], ['pantheon.json', `${CACHE}/pantheon.json`],
-  ['city.bin', `${CACHE}/city.bin`], ['city.json', `${CACHE}/city.json`], ['spots.json', 'assets/city/city.json'],
+  ['piazza.bin', `${CACHE}/piazza.bin`], ['piazza.json', `${CACHE}/piazza.json`], ['spots.json', 'assets/surroundings/piazza.json'],
+  ['landscape.bin', `${CACHE}/landscape.bin`], ['landscape.json', `${CACHE}/landscape.json`], ['terrain.json', 'assets/surroundings/landscape.json'],
   ['antiquity.bin', `${CACHE}/antiquity.bin`], ['antiquity.json', `${CACHE}/antiquity.json`],
   ['light.bin', `${CACHE}/light.bin`], ['light.json', `${CACHE}/light.json`],
   ['collision.bin', `${CACHE}/gi/collision.bin`], ['collision-antiquity.bin', `${CACHE}/gi/collision-antiquity.bin`], ['collision.json', `${CACHE}/gi/collision.json`],
 ];
-const jobs = [...listed.map(([name, path]) => asset(name, path)), textureAssets('textures'), textureAssets('textures-city')];
+const materials = JSON.parse(await load(`${CACHE}/textures/index.json`));
+const credits = embed('credits.json', Buffer.from(JSON.stringify(await collectCredits(materials))));
+const jobs = [...listed.map(([name, path]) => asset(name, path)), credits, textureAssets(Object.keys(materials))];
 const assets = (await Promise.all(jobs)).flat();
 const [script, template] = await Promise.all([bundle('src/main.js'), readFile('src/index.html', 'utf8')]);
 const html = template.replace('<!--ASSETS-->', () => assets.map((a) => a.html).join('\n')).replace('<!--SCRIPT-->', () => script);

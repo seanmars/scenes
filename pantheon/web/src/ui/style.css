@@ -136,6 +136,13 @@
 .line-button:hover, .line-button[aria-pressed=true] { background: rgb(205 163 102 / .16); border-color: var(--bronze); }
 .button-row { display: flex; gap: .6rem; margin-top: 1.4rem; }
 .note { font-size: .78rem; color: var(--stone-faint); margin-top: .8rem; }
+.credits { margin-top: 1.6rem; border-top: 1px solid var(--rule); padding-top: .8rem; font-size: .8rem; }
+.credits summary { cursor: pointer; font-size: .92rem; }
+.credits ul { list-style: none; margin: .8rem 0 0; padding: 0; }
+.credits li { padding: .4rem 0; border-bottom: 1px solid rgb(236 227 210 / .07); line-height: 1.45; }
+.credits a { color: var(--stone); text-decoration: underline; text-decoration-color: rgb(205 163 102 / .5); text-underline-offset: .2em; }
+.credits a:hover { color: #fff; }
+.credits small { display: block; color: var(--stone-faint); }
 
 .tour { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid rgb(236 227 210 / .09); }
 .tour h4 { font-size: 1.05rem; line-height: 1.4; }

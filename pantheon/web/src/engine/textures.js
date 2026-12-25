@@ -1,7 +1,12 @@
 import * as THREE from 'three';
 
-async function decode(bytes) {
-  return createImageBitmap(new Blob([bytes], { type: 'image/avif' }), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
+async function decode(bytes, scale) {
+  const options = { colorSpaceConversion: 'none', premultiplyAlpha: 'none' };
+  const bitmap = await createImageBitmap(new Blob([bytes], { type: 'image/avif' }), options);
+  if (scale === 1) return bitmap;
+  const small = await createImageBitmap(bitmap, { ...options, resizeWidth: Math.round(bitmap.width * scale), resizeHeight: Math.round(bitmap.height * scale), resizeQuality: 'medium' });
+  bitmap.close();
+  return small;
 }
 
 function toTexture(bitmap, renderer, srgb) {
@@ -19,14 +24,14 @@ function toTexture(bitmap, renderer, srgb) {
   return texture;
 }
 
-export async function loadTextures(archive, library, renderer, report) {
+export async function loadTextures(archive, library, renderer, scale, report) {
   const names = archive.names('texture/').filter((n) => n.endsWith('_a.avif')).map((n) => n.slice(8, -7));
   let done = 0;
   const queue = [...names];
   const lane = async () => {
     while (queue.length) {
       const name = queue.shift();
-      const [albedo, surface] = await Promise.all(['a', 's'].map(async (kind) => decode(await archive.bytes(`texture/${name}_${kind}.avif`))));
+      const [albedo, surface] = await Promise.all(['a', 's'].map(async (kind) => decode(await archive.bytes(`texture/${name}_${kind}.avif`), scale)));
       library.setTextures(name, toTexture(albedo, renderer, true), toTexture(surface, renderer, false));
       report(++done / names.length);
     }
@@ -81,9 +86,10 @@ export function detailTexture(size = 512) {
   return texture;
 }
 
-export function renderTopMap(renderer, scene, model, bounds, absentZone) {
+export function renderTopMap(renderer, scene, model, bounds, absentZones) {
   const target = new THREE.WebGLRenderTarget(1024, Math.round((1024 * bounds.w) / bounds.z), { format: THREE.RedFormat, type: THREE.FloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
-  model.select({ pass: 'top', forceLevel: 1, accepts: (_, zone) => zone !== absentZone });
+  const inside = ({ center, radius }) => center.x + radius > bounds.x && center.x - radius < bounds.x + bounds.z && center.z + radius > bounds.y && center.z - radius < bounds.y + bounds.w;
+  model.select({ pass: 'top', forceLevel: 1, accepts: (sphere, zone) => zone !== 'grass' && !absentZones.includes(zone) && inside(sphere) });
   renderer.setRenderTarget(target);
   renderer.setClearColor(0x000000, 1);
   renderer.clear(true, true, false);

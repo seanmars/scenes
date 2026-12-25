@@ -5,11 +5,10 @@ import { Model } from './engine/model.js';
 import { Pipeline, QUALITY } from './engine/pipeline.js';
 import { GlobalIllumination } from './engine/gi.js';
 import { Weather } from './engine/weather.js';
-import { Controls, CollisionField } from './engine/controls.js';
+import { Controls, CollisionField, Terrain } from './engine/controls.js';
 import { App } from './engine/app.js';
-import { Director } from './engine/director.js';
+import { Director, ERA_ZONES } from './engine/director.js';
 import { loadTextures, detailTexture, renderTopMap } from './engine/textures.js';
-import { registerCity, cityZone } from './engine/city.js';
 import { Fountain } from './engine/fountain.js';
 import { SkySystem, Precipitation, Birds } from './sky/index.js';
 import { createUI } from './ui/index.js';
@@ -17,6 +16,11 @@ import { createOverlays } from './ui/overlays.js';
 import { createAudio } from './audio/index.js';
 
 const TOP_BOUNDS = new THREE.Vector4(-62, -66, 124, 196);
+const SURROUNDINGS = {
+  landscape: (name) => ({ Ground: 'ground', Tiber: 'ground', grass_tuft: 'grass' })[name] ?? 'landscape',
+  piazza: () => 'piazza',
+  antiquity: (name) => (name === 'PedimentEagle' ? 'antiquity' : 'forecourt'),
+};
 
 async function breathe() {
   await new Promise((resolve) => setTimeout(resolve, 0));
@@ -61,26 +65,25 @@ async function start() {
     uSkyLobe: { value: Array.from({ length: 6 }, () => new THREE.Color()) },
     uDetail: { value: detailTexture() }, uTopMap: { value: null }, uTopBounds: { value: TOP_BOUNDS },
     uWet: { value: 0 }, uPuddle: { value: 0 }, uRain: { value: 0 }, uSnow: { value: 0 },
-    uEraLevel: { value: 0 }, uSection: { value: new THREE.Vector4(0, 0, 0, 1000) }, uNightWindows: { value: 0 }, uLampGlow: { value: 0 }, uGlowScale: { value: 7 }, uLightPass: { value: 1 }, uBounce: { value: new THREE.Color() },
+    uEraLevel: { value: 0 }, uSection: { value: new THREE.Vector4(0, 0, 0, 1000) }, uLampGlow: { value: 0 }, uLensGlow: { value: 0 }, uGlowScale: { value: 7 }, uLightPass: { value: 1 }, uBounce: { value: new THREE.Color() },
   });
 
-  const library = new SurfaceLibrary(uniforms);
-  registerCity();
+  const library = new SurfaceLibrary(uniforms, await archive.json('materials.json'));
   await Model.ready();
   const [modelBytes, manifest] = await Promise.all([archive.bytes('pantheon.bin'), archive.json('pantheon.json')]);
   progress(0.16, '解碼貼圖');
-  await loadTextures(archive, library, renderer, (f) => progress(0.16 + 0.32 * f, '解碼貼圖'));
+  await loadTextures(archive, library, renderer, QUALITY[quality].textures, (f) => progress(0.16 + 0.32 * f, '解碼貼圖'));
 
   progress(0.5, '組合石材');
   await breathe();
   const scene = new THREE.Scene();
   scene.matrixWorldAutoUpdate = false;
   const model = new Model(library);
+  app.credits = await archive.json('credits.json');
   scene.add(model.group);
   model.add(modelBytes, manifest);
-  model.addSlab('cobble_sampietrini', { x0: -29.5, x1: 29.5, z0: -31, z1: 51, y: -0.47, tile: 2.4 });
-  if (archive.nodes.has('city.bin')) model.add(await archive.bytes('city.bin'), await archive.json('city.json'), cityZone);
-  if (archive.nodes.has('antiquity.bin')) model.add(await archive.bytes('antiquity.bin'), await archive.json('antiquity.json'), () => 'antiquity');
+  model.addSlab('cobble_sampietrini', { x0: -31, x1: 31, z0: -33, z1: 53, y: -0.54, tile: 2.4 });
+  for (const [part, zoneOf] of Object.entries(SURROUNDINGS)) model.add(await archive.bytes(`${part}.bin`), await archive.json(`${part}.json`), zoneOf);
 
   progress(0.66, '讀取光照資料');
   await breathe();
@@ -92,17 +95,17 @@ async function start() {
   await breathe();
   const sky = new SkySystem(renderer, { quality });
   await sky.ready;
-  const topMaps = { today: renderTopMap(renderer, scene, model, TOP_BOUNDS, 'antiquity'), antiquity: renderTopMap(renderer, scene, model, TOP_BOUNDS, 'city') };
+  const topMaps = { today: renderTopMap(renderer, scene, model, TOP_BOUNDS, ERA_ZONES.antiquity), antiquity: renderTopMap(renderer, scene, model, TOP_BOUNDS, ERA_ZONES.today) };
   uniforms.uTopMap.value = topMaps.today;
   const pipeline = new Pipeline(renderer, scene, model, uniforms, sky, quality);
   const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.15, 7000);
-  const controls = new Controls(camera, canvas, app.state, collisions.today);
+  const controls = new Controls(camera, canvas, app.state, collisions.today, new Terrain(await archive.json('terrain.json')));
   app.attach({ controls, camera, canvas, pipeline });
   app.qualityName = quality;
 
   const rain = new Precipitation({ exposureTexture: uniforms.uTopMap.value, exposureBounds: TOP_BOUNDS, quality });
   const birds = new Birds();
-  const fountain = new Fountain(archive.nodes.has('spots.json') ? await archive.json('spots.json') : { jets: [] }, uniforms, sky);
+  const fountain = new Fountain(await archive.json('spots.json'), uniforms);
   pipeline.effects.add(rain.group);
   pipeline.transparent.add(birds.group, fountain.group);
   const overlays = createOverlays(THREE, app);

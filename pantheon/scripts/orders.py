@@ -10,9 +10,12 @@ Capital and base numbers below are fractions of that diameter or width, called u
 """
 
 import math
+from typing import NamedTuple
 
+import bmesh
 import bpy
 import numpy as np
+from mathutils import Matrix
 
 import dims
 import kit
@@ -30,7 +33,29 @@ FLAT = np.zeros(9)
 GROOVE = 0.92 * np.cos(FLUTE_ANGLES)
 CABLE = np.array([0.0, 0.62, 0.32, 0.15, 0.10, 0.15, 0.32, 0.62, 0.0])
 CABLE_END = np.array([0.0, 0.66, 0.52, 0.42, 0.38, 0.42, 0.52, 0.66, 0.0])
+BEAD_ANGLES = np.array([0.43, 0.475, 0.525, 0.57])
+BEAD_RISE = 0.07 * np.array([0.0, 0.92, 0.92, 0.0])
 UNCABLED_SHAFTS = {"granite_grey", "granite_pink", "marble_weathered"}
+
+
+class Style(NamedTuple):
+    """How an order departs from the default one. plinth_h and base_h are shares of unit, cable_top is in metres above the foot.
+
+    light: coarser leaves and bases for a small order that is only seen from a few metres away.
+    """
+
+    name: str = ""
+    plinth_h: float = 0.160
+    base_h: float = BASE_H
+    double_scotia: bool = False
+    cable_top: float | None = None
+    beaded: bool = False
+    straight: bool = False
+    single_tier: bool = False
+    light: bool = False
+
+
+DEFAULT_STYLE = Style()
 
 
 def _cached(name, build):
@@ -62,16 +87,18 @@ class _Leaf:
     x is a fraction of the half width, y of the length, q runs from the lowest vein to the point.
     """
 
-    DETAIL = 2
     LOBE = 3
     LEAFLET_REACH = (0.84, 1.0, 0.92)
 
-    def __init__(self, outline, roots, leaflets, columns=(0.0, 0.30, 0.56, 0.80, 1.0), back_columns=(0, 1, 3, 5, 7, 9, 10)):
+    def __init__(self, outline, roots, leaflets, columns=(0.0, 0.30, 0.56, 0.80, 1.0), back_columns=(0, 1, 3, 5, 7, 9, 10), detail=2):
         self.outline, self.roots, self.leaflets = outline, roots, leaflets
-        self.columns, self.back_columns = columns, list(back_columns)
+        self.columns, self.back_columns, self.detail = columns, list(back_columns), detail
+
+    def light(self):
+        return _Leaf(self.outline, self.roots, self.leaflets, (0.0, 0.5, 1.0), (0, 1, 3, 5, 6), detail=1)
 
     def _rows(self):
-        phases = 2 * self.DETAIL
+        phases = 2 * self.detail
         count = self.leaflets * phases
         for i in range(count + 1):
             leaflet, phase = divmod(i, phases)
@@ -122,6 +149,8 @@ LEAF_CALYX = _Leaf(
     columns=(0.0, 0.5, 1.0),
     back_columns=(0, 1, 3, 5, 6),
 )
+LEAVES = (LEAF_LOWER, LEAF_UPPER, LEAF_CALYX)
+LIGHT_LEAVES = tuple(leaf.light() for leaf in LEAVES)
 CURL_TIER = [(0, 0), (0.56, 3), (0.68, 28), (0.80, 92), (0.90, 142), (1.0, 178)]
 CURL_VOLUTE = [(0, 8), (0.25, 24), (0.55, 50), (0.75, 78), (0.88, 125), (1.0, 170)]
 CURL_HELIX = [(0, 4), (0.40, 10), (0.62, 24), (0.80, 80), (0.90, 125), (1.0, 165)]
@@ -356,36 +385,93 @@ class _FlatPlan:
     def cauliculi(self):
         return [np.array([sign * self.LEAF_X * self.unit, -self.depth - 0.052 * self.unit]) for sign in (-1, 1)]
 
-    def scrolls(self):
+    def scrolls(self, returns=(-1, 1)):
         u, d, start = self.unit, self.depth, 0.068 * self.unit
         for sign in (-1, 1):
             tip = np.array([sign * (self.half + self.REACH * u), -d - self.REACH * u])
             yield "volute", _Bracket((sign * 0.27 * u, -d - start), tip + np.array([-sign, -1]) * 0.032 * u, (0, -1))
             yield "helix", _Bracket((sign * 0.22 * u, -d - start), (sign * 0.022 * u, -d - 0.190 * u), (0, -1))
-            if self.has_returns:
+            if self.has_returns and sign in returns:
                 yield "volute", _Bracket((sign * (self.half + start), 0.10 * u), tip + np.array([sign, 1]) * 0.032 * u, (sign, 0))
+
+    def corner_outline(self, out):
+        """Plan of the bell from the wall round the right corner to the front."""
+        radius = self.fold + out
+        arc = [(math.sin(a), math.cos(a)) for a in np.linspace(math.pi / 2, 0, 5)]
+        return [(self.half + out, 0.0)] + [(self.half - self.fold + radius * s, self.fold - self.depth - radius * c) for s, c in arc]
 
     def bell(self, mb, profile, mat):
         rows = []
         for out, z in profile:
-            radius = self.fold + out
-            arc = [(math.sin(a), math.cos(a)) for a in np.linspace(math.pi / 2, 0, 5)]
-            right = [(self.half + out, 0.0)] + [(self.half - self.fold + radius * s, self.fold - self.depth - radius * c) for s, c in arc]
+            right = self.corner_outline(out)
             rows.append([(-x, y, z) for x, y in right] + [(x, y, z) for x, y in right[::-1]])
         mb.grid(rows, _run_length(rows[len(rows) // 2]), _run_length(profile), mat)
 
-    def abacus(self, inset):
+    def abacus_sides(self, inset):
         u, d = self.unit, self.depth
         cut, tip, middle = 0.030 * u, 0.240 * u - inset, 0.190 * u - inset
         xe, ye = self.half + tip - cut, d + tip + cut
         front = [(x, -(d + middle + (ye - d - middle) * (x / xe) ** 2)) for x in np.linspace(-xe, xe, 17)]
         ys = np.linspace(2 * cut - ye, 0, 7)
         side = [(self.half + middle + (tip + cut - middle) * (y / ys[0]) ** 2, y) for y in ys]
-        left = [(-x, y) for x, y in side[::-1]]
+        return [(-x, y) for x, y in side[::-1]], front, side
+
+    def abacus(self, inset):
+        left, front, side = self.abacus_sides(inset)
         return left + front + side, False
 
     def fleurons(self):
         return [(np.array([0.0, -self.depth - 0.200 * self.unit]), np.array([0.0, -1.0]))]
+
+
+class _CornerPlan:
+    """Capital of a corner pilaster: a front face and a second full face on the right return, which share one corner."""
+
+    def __init__(self, unit, depth, embed):
+        self.unit, self.front, self.side = unit, _FlatPlan(unit, depth), _FlatPlan(unit, embed)
+        self.shift = np.array([self.front.half - embed, self.side.half - depth])
+
+    def _turn(self, x, y):
+        return self.shift[0] - y, self.shift[1] + x
+
+    def _turned_surface(self, surface):
+        return lambda x, out: self._turn(*surface(x, out))
+
+    def _turned_bracket(self, bracket):
+        end = bracket.a + bracket.d * bracket.length
+        return _Bracket(self._turn(*bracket.a), self._turn(*end), (-bracket.w[1], bracket.w[0]))
+
+    def lower(self):
+        near, far = self.front.lower(), self.side.lower()
+        return near[:3] + [self._turned_surface(s) for s in (far[0], far[1], far[3])]
+
+    def upper(self):
+        return self.front.upper() + [self._turned_surface(s) for s in self.side.upper()[1:]]
+
+    def cauliculi(self):
+        return self.front.cauliculi() + [np.array(self._turn(*c)) for c in self.side.cauliculi()]
+
+    def scrolls(self):
+        yield from self.front.scrolls(returns=(-1,))
+        for kind, bracket in self.side.scrolls(returns=(1,)):
+            yield kind, self._turned_bracket(bracket)
+
+    def bell(self, mb, profile, mat):
+        rows = []
+        for out, z in profile:
+            near, far = self.front.corner_outline(out), self.side.corner_outline(out)
+            plan = [(-x, y) for x, y in near] + near[:0:-1] + [self._turn(*p) for p in far[::-1]]
+            rows.append([(x, y, z) for x, y in plan])
+        mb.grid(rows, _run_length(rows[len(rows) // 2]), _run_length(profile), mat)
+
+    def abacus(self, inset):
+        left, front, _ = self.front.abacus_sides(inset)
+        _, second, side = self.side.abacus_sides(inset)
+        return left + front + [self._turn(*p) for p in second + side], False
+
+    def fleurons(self):
+        (centre, _), = self.side.fleurons()
+        return self.front.fleurons() + [(np.array(self._turn(*centre)), np.array([1.0, 0.0]))]
 
 
 ABACUS_PROFILE = (
@@ -438,29 +524,51 @@ def _tier_leaf(mb, leaf, surface, half_width, rise, stand_off, z0, unit, mat, in
     _add_leaf(mb, leaf, surface, half_width * unit, spine, z0, 0.022 * unit, 0.015 * unit, 0.024 * unit, 0.52, mat, index)
 
 
-def _calyx_leaf(mb, bracket, curl, rise, half_width, z0, unit, mat, index):
+def _calyx_leaf(mb, leaf, bracket, curl, rise, half_width, z0, unit, mat, index):
     s, out, z = _curl(curl, rise * unit)
     spine = (s, out + 0.006 * unit, z)
-    _add_leaf(mb, LEAF_CALYX, bracket.surface, half_width * unit, spine, z0, 0.013 * unit, 0.030 * unit, 0.014 * unit, 0.45, mat, index)
+    _add_leaf(mb, leaf, bracket.surface, half_width * unit, spine, z0, 0.013 * unit, 0.030 * unit, 0.014 * unit, 0.45, mat, index)
 
 
-def _capital(mb, plan, z0, mat):
-    u = plan.unit
+def _capital(mb, plan, z0, mat, style=DEFAULT_STYLE):
+    if style.single_tier:
+        _single_tier_capital(mb, plan, z0, mat, style)
+        return
+    u, (lower, upper, calyx) = plan.unit, LIGHT_LEAVES if style.light else LEAVES
     z_stem = z0 + 0.545 * u
     plan.bell(mb, [(out * u, z0 + z * u) for out, z in BELL + [(0.100, ABACUS_Z)]], mat)
     for index, surface in enumerate(plan.lower()):
-        _tier_leaf(mb, LEAF_LOWER, surface, 0.158, 0.345, 0.034, z0, u, mat, index)
+        _tier_leaf(mb, lower, surface, 0.158, 0.345, 0.034, z0, u, mat, index)
     for index, surface in enumerate(plan.upper()):
-        _tier_leaf(mb, LEAF_UPPER, surface, 0.150, 0.635, 0.014, z0, u, mat, index + 20)
+        _tier_leaf(mb, upper, surface, 0.150, 0.635, 0.014, z0, u, mat, index + 20)
     for centre in plan.cauliculi():
         _cauliculus(mb, centre, z0, u, mat)
     for index, (kind, bracket) in enumerate(plan.scrolls()):
         if kind == "volute":
             _scroll(mb, bracket, z_stem - 0.03 * u, z0 + 0.966 * u, 0.092 * u, 0.036 * u, u, mat)
-            _calyx_leaf(mb, bracket, CURL_VOLUTE, 0.272, 0.108, z_stem, u, mat, index + 40)
+            _calyx_leaf(mb, calyx, bracket, CURL_VOLUTE, 0.272, 0.108, z_stem, u, mat, index + 40)
         else:
             _scroll(mb, bracket, z_stem - 0.03 * u, z0 + 0.945 * u, 0.066 * u, 0.026 * u, u, mat)
-            _calyx_leaf(mb, bracket, CURL_HELIX, 0.235, 0.060, z_stem, u, mat, index + 40)
+            _calyx_leaf(mb, calyx, bracket, CURL_HELIX, 0.235, 0.060, z_stem, u, mat, index + 40)
+    _abacus(mb, plan, z0, mat)
+    for centre, outward in plan.fleurons():
+        _fleuron(mb, centre, outward, z0 + 1.024 * u, 0.090 * u, mat)
+
+
+def _single_tier_capital(mb, plan, z0, mat, style):
+    """Reused capitals of the aedicule at 292.5: one low row of leaves, a tall leaf below each volute, a bare bell with rosettes."""
+    u, (lower, upper, _) = plan.unit, LIGHT_LEAVES if style.light else LEAVES
+    plan.bell(mb, [(out * u, z0 + z * u) for out, z in BELL + [(0.100, ABACUS_Z)]], mat)
+    for index, surface in enumerate(plan.lower()):
+        _tier_leaf(mb, lower, surface, 0.158, 0.370, 0.030, z0, u, mat, index)
+    for index, surface in enumerate(plan.upper()[1::2]):
+        _tier_leaf(mb, upper, surface, 0.130, 0.790, 0.012, z0, u, mat, index + 20)
+    for kind, bracket in plan.scrolls():
+        if kind == "volute":
+            _scroll(mb, bracket, z0 + 0.36 * u, z0 + 0.966 * u, 0.092 * u, 0.036 * u, u, mat)
+    for azimuth in [90 * k + side for k in range(4) for side in (-12, 12)]:
+        outward = _azimuth_dir(azimuth)
+        _fleuron(mb, outward * (plan.r0 + _bell_out(0.62) * u), outward, z0 + 0.62 * u, 0.055 * u, mat)
     _abacus(mb, plan, z0, mat)
     for centre, outward in plan.fleurons():
         _fleuron(mb, centre, outward, z0 + 1.024 * u, 0.090 * u, mat)
@@ -482,14 +590,38 @@ def _attic_rings(unit, shift):
     return [((r + shift) * unit, z * unit) for r, z in rings]
 
 
+def _composite_rings(style, unit, shift):
+    """Base with two scotiae and a double astragal between two tori (Desgodetz, pl. XIV)."""
+    low, rise = style.plinth_h, style.base_h - style.plinth_h
+
+    def level(share):
+        return low + rise * share
+
+    def scotia(z0, z1, r0, throat, r1):
+        ts = np.linspace(0, 1, 7)
+        return [(r0 + (r1 - r0) * t - (min(r0, r1) - throat) * math.sin(math.pi * t) ** 0.7, level(z0 + (z1 - z0) * t)) for t in ts]
+
+    rings = [(0.580, low), *_torus(0.681, low, level(0.261), 10), (0.635, level(0.261)), (0.635, level(0.303))]
+    rings += scotia(0.303, 0.442, 0.615, 0.552, 0.580) + [(0.587, level(0.442)), (0.587, level(0.470))]
+    rings += _torus(0.602, level(0.470), level(0.528), 4) + _torus(0.602, level(0.528), level(0.586), 4)
+    rings += [(0.587, level(0.586)), (0.587, level(0.612))] + scotia(0.612, 0.722, 0.572, 0.532, 0.548)
+    rings += [(0.556, level(0.722)), (0.556, level(0.770)), *_torus(0.592, level(0.770), style.base_h, 7)]
+    rings += [(0.553, style.base_h), (0.500, style.base_h)]
+    return [((r + shift) * unit, z * unit) for r, z in rings]
+
+
+def _base_rings(style, unit, shift):
+    return _composite_rings(style, unit, shift) if style.double_scotia else _attic_rings(unit, shift)
+
+
 def _shaft_radius(t):
     """Entasis as a share of the lower radius: nearly straight in the lower third, 0.87 at the neck."""
     return 1 - (1 - UPPER_RATIO) * (0.10 * t + 0.90 * t**1.9)
 
 
-def _shaft_silhouette(height, unit, stations):
+def _shaft_silhouette(height, unit, stations, base_h=BASE_H):
     """(radius, z) of the bare shaft in three pieces: foot, body with entasis, neck."""
-    r, z0, z1 = unit / 2, BASE_H * unit, height - CAPITAL_H * unit
+    r, z0, z1 = unit / 2, base_h * unit, height - CAPITAL_H * unit
     low, high = z0 + 0.125 * unit, z1 - 0.200 * unit
     foot = [(1.105 * r, z0), (1.105 * r, z0 + 0.028 * unit)]
     foot += [(r * (1.095 - 0.095 * math.sin(a)), low - 0.092 * unit * math.cos(a)) for a in np.linspace(0, math.pi / 2, 6)]
@@ -504,8 +636,8 @@ def _astragal(height, unit):
     return [(1.075 * r, start), (1.075 * r, start + 0.026 * unit)] + _torus(1.145 * r, start + 0.026 * unit, z1, 6) + [(0.90 * r, z1)]
 
 
-def _plain_shaft(mb, height, unit, mat):
-    foot, body, neck = _shaft_silhouette(height, unit, 5)
+def _plain_shaft(mb, height, unit, mat, style):
+    foot, body, neck = _shaft_silhouette(height, unit, 5, style.base_h)
     mb.lathe(foot + body + neck + _astragal(height, unit)[1:], mat, segments=64)
 
 
@@ -520,9 +652,14 @@ def _flute_rows(low, high, half, cable_top):
     return rows + [(high - dz, w, GROOVE) for dz, w in reversed(arch)] + [(high, arch[0][1], FLAT)]
 
 
-def _shaft_rows(foot, body, neck, half, unit, cabled):
+def _cable_top(style, foot, neck, mat):
+    if mat in UNCABLED_SHAFTS:
+        return None
+    return style.cable_top or foot[0][1] + (neck[-1][1] - foot[0][1]) / 3
+
+
+def _shaft_rows(foot, body, neck, half, unit, cable_top):
     low, high = foot[-1][1], body[-1][1]
-    cable_top = foot[0][1] + (neck[-1][1] - foot[0][1]) / 3 if cabled else None
     flutes = _flute_rows(low + 0.02 * unit, high - 0.02 * unit, half, cable_top)
     return [(z, 1.0, FLAT) for _, z in foot] + flutes + [(z, 1.0, FLAT) for _, z in body[-1:] + neck]
 
@@ -532,21 +669,37 @@ def _whole_repeats(length, mat):
     return max(round(length / size), 1) * size
 
 
-def _fluted_shaft(mb, height, unit, mat, flutes):
-    foot, body, neck = _shaft_silhouette(height, unit, 12)
+def _drums(mb, points, us, vs, levels, mat, style):
+    """Shaft surface; with a cable_top the drum below it is a separate block with its own piece of marble."""
+    if not style.cable_top:
+        mb.grid(points, us, vs, mat)
+        return
+    joint = int(np.argmin(np.abs(np.asarray(levels) - style.cable_top)))
+    us, vs = np.asarray(us, float), np.asarray(vs, float)
+    mb.grid(points[: joint + 1], us + 0.37, vs[: joint + 1] + 0.61, mat)
+    mb.grid(points[joint:], us, vs[joint:], mat)
+
+
+def _fluted_shaft(mb, height, unit, mat, flutes, style):
+    foot, body, neck = _shaft_silhouette(height, unit, 12, style.base_h)
     radii, levels = zip(*(foot + body + neck))
     pitch, share = 2 * math.pi / flutes, 0.40
-    rows = _shaft_rows(foot, body, neck, share * pitch * unit / 2, unit, mat not in UNCABLED_SHAFTS)
+    rows = _shaft_rows(foot, body, neck, share * pitch * unit / 2, unit, _cable_top(style, foot, neck, mat))
     centres = (np.arange(flutes) + 0.5) * pitch
     points = []
     for z, width, table in rows:
         r = float(np.interp(z, levels, radii))
-        angles = (centres[:, None] + share * pitch * width * FLUTE_X).ravel()
-        radius = np.tile(r - table * width * share * pitch * r, flutes)
+        offsets, depths = share * width * FLUTE_X, table * width * share
+        if style.beaded:
+            offsets = np.concatenate([offsets, BEAD_ANGLES])
+            depths = np.concatenate([depths, -BEAD_RISE * (table is not FLAT)])
+        angles = (centres[:, None] + pitch * offsets).ravel()
+        radius = np.tile(r - depths * pitch * r, flutes)
         ring = np.stack([radius * np.sin(angles), -radius * np.cos(angles), np.full(len(angles), z)], axis=1)
         points.append(np.concatenate([ring, ring[:1]]))
     us = _run_length(points[len(points) // 2])
-    mb.grid(points, us * _whole_repeats(us[-1], mat) / us[-1], [z for z, _, _ in rows], mat)
+    zs = [z for z, _, _ in rows]
+    _drums(mb, points, us * _whole_repeats(us[-1], mat) / us[-1], zs, zs, mat, style)
     mb.lathe(_astragal(height, unit), mat, segments=3 * flutes)
 
 
@@ -558,17 +711,33 @@ def _pilaster_strip(low, high, centres, half, width, table):
     return samples + [(high, 0.0)]
 
 
-def _pilaster_shaft(mb, height, unit, depth, mat, flutes):
-    foot, body, neck = _shaft_silhouette(height, unit, 1)
-    flute = unit / (1.25 * flutes + 0.55)
-    half, pitch = flute / 2, 1.25 * flute
-    side_count = max(int((depth - 0.55 * flute) / pitch), 0)
-    fronts = (np.arange(flutes) - (flutes - 1) / 2) * pitch
-    sides = -depth / 2 + (np.arange(side_count) - (side_count - 1) / 2) * pitch
-    offsets = [(r - unit / 2, z) for r, z in foot] + [(r - UPPER_RATIO * unit / 2, z) for r, z in body + neck]
+def _pilaster_rows(height, unit, mat, half, style):
+    """(outward offset, z, width share, depth table) for every ring of a pilaster shaft. half is None without flutes."""
+    foot, body, neck = _shaft_silhouette(height, unit, 1, style.base_h)
+    upper = UPPER_RATIO * unit / 2
+    offsets = [(r - unit / 2, z) for r, z in foot] + [(0.0 if style.straight else r - upper, z) for r, z in body] + [(r - upper, z) for r, z in neck]
     outs, levels = zip(*offsets)
-    rows = [(float(np.interp(z, levels, outs)), z, w, table) for z, w, table in _shaft_rows(foot, body, neck, half, unit, mat not in UNCABLED_SHAFTS)]
-    rows += [(r - UPPER_RATIO * unit / 2, z, 1.0, FLAT) for r, z in _astragal(height, unit)[1:]]
+    if half is None:
+        rows = [(out, z, 1.0, FLAT) for out, z in offsets]
+    else:
+        shaft = _shaft_rows(foot, body, neck, half, unit, _cable_top(style, foot, neck, mat))
+        rows = [(float(np.interp(z, levels, outs)), z, w, table) for z, w, table in shaft]
+    return rows + [(r - upper, z, 1.0, FLAT) for r, z in _astragal(height, unit)[1:]]
+
+
+def _flute_layout(unit, flutes):
+    """Half width of a flute and the flute centres on a face of width unit."""
+    if not flutes:
+        return None, None, np.array([])
+    flute = unit / (1.25 * flutes + 0.55)
+    return flute / 2, 1.25 * flute, (np.arange(flutes) - (flutes - 1) / 2) * 1.25 * flute
+
+
+def _pilaster_shaft(mb, height, unit, depth, mat, flutes, style):
+    half, pitch, fronts = _flute_layout(unit, flutes)
+    side_count = max(int((depth - 1.10 * half) / pitch), 0) if flutes else 0
+    sides = -depth / 2 + (np.arange(side_count) - (side_count - 1) / 2) * (pitch or 0)
+    rows = _pilaster_rows(height, unit, mat, half, style)
     points = []
     for out, z, width, table in rows:
         x_edge, y_edge = unit / 2 + out, -depth - out
@@ -577,22 +746,46 @@ def _pilaster_shaft(mb, height, unit, depth, mat, flutes):
         left = [(inward - x_edge, y, z) for y, inward in reversed(side)]
         right = [(x_edge - inward, y, z) for y, inward in side]
         points.append(left + [(x, y_edge + inward, z) for x, inward in front] + right)
-    vs = _run_length([(out, z) for out, z, _, _ in rows])
-    mb.grid(points, _run_length(points[len(points) // 2]), vs, mat)
+    _drums(mb, points, _run_length(points[len(points) // 2]), *_heights(rows), mat, style)
 
 
-def _pilaster_base(mb, unit, depth, mat):
+def _heights(rows):
+    return _run_length([(out, z) for out, z, _, _ in rows]), [z for _, z, _, _ in rows]
+
+
+def _corner_shaft(mb, height, unit, depth, embed, mat, flutes, style):
+    half, _, centres = _flute_layout(unit, flutes)
+    rows = _pilaster_rows(height, unit, mat, half, style)
+    points = []
+    for out, z, width, table in rows:
+        x_edge, y_edge, far = unit / 2 + out, -depth - out, unit - depth + out
+        front = _pilaster_strip(-x_edge, x_edge, centres, half or 0, width, table)
+        side = _pilaster_strip(y_edge, far, centres + unit / 2 - depth, half or 0, width, table)
+        ring = [(-x_edge, 0.0, z)] + [(x, y_edge + inward, z) for x, inward in front]
+        points.append(ring + [(x_edge - inward, y, z) for y, inward in side] + [(unit / 2 - embed, far, z)])
+    _drums(mb, points, _run_length(points[len(points) // 2]), *_heights(rows), mat, style)
+
+
+def _pilaster_base(mb, unit, depth, mat, style):
     half, proud = unit / 2, 0.175 * unit
-    mb.box(-half - proud, half + proud, -depth - proud, 0, 0, 0.160 * unit, mat, skip="Y")
-    mb.sweep(_attic_rings(unit, -0.5), [(-half, 0, 0), (-half, -depth, 0), (half, -depth, 0), (half, 0, 0)], mat)
+    mb.box(-half - proud, half + proud, -depth - proud, 0, 0, style.plinth_h * unit, mat, skip="Y")
+    mb.sweep(_base_rings(style, unit, -0.5), [(-half, 0, 0), (-half, -depth, 0), (half, -depth, 0), (half, 0, 0)], mat)
 
 
-def _drop_wall_faces(mb):
-    """Flatten everything behind the wall plane y = 0 onto it and remove the faces that end up there."""
-    mb.verts = [(x, min(y, 0.0), z) for x, y, z in mb.verts]
+def _corner_base(mb, unit, depth, embed, mat, style):
+    half, proud, plinth = unit / 2, 0.175 * unit, style.plinth_h * unit
+    path = [(-half, 0, 0), (-half, -depth, 0), (half, -depth, 0), (half, unit - depth, 0), (half - embed, unit - depth, 0)]
+    mb.sweep([(proud, 0), (proud, plinth), (0, plinth)], path, mat)
+    mb.sweep(_base_rings(style, unit, -0.5), path, mat)
+
+
+def _drop_wall_faces(mb, embedded=lambda x, y: (x, min(y, 0.0), y >= -1e-4)):
+    """Flatten everything behind the wall onto it and remove the faces that end up there. embedded(x, y) -> x, y, on the wall."""
+    placed = [embedded(x, y) for x, y, _ in mb.verts]
+    mb.verts = [(x, y, z) for (x, y, _), (_, _, z) in zip(placed, mb.verts)]
     faces, uvs, slots, cursor = [], [], [], 0
     for face, slot in zip(mb.faces, mb.face_slots):
-        if min(mb.verts[i][1] for i in face) < -1e-4:
+        if not all(placed[i][2] for i in face):
             faces.append(face)
             slots.append(slot)
             uvs.extend(mb.uvs[cursor : cursor + len(face)])
@@ -600,36 +793,132 @@ def _drop_wall_faces(mb):
     mb.faces, mb.uvs, mb.face_slots = faces, uvs, slots
 
 
-def column_mesh(height, lower_d, shaft, trim, flutes=0):
+def _mesh_name(kind, *parts, style):
+    sizes = [f"{part:.2f}" if isinstance(part, float) else str(part) for part in parts]
+    return "_".join([kind, *sizes] + ([style.name] if style.name else []))
+
+
+def _column_base(mb, unit, mat, style):
+    plinth = max(0.675, 0.684 * style.double_scotia) * unit
+    mb.box(-plinth, plinth, -plinth, plinth, 0, style.plinth_h * unit, mat)
+    mb.lathe(_base_rings(style, unit, 0.0), mat, segments=40 if style.light else 72 if style.double_scotia else 56)
+
+
+def _column_shaft(mb, height, unit, mat, flutes, style):
+    if flutes:
+        _fluted_shaft(mb, height, unit, mat, flutes, style)
+    else:
+        _plain_shaft(mb, height, unit, mat, style)
+
+
+def column_mesh(height, lower_d, shaft, trim, flutes=0, style=DEFAULT_STYLE):
     """Corinthian column. With flutes, marble shafts other than marble_weathered carry cables in the lower third."""
 
     def build(name):
         mb = kit.MeshBuilder(name)
-        plinth = 0.675 * lower_d
-        mb.box(-plinth, plinth, -plinth, plinth, 0, 0.160 * lower_d, trim)
-        mb.lathe(_attic_rings(lower_d, 0.0), trim, segments=56)
-        if flutes:
-            _fluted_shaft(mb, height, lower_d, shaft, flutes)
-        else:
-            _plain_shaft(mb, height, lower_d, shaft)
-        _capital(mb, _RoundPlan(lower_d), height - CAPITAL_H * lower_d, trim)
+        _column_base(mb, lower_d, trim, style)
+        _column_shaft(mb, height, lower_d, shaft, flutes, style)
+        _capital(mb, _RoundPlan(lower_d), height - CAPITAL_H * lower_d, trim, style)
         return mb.to_mesh(SMOOTH_ANGLE)
 
-    return _cached(f"column_{height:.2f}_{lower_d:.2f}_{shaft}_{trim}_{flutes}", build)
+    return _cached(_mesh_name("column", float(height), float(lower_d), shaft, trim, flutes, style=style), build)
 
 
-def pilaster_mesh(height, width, depth, shaft, trim, flutes=7):
+def column_shaft_mesh(height, lower_d, shaft, flutes=0, style=DEFAULT_STYLE):
+    """Shaft alone, at its place in a column of this height."""
+
+    def build(name):
+        mb = kit.MeshBuilder(name)
+        _column_shaft(mb, height, lower_d, shaft, flutes, style)
+        return mb.to_mesh(SMOOTH_ANGLE)
+
+    return _cached(_mesh_name("column_shaft", float(height), float(lower_d), shaft, flutes, style=style), build)
+
+
+def column_trim_mesh(height, lower_d, trim, style=DEFAULT_STYLE):
+    """Base and capital alone, so that columns of different stones share them."""
+
+    def build(name):
+        mb = kit.MeshBuilder(name)
+        _column_base(mb, lower_d, trim, style)
+        _capital(mb, _RoundPlan(lower_d), height - CAPITAL_H * lower_d, trim, style)
+        return mb.to_mesh(SMOOTH_ANGLE)
+
+    return _cached(_mesh_name("column_trim", float(height), float(lower_d), trim, style=style), build)
+
+
+def pilaster_mesh(height, width, depth, shaft, trim, flutes=7, style=DEFAULT_STYLE):
     """Corinthian pilaster that projects depth from the wall; base and capital project about 0.2 width further."""
 
     def build(name):
         mb = kit.MeshBuilder(name)
-        _pilaster_base(mb, width, depth, trim)
-        _pilaster_shaft(mb, height, width, depth, shaft, flutes)
-        _capital(mb, _FlatPlan(width, depth), height - CAPITAL_H * width, trim)
+        _pilaster_base(mb, width, depth, trim, style)
+        _pilaster_shaft(mb, height, width, depth, shaft, flutes, style)
+        _capital(mb, _FlatPlan(width, depth), height - CAPITAL_H * width, trim, style)
         _drop_wall_faces(mb)
         return mb.to_mesh(SMOOTH_ANGLE)
 
-    return _cached(f"pilaster_{height:.2f}_{width:.2f}_{depth:.2f}_{shaft}_{trim}_{flutes}", build)
+    return _cached(_mesh_name("pilaster", float(height), float(width), float(depth), shaft, trim, flutes, style=style), build)
+
+
+def corner_pilaster_mesh(height, width, depth, embed, shaft, trim, flutes, style, lean=0.0, mirror=False):
+    """Pilaster at the corner of an opening with two full faces.
+
+    Origin: the outer corner of the shaft. The front looks to -Y and runs to -X, depth in front of its wall. The second face
+    looks to +X and runs to +Y; its wall lies embed behind it. lean turns the second face outward, in degrees. mirror swaps left and right.
+    """
+
+    def embedded(x, y):
+        behind_front, behind_side = y, width / 2 - embed - x
+        if min(behind_front, behind_side) < -1e-4:
+            return x, y, False
+        return (x, 0.0, True) if behind_front < behind_side else (width / 2 - embed, y, True)
+
+    def build(name):
+        mb = kit.MeshBuilder(name)
+        _corner_base(mb, width, depth, embed, trim, style)
+        _corner_shaft(mb, height, width, depth, embed, shaft, flutes, style)
+        _capital(mb, _CornerPlan(width, depth, embed), height - CAPITAL_H * width, trim, style)
+        _drop_wall_faces(mb, embedded)
+        slope = math.tan(math.radians(lean))
+        mb.verts = [(x - width / 2 + slope * max(y + depth, 0.0), y + depth, z) for x, y, z in mb.verts]
+        mesh = mb.to_mesh(SMOOTH_ANGLE)
+        if mirror:
+            mesh.transform(Matrix.Scale(-1, 4, (1, 0, 0)))
+            mesh.flip_normals()
+        return mesh
+
+    side = "left" if mirror else "right"
+    return _cached(_mesh_name("pilaster_corner", float(height), float(width), shaft, trim, flutes, float(lean), side, style=style), build)
+
+
+def folded_pilaster_mesh(height, width, depth, shaft, trim, flutes, style):
+    """Pilaster folded into an inner corner: one half on each wall.
+
+    Origin: the corner. One wall runs along +X and looks to -Y, the other runs along -Y and looks to +X.
+    """
+
+    def build(name):
+        source = pilaster_mesh(height, width, depth, shaft, trim, flutes, style)
+        half = bmesh.new()
+        half.from_mesh(source)
+        bmesh.ops.translate(half, vec=(depth, 0, 0), verts=half.verts)
+        geometry = [*half.verts, *half.edges, *half.faces]
+        bmesh.ops.bisect_plane(half, geom=geometry, plane_co=(0, 0, 0), plane_no=(1, 1, 0), clear_inner=True)
+        copy = bmesh.ops.duplicate(half, geom=[*half.verts, *half.edges, *half.faces])["geom"]
+        verts, faces = ([g for g in copy if isinstance(g, kind)] for kind in (bmesh.types.BMVert, bmesh.types.BMFace))
+        bmesh.ops.transform(half, matrix=Matrix(((0, -1, 0, 0), (-1, 0, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1))), verts=verts)
+        bmesh.ops.reverse_faces(half, faces=faces)
+        bmesh.ops.remove_doubles(half, verts=half.verts, dist=1e-4)
+        mesh = bpy.data.meshes.new(name)
+        half.to_mesh(mesh)
+        half.free()
+        for material in source.materials:
+            mesh.materials.append(material)
+        mesh.set_sharp_from_angle(angle=math.radians(SMOOTH_ANGLE))
+        return mesh
+
+    return _cached(_mesh_name("pilaster_folded", float(height), float(width), shaft, trim, flutes, style=style), build)
 
 
 class _Console:
@@ -691,6 +980,19 @@ def _console_leaf(mb, console, half, h, mat):
     path = np.concatenate([belly, belly[-1] + np.stack([curl_out, curl_z], axis=1)[1:]])
     spine = (_run_length(path), path[:, 0], path[:, 1])
     _add_leaf(mb, LEAF_CALYX, lambda x, out: (x, -out), 0.70 * half, spine, 0.0, 0.035 * h, -0.05 * h, 0.05 * h, 0.0, mat, 3)
+
+
+def rosette_mesh(radius, mat):
+    """Flower for a coffer, centred on the origin and looking down."""
+
+    def build(name):
+        mb = kit.MeshBuilder(name)
+        _fleuron(mb, np.array([0.0, 0.0]), np.array([0.0, -1.0]), 0.0, radius, mat)
+        mesh = mb.to_mesh(SMOOTH_ANGLE)
+        mesh.transform(Matrix.Rotation(math.radians(90), 4, "X"))
+        return mesh
+
+    return _cached(f"rosette_{radius:.2f}_{mat}", build)
 
 
 def modillion_mesh(width, height, projection, mat):

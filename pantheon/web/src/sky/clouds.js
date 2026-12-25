@@ -205,7 +205,7 @@ void main() {
   ambientTop = mix(ambientTop, dot(ambientTop, vec3(0.2126, 0.7152, 0.0722)) * vec3(0.95, 1.0, 1.06), uAir.z * 0.85);
   float cosLight = dot(dir, uLightDir);
   vec3 sky = clearSky(dir);
-  vec3 dullSky = (ambientTop + uLight * max(uLightDir.y, 0.0) * 0.318 * sunTransmittance(GROUND + 1.0, uLightDir.y)) * uAir.w + uCityGlow * 0.55;
+  vec3 dullSky = (ambientTop + uLight * max(uLightDir.y, 0.0) * 0.318 * sunTransmittance(GROUND + 1.0, uLightDir.y)) * uAir.w + uHorizonGlow * 0.55;
   sky = mix(sky, dullSky, uAir.z);
 
   float phase0 = 0.62 * henyey(0.80, cosLight) + 0.28 * henyey(-0.22, cosLight) + 0.10 * henyey(0.965, cosLight);

@@ -21,7 +21,7 @@ import kit
 import stage
 import weathering
 
-ALL_PARTS = ["floor", "interior_lower", "interior_upper", "drum_dome", "block", "portico", "site"]
+ALL_PARTS = ["floor", "interior_lower", "interior_upper", "drum_dome", "block", "portico", "site", "fit_apse", "fit_furniture", "fit_west", "fit_south", "fit_east_tombs", "fit_east_joseph"]
 
 
 def triple(text):
@@ -105,8 +105,9 @@ def main():
     for name, shot in shots.items():
         stage.light(args.light or shot.pop("light", "ext"))
         shot.pop("light", None)
+        stops = shot.pop("exposure", 0.0)
         stage.camera(clip=args.clip, **shot)
-        stage.render(out / f"{args.prefix}_{name}.png")
+        stage.render(out / f"{args.prefix}_{name}.png", stops=stops)
     if args.glb:
         path = Path(args.glb).resolve()
         bpy.ops.export_scene.gltf(filepath=str(path), export_format="GLB", export_image_format="JPEG", export_vertex_color="MATERIAL", export_cameras=False, export_lights=False)

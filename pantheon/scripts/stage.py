@@ -10,6 +10,7 @@ from mathutils import Vector
 
 import kit
 
+# exposure: stops more than the other views with the same light.
 VIEWS = {
     "front": dict(cam=(0, -122, 5), look=(0, -30, 18.2), lens=42),
     "corner": dict(cam=(-40, -84, 3.0), look=(1, -34, 14.5), lens=30),
@@ -24,13 +25,14 @@ VIEWS = {
     "inscription": dict(cam=(-10, -66, 5), look=(-1, -49, 16.5), lens=50),
     "capital": dict(cam=(-20.5, -53.8, 12.2), look=(-15.9, -48.3, 13.4), lens=70),
     "interior": dict(cam=(0, -20.5, 1.75), look=(0, 10, 13.2), lens=15, light="int"),
-    "interior_entrance": dict(cam=(0, 19.0, 1.75), look=(0, -12, 12.5), lens=15, light="int"),
+    "interior_entrance": dict(cam=(0, 12.4, 1.75), look=(0, -12, 12.5), lens=15, light="int"),
     "interior_level": dict(cam=(-12, -13, 1.75), look=(9, 12, 7.4), lens=22, light="int"),
     "interior_up": dict(cam=(0, 0, 1.6), look=(0, 0.02, 40), lens=14, light="int"),
     "dome_inner": dict(cam=(0, -17, 3), look=(0, 9, 31), lens=17, light="int"),
     "attic": dict(cam=(-15, 0, 9), look=(20, 4, 17.0), lens=30, light="int"),
     "exedra": dict(cam=(4, 2, 1.8), look=(20, 0.5, 6.6), lens=24, light="int"),
     "apse": dict(cam=(0, 2, 1.8), look=(0, 22, 9.0), lens=24, light="int"),
+    "semidome": dict(cam=(2.0, 21.0, 13.8), look=(-0.85, 25.6, 15.1), lens=40, light="int", exposure=2.3),
     "aedicule": dict(cam=(9.0, 5.5, 2.0), look=(20.0, 8.3, 5.0), lens=32, light="int"),
     "floor_top": dict(cam=(0, 0, 40), look=(0, 0.02, 0), lens=26, light="int"),
 }
@@ -191,10 +193,13 @@ def gpu_turn():
             msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
 
 
-def render(path, scene=None):
+def render(path, scene=None, stops=0.0):
     scene = scene or bpy.context.scene
     scene.render.filepath = str(path)
+    usual = scene.view_settings.exposure
+    scene.view_settings.exposure = usual + stops
     with gpu_turn():
         started = time.time()
         bpy.ops.render.render(write_still=True, scene=scene.name)
+    scene.view_settings.exposure = usual
     print(f"RENDERED {path} in {time.time() - started:.0f}s", flush=True)

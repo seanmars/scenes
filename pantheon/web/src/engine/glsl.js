@@ -1,3 +1,4 @@
+export const glslFloat = (value) => value.toFixed(4);
 export const COMMON = /* glsl */ `
 #define PI 3.14159265359
 #define saturate(x) clamp(x, 0.0, 1.0)
@@ -43,36 +44,38 @@ vec2 vogel(int index, int count, float angle) {
 
 export const SHADOW = /* glsl */ `
 uniform highp sampler2D uShadowMap;
-uniform mat4 uShadowNear;
-uniform mat4 uShadowFar;
-uniform vec4 uShadowNearInfo;
-uniform vec4 uShadowFarInfo;
+uniform highp sampler2D uShadowWideMap;
+uniform mat4 uShadowMatrix[3];
+uniform vec4 uShadowInfo[3];
 uniform vec3 uLightDir;
 uniform vec3 uLightColor;
 uniform float uLightAngle;
 
-float shadowDepth(vec2 uv, float tile) { return textureLod(uShadowMap, vec2((uv.x + tile) * 0.5, uv.y), 0.0).r; }
+float shadowDepth(vec2 uv, int tile) {
+  if (tile == 2) return textureLod(uShadowWideMap, uv, 0.0).r;
+  return textureLod(uShadowMap, vec2((uv.x + float(tile)) * 0.5, uv.y), 0.0).r;
+}
 bool insideTile(vec3 q) { return all(greaterThan(q, vec3(0.004, 0.004, 0.0))) && all(lessThan(q, vec3(0.996, 0.996, 1.0))); }
 
 float shadowTap(vec3 p) {
-  vec3 q = (uShadowNear * vec4(p, 1.0)).xyz;
-  if (insideTile(q)) return step(q.z - uShadowNearInfo.w, shadowDepth(q.xy, 0.0));
-  q = (uShadowFar * vec4(p, 1.0)).xyz;
-  if (insideTile(q)) return step(q.z - uShadowFarInfo.w, shadowDepth(q.xy, 1.0));
+  for (int tile = 0; tile < 3; tile++) {
+    vec3 q = (uShadowMatrix[tile] * vec4(p, 1.0)).xyz;
+    if (insideTile(q)) return step(q.z - uShadowInfo[tile].w, shadowDepth(q.xy, tile));
+  }
   return 1.0;
 }
 
 float shadowSoft(vec3 p, vec3 n, float noise, int blockerTaps, int filterTaps) {
   float slope = 1.0 - saturate(dot(n, uLightDir));
-  float tile = 0.0;
-  vec4 info = uShadowNearInfo;
-  vec3 q = (uShadowNear * vec4(p + n * info.x * (1.2 + 2.5 * slope), 1.0)).xyz;
-  if (!insideTile(q)) {
-    tile = 1.0;
-    info = uShadowFarInfo;
-    q = (uShadowFar * vec4(p + n * info.x * (1.2 + 2.5 * slope), 1.0)).xyz;
-    if (!insideTile(q)) return 1.0;
+  int tile = 0;
+  vec4 info;
+  vec3 q;
+  for (; tile < 3; tile++) {
+    info = uShadowInfo[tile];
+    q = (uShadowMatrix[tile] * vec4(p + n * info.x * (1.2 + 2.5 * slope), 1.0)).xyz;
+    if (insideTile(q)) break;
   }
+  if (tile == 3) return 1.0;
   float angle = noise * 6.2831853;
   float search = max(50.0 * uLightAngle, info.x * 2.0) / info.y;
   float sum = 0.0, blockers = 0.0;
@@ -88,6 +91,8 @@ float shadowSoft(vec3 p, vec3 n, float noise, int blockerTaps, int filterTaps) {
   return lit / float(filterTaps);
 }
 `;
+
+export const GROUND_ALBEDO = [0.11, 0.125, 0.06];
 
 export const GI = /* glsl */ `
 uniform highp sampler3D uGiInner;
@@ -112,6 +117,16 @@ vec3 skyCube(vec3 n) {
   vec3 w = n * n;
   return PI * (w.x * (n.x < 0.0 ? uSkyLobe[1] : uSkyLobe[0]) + w.y * (n.y < 0.0 ? uSkyLobe[3] : uSkyLobe[2]) + w.z * (n.z < 0.0 ? uSkyLobe[5] : uSkyLobe[4]));
 }
+vec3 openField(vec3 n) {
+  vec3 level = 0.0625 * (uSkyLobe[0] + uSkyLobe[1] + uSkyLobe[4] + uSkyLobe[5]);
+  vec3 up = 0.5 * uSkyLobe[2] + 2.0 * level;
+  vec3 ground = vec3(${GROUND_ALBEDO.join(', ')}) * PI * up + uBounce;
+  vec3 beside = PI * (0.125 * uSkyLobe[2] + level) + 0.5 * ground;
+  vec3 w = n * n;
+  return w.y * (n.y < 0.0 ? ground : PI * up)
+    + w.x * (beside + PI * (0.25 * (n.x < 0.0 ? uSkyLobe[1] : uSkyLobe[0]) - 0.0625 * (uSkyLobe[0] + uSkyLobe[1])))
+    + w.z * (beside + PI * (0.25 * (n.z < 0.0 ? uSkyLobe[5] : uSkyLobe[4]) - 0.0625 * (uSkyLobe[4] + uSkyLobe[5])));
+}
 float volumeFade(vec3 cell, vec4 dims) {
   vec3 edge = min(cell, dims.xyz - 1.0 - cell);
   return smoothstep(0.0, 1.5, min(edge.x, min(edge.y + 1.5, edge.z)));
@@ -130,7 +145,7 @@ vec3 irradianceOuter(vec3 p, vec3 n) {
     left -= w;
     if (left < 0.01) return total;
   }
-  return total + left * (0.72 * skyCube(n) + uBounce * (0.75 - 0.35 * n.y));
+  return total + left * openField(n);
 }
 vec3 irradiance(vec3 p, vec3 n, float inner) {
   return inner > 0.5 ? irradianceInner(p, n) : irradianceOuter(p, n);
@@ -151,6 +166,11 @@ vec3 environmentBrdf(vec3 f0, float rough, float nv) {
   float a004 = min(r.x * r.x, exp2(-9.28 * nv)) * r.x + r.y;
   vec2 ab = vec2(-1.04, 1.04) * a004 + r.zw;
   return f0 * ab.x + ab.y;
+}
+vec3 leafLight(vec3 n, vec3 v, vec3 l, vec3 albedo) {
+  float front = saturate((dot(n, l) + 0.25) / 1.25);
+  float through = 0.35 * pow(saturate(dot(-v, l)), 3.0);
+  return albedo / PI * (front + through * vec3(1.1, 1.15, 0.7));
 }
 vec3 directLight(vec3 n, vec3 v, vec3 l, vec3 albedo, vec3 f0, float rough) {
   float nl = saturate(dot(n, l));

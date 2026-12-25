@@ -1,4 +1,6 @@
-const isInside = ([x, y, z]) => y < 43.2 && (Math.hypot(x, z) < 22 || (Math.abs(x) < 4 && z > 0 && z < 30));
+import { ROTUNDA_R, APSE_CENTRE_R, APSE_R, ENTRANCE_HALF_WIDTH, Z_OCULUS_INNER } from '../dims.json';
+
+const isInside = ([x, y, z]) => y < Z_OCULUS_INNER && (Math.hypot(x, z) < APSE_CENTRE_R + APSE_R || (Math.abs(x) < ENTRANCE_HALF_WIDTH && z > 0 && z < 30));
 const isInPortico = ([x, y, z]) => y < 14 && Math.abs(x) < 17 && z >= 30 && z < 50;
 
 const DOOR_WAY = [[0, 2, 22], [0, 2, 36], [0, 2.4, 55]];
@@ -22,9 +24,16 @@ function overTheTop(a, b) {
   return [middle[0] * push, Math.max(54, a[1], b[1]), middle[2] * push];
 }
 
+function outOfRecess([x, y, z]) {
+  const reach = Math.hypot(x, z);
+  if (reach < ROTUNDA_R - 2 || y > 12 || (Math.abs(x) < ENTRANCE_HALF_WIDTH && z > 0)) return [];
+  const scale = (ROTUNDA_R - 5) / reach;
+  return [[x * scale, y, z * scale]];
+}
+
 export function routeBetween(from, to) {
   const [start, end] = [isInside(from), isInside(to)];
-  if (start && end) return [];
+  if (start && end) return [...outOfRecess(from), ...outOfRecess(to)];
   if (start !== end) {
     const outside = start ? to : from;
     const way = outside[1] > 30 ? OCULUS_WAY : isInPortico(outside) ? DOOR_WAY.slice(0, 2) : DOOR_WAY;

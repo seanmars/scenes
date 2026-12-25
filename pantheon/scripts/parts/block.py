@@ -10,24 +10,22 @@ from mathutils import Matrix, Vector
 import dims as D
 import kit
 import orders
-from parts import interior_lower
 
 COLLECTION = "Block"
 
 BRICK = "brick_roman"
 WEATHERED = "marble_weathered"
 WHITE = "marble_white"
-GIALLO = "marble_giallo"
+GIALLO, GIALLO_ROSA = "marble_giallo", "marble_giallo_rosa"
+AFRICANO, GIALLO_PALE = "marble_africano", "marble_giallo_pale"
 PAVONAZZETTO = "marble_pavonazzetto"
 GREEN = "marble_green"
-PORPHYRY = "porphyry_red"
-BRONZE = "bronze_patina"
+BRONZE = "bronze_door"
 LEAD = "lead_sheet"
 TILE = "roof_tile"
 WOOD = "wood_beam"
 STUCCO = "dome_concrete"
 GARLAND = "relief_garland"
-ORNAMENT = "ornament_cornice"
 DARK = "void_dark"
 
 JOINT = 0.006
@@ -68,9 +66,29 @@ CORNICE_3_CROWN = [(0.70, 0.882), (1.10, 0.882), (1.11, 0.92), (1.17, 0.955), (1
 ROOF_REACH = 1.25
 
 BRONZE_FRONT_Y = -27.72
-LEAF_W, LEAF_H, LEAF_T = 2.18, 7.86, 0.16
-LEAF_OPEN_DEG = 80.0
-Z_TRANSOM = (7.95, 8.70)
+LEAF_W, LEAF_H, LEAF_T = 2.18, 7.52, 0.16
+LEAF_OPEN_DEG = 85.0
+Z_TRANSOM = (7.60, 9.00)
+SCREEN_Y = (-27.60, -27.50)
+SCREEN_BAY_PITCH, SCREEN_BAY_HALF = 0.87, 0.295
+Z_SCREEN_BAY = (9.38, 11.58)
+SCALE_R = SCREEN_BAY_HALF / 4
+
+PASSAGE_PILASTER_BACK_Y = -22.41
+Z_PASSAGE_DADO = (0.46, 1.80, 1.95)
+Z_PASSAGE_STRING = (9.05, 9.26)
+VERDE_FILLET = [(0, 0), (0.022, 0.0), (0.034, 0.012), (0.034, 0.024), (0.016, 0.040), (0, 0.040)]
+Z_FRESCO = (4.42, 5.42)
+FRESCO_Y = -24.85
+VAULT_FACING_Y, VAULT_BRICK_DEPTH = -22.80, -0.02
+VAULT_RIB_Y, VAULT_RIB_DEPTH = (-24.90, -26.55), 0.20
+VAULT_FILLET_Y, VAULT_FILLET_DEPTH = (-26.55, -26.68), 0.12
+Z_DOOR_ARCHITRAVE = 12.33
+DOOR_BORDER = 0.50
+DOOR_ARCHITRAVE = [(-0.05, 0), (0.01, 0), (0.01, 0.219), (0.022, 0.235), (0.036, 0.294), (0.047, 0.294), (0.047, 0.580), (0.068, 0.590), (0.080, 0.601), (0.068, 0.622), (0.080, 0.630), (0.190, 0.748), (0.196, 0.748), (0.196, 0.809)]
+DOOR_FRIEZE = [(0.196, 0.809), (0.012, 0.809), (0.012, 1.472)]
+DOOR_CORNICE = [(0.012, 1.472), (0.030, 1.505), (0.045, 1.510), (0.080, 1.590), (0.095, 1.610), (0.121, 1.645), (0.121, 1.745), (0.220, 1.745), (0.220, 1.878), (0.245, 1.892), (0.245, 1.905), (0.350, 2.005), (0.360, 2.010), (0.627, 2.010), (0.627, 2.140), (0.640, 2.150), (0.670, 2.190), (0.690, 2.205), *orders.cyma_recta((0.690, 2.205), (0.765, 2.293), 6), (0.772, 2.293), (0.772, 2.335), (-0.05, 2.335)]
+LUNETTE_VENTS = [-1.40, 1.32]
 
 
 class Frame:
@@ -903,7 +921,7 @@ def leaf_mesh():
         return bpy.data.meshes[name]
     mb = kit.MeshBuilder(name)
     margin = 0.30
-    panels = [(0.28, 0.78, True), (1.10, 4.45, False), (4.77, 5.25, True), (5.57, 7.05, False), (7.30, 7.62, True)]
+    panels = [(0.28, 0.78, True), (1.10, 4.25, False), (4.55, 5.00, True), (5.28, 6.72, False), (6.96, 7.28, True)]
     for frame in (Frame("x", -LEAF_T / 2, -1), Frame("x", LEAF_T / 2, 1)):
         rects = [frame.rect(margin, LEAF_W - margin, z0, z1) for z0, z1, _ in panels]
         frame.wall(mb, 0, LEAF_W, 0, LEAF_H, BRONZE, rects)
@@ -973,34 +991,42 @@ def bar(mb, frame, p, q, width, out0, out1, mat):
     mb.box(0, length, -out1, -out0, -width / 2, width / 2, mat, "", matrix)
 
 
-def grille(mb, frame, x0, x1, z0, z1):
-    border = 0.09
-    for a, b, c, d in ((x0, x1, z0, z0 + border), (x0, x1, z1 - border, z1), (x0, x0 + border, z0 + border, z1 - border), (x1 - border, x1, z0 + border, z1 - border)):
-        frame.box(mb, a, b, c, d, -0.10, 0.02, BRONZE)
-    x0, x1, z0, z1 = x0 + border, x1 - border, z0 + border, z1 - border
-    pitch = (x1 - x0) / 4
-    rows = max(1, round((z1 - z0) / pitch))
-    height = (z1 - z0) / rows
-    for sign, out in ((1, (-0.060, -0.028)), (-1, (-0.024, 0.006))):
-        for i in range(-rows, 4 + rows):
-            lattice_bar(mb, frame, x0, x1, z0, z1, i, sign, pitch, height, out)
-    rear = Frame("x", frame.plane, -frame.facing)
-    for i in range(1, 4):
-        for j in range(1, rows):
-            stud(mb, frame, x0 + pitch * i, z0 + height * j, 0.006, backed=True)
-            stud(mb, rear, x0 + pitch * i, z0 + height * j, 0.060, backed=True)
+def scale_screen_mesh():
+    """Fish-scale tracery of one bay of the door screen: rows of half rings, each row shifted by half a scale."""
+    name = "block_door_scales"
+    if name in bpy.data.meshes:
+        return bpy.data.meshes[name]
+    mb = kit.MeshBuilder(name)
+    rows = round((Z_SCREEN_BAY[1] - Z_SCREEN_BAY[0]) / SCALE_R)
+    for row in range(rows):
+        for k in range(-4, 5):
+            if (k + row) % 2 == 0:
+                scale_ring(mb, k * SCALE_R, row * SCALE_R, 90 if k == -4 else 180, 90 if k == 4 else 0)
+    return mb.to_mesh()
 
 
-def lattice_bar(mb, frame, x0, x1, z0, z1, i, sign, pitch, height, out):
-    slope = height / pitch
-    a = x0 + i * pitch if sign > 0 else x1 - i * pitch
-    ends = []
-    for x in (x0, x1):
-        z = z0 + (x - a) * sign * slope
-        clamped = min(max(z, z0), z1)
-        ends.append((a + sign * (clamped - z0) / slope, clamped))
-    if math.dist(*ends) > 0.05:
-        bar(mb, frame, *ends, 0.032, *out, BRONZE)
+def scale_ring(mb, x, z, start_deg, end_deg, bar=0.017, depth=0.030):
+    angles = np.radians(np.linspace(start_deg, end_deg, 1 + abs(start_deg - end_deg) // 30))
+    outer, inner = SCALE_R + bar / 2, SCALE_R - bar / 2
+    corners = [(inner, 0), (outer, 0), (outer, depth), (inner, depth), (inner, 0)]
+    points = [[Vector((x + r * math.cos(a), y, z + r * math.sin(a))) for a in angles] for r, y in corners]
+    mb.grid(points, angles * SCALE_R, [0, bar, bar + depth, 2 * bar + depth, 2 * (bar + depth)], BRONZE)
+
+
+def door_screen(mb):
+    """Bronze screen above the transom: six tall bays between flat mullions, moulded on both faces."""
+    front, back = Frame("x", SCREEN_Y[0], -1), Frame("x", SCREEN_Y[1], 1)
+    w, (z0, z1) = D.DOOR_HALF_WIDTH, Z_SCREEN_BAY
+    centres = [SCREEN_BAY_PITCH * (k - 2.5) for k in range(6)]
+    bays = [(c - SCREEN_BAY_HALF, c + SCREEN_BAY_HALF) for c in centres]
+    rim = [(0, 0), (0.018, 0), (0.018, 0.018), (0.006, 0.035), (0, 0.035)]
+    for frame in (front, back):
+        frame.wall(mb, -w, w, Z_TRANSOM[1], D.Z_DOOR_TOP, BRONZE, [frame.rect(*bay, z0, z1) for bay in bays])
+        for a, b in bays:
+            frame.border(mb, rim, a - 0.05, b + 0.05, z0 - 0.05, z1 + 0.05, BRONZE)
+    for c, bay in zip(centres, bays):
+        front.reveal(mb, front.rect(*bay, z0, z1), SCREEN_Y[1] - SCREEN_Y[0], BRONZE)
+        kit.place(scale_screen_mesh(), COLLECTION, (c, (SCREEN_Y[0] + SCREEN_Y[1]) / 2 - 0.015, z0))
 
 
 def bronze_door():
@@ -1022,10 +1048,10 @@ def bronze_door():
     frame.run(mb, entablature, -w, w, z0, BRONZE)
     frame.run(mb, orders.cornice_profile(z1 - z0 - 0.36, 0.16), -w, w, z0 + 0.36, BRONZE)
     mb.box(-w, w, BRONZE_FRONT_Y, D.DOOR_WALL_Y[1] - 0.06, z0, z1, BRONZE, skip="yxX")
-    grilles = Frame("x", BRONZE_FRONT_Y + 0.12, -1)
-    thirds = np.linspace(-w, w, 4)
-    for a, b in zip(thirds, thirds[1:]):
-        grille(mb, grilles, a, b, z1, D.Z_DOOR_TOP)
+    rear = Frame("x", D.DOOR_WALL_Y[1] - 0.06, 1)
+    rear.run(mb, raised(orders.architrave_profile(0.36), 0.006), -w, w, z0, BRONZE)
+    rear.run(mb, raised(orders.cornice_profile(0.62, 0.20), 0.006), -w, w, z1 - 0.62, BRONZE)
+    door_screen(mb)
     mb.to_object(COLLECTION)
     hinge_y = D.DOOR_WALL_Y[1] - 0.02
     kit.place(leaf_mesh(), COLLECTION, (-LEAF_W, hinge_y, 0.02), math.radians(LEAF_OPEN_DEG))
@@ -1041,91 +1067,151 @@ def passage():
     mb = kit.MeshBuilder("BlockPassage")
     for side in (-1, 1):
         passage_side(mb, side, rng)
-        passage_entablature(mb, side)
-    passage_vault(mb)
+    passage_vault(mb, rng)
     passage_front(mb, rng)
+    door_entablature(mb)
+    passage_lunette(mb)
     mb.to_object(COLLECTION)
 
 
 def passage_side(mb, side, rng):
+    """Dado, one tall giallo panel in a verde antico border, a moulding and five upright slabs between the capitals."""
     frame = Frame("y", side * D.PASSAGE_HALF_WIDTH, -side)
-    y0, y1 = D.PASSAGE_FRONT_Y, cylinder_y(D.PASSAGE_HALF_WIDTH)
-    frame.wall(mb, y0, y1, 0, D.Z_INNER_CORNICE_BOTTOM, PAVONAZZETTO)
-    first, last = y0 + 0.75, y1 - 0.66
-    mesh = orders.pilaster_mesh(D.INNER_COLUMN_H, interior_lower.PILASTER_W, interior_lower.PILASTER_D, GIALLO, WHITE)
-    for y in (first, last):
-        frame.place(mesh, y, 0)
-    a, b = first + 0.49, last - 0.49
-    for c0, c1 in ((y0, first - 0.49), (a, b), (last + 0.49, y1)):
-        frame.run(mb, [(0, 0), *orders.base_moulding_profile(0.30, 0.07)], c0, c1, 0, WHITE)
-        frame.run(mb, raised(orders.architrave_profile(0.14), 0.03), c0, c1, 1.06, WHITE)
-    string = [(o * 1.4, u) for o, u in orders.architrave_profile(0.36)] + [(o + 0.05, u + 0.36) for o, u in orders.cornice_profile(0.24, 0.12)[1:]]
-    marble_panel(mb, frame, a + 0.06, b - 0.06, 0.36, 1.02, GIALLO, PAVONAZZETTO, rng, 0.12)
-    marble_panel(mb, frame, a + 0.06, b - 0.06, 1.24, 5.87, GREEN, PORPHYRY, rng)
-    frame.run(mb, raised(string), a, b, 5.90, WHITE)
-    marble_panel(mb, frame, a + 0.06, b - 0.06, 6.54, 9.02, GREEN, GIALLO, rng)
-    frame.run(mb, raised(orders.architrave_profile(0.23), 0.03, 1.8), a, b, 9.05, WHITE)
-    third = (b - a - 0.12) / 3
-    for i, mat in enumerate((PORPHYRY, GREEN, PORPHYRY)):
-        c = a + 0.06 + third * i
-        marble_panel(mb, frame, c + 0.03, c + third - 0.03, 9.33, 10.55, GIALLO, mat, rng, 0.13)
+    y0, y1 = D.PASSAGE_FRONT_Y, PASSAGE_PILASTER_BACK_Y
+    frame.wall(mb, y0, cylinder_y(D.PASSAGE_HALF_WIDTH), 0, D.Z_ARCH_SPRINGING, PAVONAZZETTO)
+    z_base, z_cap, z_panel = Z_PASSAGE_DADO
+    z_string, z_register = Z_PASSAGE_STRING
+    for a, b in slab_spans(y0, y1, 1.6, rng):
+        slab(mb, frame, a, b, z_base, z_cap, 0.0, 0.030, PAVONAZZETTO, rng, bevel=0.003)
+    frame.run(mb, [(0, 0), *orders.base_moulding_profile(z_base, 0.16), (0, z_base)], y0, y1, 0, WHITE)
+    frame.run(mb, raised(orders.architrave_profile(z_panel - z_cap), 0.04, 2.5), y0, y1, z_cap, WHITE)
+    giallo_panel(mb, frame, y0 + 0.02, y1 - 0.02, z_panel, z_string, rng, fresco=side > 0)
+    frame.run(mb, raised(orders.architrave_profile(z_register - z_string), 0.03, 1.8), y0, y1, z_string, GIALLO)
+    stations = np.linspace(y0, y1, 6)
+    for k, (a, b) in enumerate(zip(stations, stations[1:])):
+        slab(mb, frame, a, b, z_register, D.Z_INNER_CORNICE_BOTTOM + 0.02, 0.0, 0.026, GIALLO if k % 2 else AFRICANO, rng, bevel=0.002)
 
 
-def marble_panel(mb, frame, c0, c1, z0, z1, border_mat, field_mat, rng, width=0.24):
-    c0, c1 = sorted((c0, c1))
+def giallo_panel(mb, frame, c0, c1, z0, z1, rng, fresco):
+    """Tall field of patched slabs. The west wall keeps the trace of a small aedicule above a plastered lower field."""
+    border = 0.17
+    verde_border(mb, frame, c0, c1, z0, z1, border)
+    a, b, low, high = c0 + border, c1 - border, z0 + border, z1 - border
+    if fresco:
+        z_band, z_arch = Z_FRESCO
+        slab(mb, frame, a, b, low, z_band, 0.006, 0.018, STUCCO, rng, bevel=0.002)
+        low = z_band + border
+        frame.box(mb, a, b, z_band, low, 0.006, 0.030, GREEN)
+        for z in (z_band - 0.040, low):
+            frame.run(mb, VERDE_FILLET, a, b, z, WHITE, out=0.006)
+        arch_band(mb, frame, FRESCO_Y, z_arch, 0.36, 0.50, 0.010, 0.024, segments=24, mat=GREEN)
+        for c in (FRESCO_Y - 0.50, FRESCO_Y + 0.36):
+            frame.box(mb, c, c + 0.14, low, z_arch, 0.010, 0.024, GREEN)
+    patchwork(mb, frame, a, b, low, high, rng)
+
+
+def verde_border(mb, frame, c0, c1, z0, z1, width):
     s0, s1 = frame.span(c0, c1)
     steps = [(0, 0.0), (0, -0.030), (width, -0.030), (width, -0.006)]
-    nested(mb, frame.sunk, (s0, s1, z0, z1), steps, border_mat, back=field_mat, uv_offset=shift(rng))
-    moulding = [(0, 0), (0.028, 0.0), (0.045, 0.02), (0.045, 0.04), (0.02, 0.07), (0, 0.07)]
-    frame.border(mb, moulding, c0 + width, c1 - width, z0 + width, z1 - width, WHITE, out=0.006)
+    nested(mb, frame.sunk, (s0, s1, z0, z1), steps, GREEN, back=GIALLO)
+    frame.border(mb, VERDE_FILLET, c0 + width, c1 - width, z0 + width, z1 - width, WHITE, out=0.006)
 
 
-def passage_entablature(mb, side):
-    """Continues the rotunda entablature; every profile line stops on the rotunda cylinder at its own x."""
-    face_x = D.PASSAGE_HALF_WIDTH - interior_lower.FACE_D
-    frame = Frame("y", side * face_x, -side)
-    for profile, mat in interior_lower.main_entablature_courses():
-        rows, us = [], []
-        for out, up in profile:
-            s0, s1 = frame.span(D.PASSAGE_FRONT_Y, cylinder_y(face_x - out))
-            rows.append([frame.at(frame.k * s, D.Z_INNER_CORNICE_BOTTOM + up, out) for s in (s0, s1)])
-            us.append([s0, s1])
-        us, vs = np.array(us), np.array(kit._cumulative(profile))
-        if mat == ORNAMENT:
-            us, vs = interior_lower.Cladding.ornament_uv(us, profile)
-        mb.grid(rows, us, vs, mat)
-    width, height, projection = interior_lower.MODILLION_SIZE
-    mesh = orders.modillion_mesh(width, height, projection, WHITE)
-    z = D.Z_INNER_CORNICE_BOTTOM + interior_lower.MODILLION_SOFFIT_Z - height
-    y = cylinder_y(face_x) - 0.14
-    while y > D.PASSAGE_FRONT_Y + width:
-        frame.place(mesh, y, z, interior_lower.MODILLION_BACK_OUT)
-        y -= interior_lower.MODILLION_SPACING
+def slab_spans(start, end, length, rng):
+    edges = block_edges(start, end, length, rng)
+    return list(zip(edges, edges[1:]))
 
 
-def passage_vault(mb):
-    r, zc = D.PASSAGE_HALF_WIDTH, D.Z_ARCH_SPRINGING
-    y0, y1 = D.PASSAGE_FRONT_Y, -21.95
-    coffered_barrel(mb, r, zc, y0, y1, 9, 4, STUCCO, depths=(0.12, 0.22))
-    surface = barrel_map(r, zc)
-    vs = np.linspace(0, math.pi * r, 65)
-    rows, us = [], []
-    for v in vs:
-        end = cylinder_y(r * math.cos(v / r))
-        rows.append([surface(y1, v, 0), surface(end, v, 0)])
-        us.append([y1, end])
-    mb.grid(rows, np.array(us), np.repeat(vs[:, None], 2, axis=1), STUCCO)
+def patchwork(mb, frame, c0, c1, z0, z1, rng):
+    """Old revetment pieced from slabs of different height and tone."""
+    for a, b in slab_spans(c0, c1, 1.35, rng):
+        for low, high in slab_spans(z0, z1, 1.7, rng):
+            slab(mb, frame, a, b, low, high, 0.006, 0.018, rng.choice([GIALLO, GIALLO_ROSA, GIALLO_ROSA]), rng, bevel=0.002)
+
+
+def vault_section(depth):
+    """(x, z, run) points of the stilted arch, from the left jamb over the crown to the right jamb."""
+    r, z_foot, z_spring = D.PASSAGE_HALF_WIDTH - depth, D.Z_ARCH_SPRINGING, D.Z_ENTRANCE_ARCH_SPRINGING
+    arch = kit.arc_points(0, z_spring, r, 180, 0, 64)
+    points = [(-r, z_foot), *arch, (r, z_foot)]
+    runs = np.concatenate([[0], np.cumsum([math.dist(p, q) for p, q in zip(points, points[1:])])])
+    return points, runs
+
+
+def vault_soffit(mb, depth, y0, y1, mat, rng, slabs=1):
+    """Vault surface between y0 and y1; either end may be a function of x. Each slab has its own place in the stone."""
+    points, runs = vault_section(depth)
+    ends = [[y(x) if callable(y) else y for y in (y0, y1)] for x, _ in points]
+    edges = np.linspace(0, len(points) - 1, slabs + 1).round().astype(int)
+    for first, last in zip(edges, edges[1:]):
+        du, dv = shift(rng) if slabs > 1 else (0.0, 0.0)
+        part = slice(first, last + 1)
+        rows = [[Vector((x, y, z)) for y in pair] for (x, z), pair in zip(points[part], ends[part])]
+        us = np.array(ends[part]) + du
+        mb.grid(rows, us, np.repeat(runs[part][:, None] + dv, 2, axis=1), mat)
+
+
+def vault_step(mb, outer_depth, inner_depth, y, mat, flip=False):
+    """Upright face between two vault surfaces; it looks into the rotunda unless flipped."""
+    (outer, _), (inner, runs) = vault_section(outer_depth), vault_section(inner_depth)
+    rows = [[Vector((x, y, z)) for x, z in section] for section in (outer, inner)]
+    mb.grid(rows, runs, [0, inner_depth - outer_depth], mat, flip)
+
+
+def vault_ring(mb, depth, y_front, y_back, mat, rng, slabs):
+    """Transverse rib: soffit, front and rear face."""
+    vault_soffit(mb, depth, y_back, y_front, mat, rng, slabs)
+    vault_step(mb, VAULT_BRICK_DEPTH, depth, y_front, mat)
+    vault_step(mb, VAULT_BRICK_DEPTH, depth, y_back, mat, flip=True)
+
+
+def passage_vault(mb, rng):
+    """Veined marble facing behind the archivolt, bare brick, a marble rib in front of the lunette."""
+    vault_soffit(mb, 0.0, VAULT_FACING_Y, cylinder_y, GIALLO_PALE, rng, slabs=9)
+    vault_step(mb, VAULT_BRICK_DEPTH, 0.0, VAULT_FACING_Y, GIALLO_PALE, flip=True)
+    vault_soffit(mb, VAULT_BRICK_DEPTH, D.PASSAGE_FRONT_Y, VAULT_FACING_Y, BRICK, rng)
+    vault_ring(mb, VAULT_RIB_DEPTH, *VAULT_RIB_Y, GIALLO_PALE, rng, slabs=9)
+    vault_ring(mb, VAULT_FILLET_DEPTH, *VAULT_FILLET_Y, WHITE, rng, slabs=5)
 
 
 def passage_front(mb, rng):
+    """Plain marble wall round the door: a raised border at the opening, flat slabs beside it."""
     frame = Frame("x", D.PASSAGE_FRONT_Y, 1)
-    door = frame.rect(-D.DOOR_HALF_WIDTH, D.DOOR_HALF_WIDTH, 0, D.Z_DOOR_TOP)
-    r, top = D.PASSAGE_HALF_WIDTH, D.Z_ARCH_SPRINGING + D.PASSAGE_HALF_WIDTH
-    frame.wall(mb, -r, r, 0, top, PAVONAZZETTO, [door])
-    profile = [(-0.02, 0), (0.04, 0), (0.04, 0.25), (0.07, 0.27), (0.07, 0.42), (0.12, 0.52), (0.12, 0.57), (0, 0.57)]
-    w, z = D.DOOR_HALF_WIDTH, D.Z_DOOR_TOP
-    path = [frame.at(w, 0), frame.at(w, z), frame.at(-w, z), frame.at(-w, 0)]
-    mb.sweep(profile, path, WHITE, outward=frame.normal)
+    w, r, z_top = D.DOOR_HALF_WIDTH, D.PASSAGE_HALF_WIDTH, Z_DOOR_ARCHITRAVE
+    door = frame.rect(-w, w, 0, D.Z_DOOR_TOP)
+    frame.wall(mb, -r, r, 0, z_top + 2.2, WEATHERED, [door], out=-0.05)
+    border = w + DOOR_BORDER
+    for side in (-1, 1):
+        for z0, z1 in ((0.0, 5.10), (5.10, 8.72), (8.72, D.Z_DOOR_TOP)):
+            slab(mb, frame, side * w, side * border, z0, z1, -0.05, 0.045, WEATHERED, rng, bevel=0.004)
+        for z0, z1 in ((0.0, 4.20), (4.20, 7.90), (7.90, z_top)):
+            slab(mb, frame, side * border, side * r, z0, z1, -0.05, 0.0, WEATHERED, rng, bevel=0.004)
+    stations = [-border, -1.15, 1.40, border]
+    for a, b in zip(stations, stations[1:]):
+        slab(mb, frame, a, b, D.Z_DOOR_TOP, z_top, -0.05, 0.045, WEATHERED, rng, bevel=0.004)
+
+
+def door_entablature(mb):
+    """Entablature over the inside of the door after Desgodetz, plate XVII."""
+    frame, r, z = Frame("x", D.PASSAGE_FRONT_Y, 1), D.PASSAGE_HALF_WIDTH, Z_DOOR_ARCHITRAVE
+    for profile in (DOOR_ARCHITRAVE, DOOR_FRIEZE, DOOR_CORNICE):
+        frame.run(mb, profile, -r, r, z, WEATHERED, cap=False)
+    egg_row(mb, frame, (-r, z + 0.690), (r, z + 0.690), 0.145, 0.135, 0.120, relief=0.070)
+    egg_row(mb, frame, (-r, z + 0.263), (r, z + 0.263), 0.10, 0.060, 0.022, relief=0.024)
+
+
+def passage_lunette(mb):
+    """Bare brick lunette with a flat relieving arch and two small vents at its foot."""
+    frame = Frame("x", D.PASSAGE_FRONT_Y, 1)
+    r, z = D.PASSAGE_HALF_WIDTH - VAULT_BRICK_DEPTH, D.Z_ENTRANCE_ARCH_SPRINGING
+    foot = math.degrees(math.asin((Z_DOOR_ARCHITRAVE + 2.20 - z) / r))
+    vents = [frame.arch(c, 0.35, 14.70, 15.20, 12) for c in LUNETTE_VENTS]
+    surface = frame.surface()
+    loops = [[surface(s, h) for s, h in vent.outline()] for vent in vents]
+    mb.polygon([surface(s, h) for s, h in kit.arc_points(0, z, r, foot, 180 - foot, 48)], BRICK, loops, x_dir=frame.right)
+    for vent in vents:
+        opening(mb, frame, vent, 0.55, BRICK)
+    arch_band(mb, frame, 0, 11.80, 4.05, 4.65, 0.0, 0.008, a0=48, a1=132, segments=40)
 
 
 def putlogs(frame, c0, c1, zs, rng):

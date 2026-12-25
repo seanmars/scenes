@@ -1,0 +1,968 @@
+[
+ {
+  "name": "art_altar_135_gradine_tavola",
+  "size_m": 1.0,
+  "colour": [
+   0.3294,
+   0.2372,
+   0.2606
+  ],
+  "roughness": 0.271,
+  "metallic": 0.0,
+  "aspect": 14.0,
+  "ground": "stone",
+  "title": "Rome Pantheon 2020 P09 side altar",
+  "author": "unknown",
+  "source": "https://commons.wikimedia.org/wiki/File:Rome_Pantheon_2020_P09_side_altar.jpg",
+  "licence": "CC BY-SA 4.0",
+  "photographer": "Fallaner",
+  "crop": "south_art_altar_135_gradine_tavola.jpg"
+ },
+ {
+  "name": "art_altar_135_tavola",
+  "size_m": 1.0,
+  "colour": [
+   0.374,
+   0.336,
+   0.364
+  ],
+  "roughness": 0.255,
+  "metallic": 0.0,
+  "aspect": 2.7944,
+  "ground": "stone",
+  "title": "Rome Pantheon 2020 P09 side altar",
+  "author": "unknown",
+  "source": "https://commons.wikimedia.org/wiki/File:Rome_Pantheon_2020_P09_side_altar.jpg",
+  "licence": "CC BY-SA 4.0",
+  "photographer": "Fallaner",
+  "crop": "south_art_altar_135_tavola.jpg"
+ },
+ {
+  "name": "art_altar_225_tavola",
+  "size_m": 1.0,
+  "colour": [
+   0.2963,
+   0.1883,
+   0.18
+  ],
+  "roughness": 0.265,
+  "metallic": 0.0,
+  "aspect": 2.8455,
+  "ground": "stone",
+  "title": "Rome - Pantheon - Altar (5186034854)",
+  "author": "unknown",
+  "source": "https://commons.wikimedia.org/wiki/File:Rome_-_Pantheon_-_Altar_(5186034854).jpg",
+  "licence": "CC BY-SA 2.0",
+  "photographer": "Dennis G. Jarvis",
+  "crop": "south_art_altar_225_tavola.jpg"
+ },
+ {
+  "name": "art_altar_frontal",
+  "size_m": 1.0,
+  "colour": [
+   0.2408,
+   0.1904,
+   0.1522
+  ],
+  "roughness": 0.428,
+  "metallic": 0.0,
+  "aspect": 2.6119,
+  "ground": "canvas",
+  "title": "Altar of the Annunciation",
+  "author": "unknown",
+  "source": "https://commons.wikimedia.org/wiki/File:Intérieur_Panthéon_-_Rome_(IT62)_-_2021-08-30_-_25.jpg",
+  "licence": "CC BY-SA 4.0",
+  "photographer": "Chabe01",
+  "crop": "west_a_art_altar_frontal.jpg"
+ },
+ {
+  "name": "art_altar_gradine",
+  "size_m": 1.0,
+  "colour": [
+   0.2468,
+   0.151,
+   0.0891
+  ],
+  "roughness": 0.419,
+  "metallic": 0.0,
+  "aspect": 4.0,
+  "ground": "canvas",
+  "title": "Altar of the Annunciation",
+  "author": "unknown",
+  "source": "https://commons.wikimedia.org/wiki/File:Pantheon_interior,_Rome_,_Italy_(Ank_Kumar)_03.jpg",
+  "licence": "CC BY-SA 4.0",
+  "photographer": "Ank Kumar",
+  "crop": "west_a_art_altar_gradine.jpg"
+ },
+ {
+  "name": "art_annunciation",
+  "size_m": 1.0,
+  "colour": [
+   0.302,
+   0.2358,
+   0.1969
+  ],
+  "roughness": 0.856,
+  "metallic": 0.0,
+  "aspect": 0.59,
+  "ground": "fresco",
+  "title": "Annunciation",
+  "author": "attributed to Melozzo da Forli (Pantheon tradition); Zeri archive: Antoniazzo Romano",
+  "source": "https://commons.wikimedia.org/wiki/File:Attributed_to_Melozzo_da_Forlì-_Annunciation,_c._1510,_Pantheon_of_Rome_2.jpg",
+  "licence": "CC0",
+  "photographer": "Melozzo da Forlì / Antoniazzo Romano",
+  "crop": "west_a_art_annunciation.jpg"
+ },
+ {
+  "name": "art_arms_inlay",
+  "size_m": 1.0,
+  "colour": [
+   0.2938,
+   0.2786,
+   0.2653
+  ],
+  "roughness": 0.568,
+  "metallic": 0.0,
+  "aspect": 0.4486,
+  "ground": "relief",
+  "title": "Inlaid coat of arms",
+  "author": "unknown",
+  "source": "https://commons.wikimedia.org/wiki/File:Angel-Pantheon.jpg",
+  "licence": "CC BY-SA 3.0",
+  "photographer": "Yair Haklai",
+  "crop": "west_a_art_arms_inlay.jpg"
+ },
+ {
+  "name": "art_assumption",
+  "size_m": 1.0,
+  "colour": [
+   0.1546,
+   0.1332,
+   0.129
+  ],
+  "roughness": 0.423,
+  "metallic": 0.0,
+  "aspect": 0.51,
+  "ground": "canvas",
+  "title": "Assumption of the Virgin",
+  "author": "Andrea Camassei",
+  "source": "https://commons.wikimedia.org/wiki/File:Pantheon_(Rome)_2020_09.jpg",
+  "licence": "CC BY-SA 4.0",
+  "photographer": "Nicholas Gemini",
+  "crop": "east_art_assumption.jpg"
+ },
+ {
+  "name": "art_baronino_plaque",
+  "size_m": 1.0,
+  "colour": [
+   0.3267,
+   0.299,
+   0.2751
+  ],
+  "roughness": 0.47,
+  "metallic": 0.0,
+  "aspect": 1.5789,
+  "ground": "engraved",
+  "title": "Plaque of Bartolomeo Baronino",
+  "author": "unknown",
+  "source": "https://commons.wikimedia.org/wiki/File:%CE%A0%CE%AC%CE%BD%CE%B8%CE%B5%CE%BF%CE%BD_%CE%A1%CF%8E%CE%BC%CE%B7%CF%82_2025-10-14_0386.jpg",
+  "licence": "CC BY-SA 4.0",
+  "photographer": "C messier",
+  "crop": "east_art_baronino_plaque.jpg"
+ },
+ {
+  "name": "art_belletti_plaque",
+  "size_m": 1.0,
+  "colour": [
+   0.3556,
+   0.3556,
+   0.3821
+  ],
+  "roughness": 0.491,
+  "metallic": 0.0,
+  "aspect": 1.0417,
+  "ground": "engraved",
+  "title": "Plaque of Domenico Belletti",
+  "author": "unknown",
+  "source": "https://commons.wikimedia.org/wiki/File:R-Corelli.JPG",
+  "licence": "CC0",
+  "photographer": "Bocachete",
+  "crop": "east_art_belletti_plaque.jpg"
+ },
+ {
+  "name": "art_bibbiena_plaque",
+  "size_m": 1.0,
+  "colour": [
+   0.4241,
+   0.3872,
+   0.3668
+  ],
+  "roughness": 0.497,
+  "metallic": 0.0,
+  "aspect": 1.2987,
+  "ground": "engraved",
+  "title": "Plaque of Maria Bibbiena",
+  "author": "unknown",
+  "source": "https://commons.wikimedia.org/wiki/File:Pantheon_-_tombe_di_Maria_Bibiena_e_di_Annibale_Carracci_P1020609.JPG",
+  "licence": "CC BY-SA 3.0",
+  "photographer": "Lalupa",
+  "crop": "east_art_bibbiena_plaque.jpg"
+ },
+ {
+  "name": "art_bonzi_tommaso",
+  "size_m": 1.0,
+  "colour": [
+   0.1212,
+   0.0878,
+   0.0667
+  ],
+  "roughness": 0.4,
+  "metallic": 0.0,
+  "aspect": 0.5086,
+  "ground": "canvas",
+  "title": "Incredulity of St Thomas",
+  "author": "Pietro Paolo Bonzi, called il Gobbo dei Carracci",
+  "source": "https://commons.wikimedia.org/wiki/File:He_or_She?.jpg",
+  "licence": "CC BY 2.0",
+  "photographer": "Andy Hay",
+  "crop": "west_a_art_bonzi_tommaso.jpg"
+ },
+ {
+  "name": "art_braschi_plaque",
+  "size_m": 1.0,
+  "colour": [
+   0.3959,
+   0.402,
+   0.391
+  ],
+  "roughness": 0.481,
+  "metallic": 0.0,
+  "aspect": 1.75,
+  "ground": "engraved",
+  "title": "Plaque for the praecordia of Cardinal Romualdo Braschi Onesti",
+  "author": "unknown",
+  "source": "https://commons.wikimedia.org/wiki/File:Pantheon_-_Praecordia_del_card_Romualdo_Braschi_Onesti_nella_capp_d_Madonna_della_Clemenza_P1020607.JPG",
+  "licence": "CC BY-SA 3.0",
+  "photographer": "Lalupa",
+  "crop": "south_art_braschi_plaque.jpg"
+ },
+ {
+  "name": "art_carracci_plaque",
+  "size_m": 1.0,
+  "colour": [
+   0.3928,
+   0.4013,
+   0.3818
+  ],
+  "roughness": 0.442,
+  "metallic": 0.0,
+  "aspect": 1.2951,
+  "ground": "engraved",
+  "title": "Plaque of Annibale Carracci",
+  "author": "Carlo Maratti (donor), text by Giovan Pietro Bellori",
+  "source": "https://commons.wikimedia.org/wiki/File:Lapide_commemorativa_Annibale_Carracci_Pantheon_Roma.jpg",
+  "licence": "CC BY-SA 4.0",
+  "photographer": "Nicola Quirico",
+  "crop": "east_art_carracci_plaque.jpg"
+ },
+ {
+  "name": "art_ceiling_45",
+  "size_m": 1.0,
+  "colour": [
+   0.1084,
+   0.0902,
+   0.0731
+  ],
+  "roughness": 0.351,
+  "metallic": 0.0,
+  "aspect": 4.1854,
+  "ground": "panel",
+  "title": "Painted ceiling: angel carrying the Cross",
+  "author": "unknown",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Pantheon,_Rome_(14975168536).jpg + https://commons.wikimedia.org/wiki/File:Pantheon_(Roman_Catholic_Church_of_St._Mary_%26_the_Martyrs)_(48424349617).jpg + https://commons.wikimedia.org/wiki/File:20160422_079_Roma_-_Pantheon_(26616630851).jpg",
+  "licence": "CC BY-SA 2.0 + Public domain + CC BY 2.0",
+  "photographer": "Carole Raddato + Gary Todd + Sjaak Kempe",
+  "crop": "west_a_art_ceiling_45.jpg",
+  "completed": 0.16,
+  "note": "Composite of three photographs. Invented (painted by a script, drapery generated with agy): pieces of sky and curtain behind the columns and capitals."
+ },
+ {
+  "name": "art_clemenza_niche_stack",
+  "size_m": 1.0,
+  "colour": [
+   0.193,
+   0.1211,
+   0.0891
+  ],
+  "roughness": 0.857,
+  "metallic": 0.0,
+  "aspect": 0.5957,
+  "ground": "fresco",
+  "title": "Madonna of Clemency between St John the Baptist and St Francis",
+  "author": "Umbrian-Roman school, anonymous",
+  "source": "https://commons.wikimedia.org/wiki/File:Madonna_della_Clemenza_fresco_in_the_Pantheon,_Rome.jpg",
+  "licence": "CC0",
+  "photographer": "Wilfredo Rodríguez (Wilfredor)",
+  "crop": "south_art_clemenza_niche_stack.jpg"
+ },
+ {
+  "name": "art_clemenza_panel_lower",
+  "size_m": 1.0,
+  "colour": [
+   0.2402,
+   0.1772,
+   0.1547
+  ],
+  "roughness": 0.848,
+  "metallic": 0.0,
+  "aspect": 2.6871,
+  "ground": "fresco",
+  "title": "Lower painted marble panel with the monogram of Mary",
+  "author": "anonymous",
+  "source": "https://commons.wikimedia.org/wiki/File:Madonna_della_Clemenza_fresco_in_the_Pantheon,_Rome.jpg",
+  "licence": "CC0",
+  "photographer": "Wilfredo Rodríguez (Wilfredor)",
+  "crop": "south_art_clemenza_panel_lower.jpg"
+ },
+ {
+  "name": "art_clemenza_panel_upper",
+  "size_m": 1.0,
+  "colour": [
+   0.213,
+   0.1757,
+   0.1562
+  ],
+  "roughness": 0.853,
+  "metallic": 0.0,
+  "aspect": 2.7344,
+  "ground": "fresco",
+  "title": "Upper painted marble panel",
+  "author": "anonymous",
+  "source": "https://commons.wikimedia.org/wiki/File:Madonna_della_Clemenza_fresco_in_the_Pantheon,_Rome.jpg",
+  "licence": "CC0",
+  "photographer": "Wilfredo Rodríguez (Wilfredor)",
+  "crop": "south_art_clemenza_panel_upper.jpg"
+ },
+ {
+  "name": "art_consalvi_relief",
+  "size_m": 1.0,
+  "colour": [
+   0.3673,
+   0.3306,
+   0.2933
+  ],
+  "roughness": 0.548,
+  "metallic": 0.0,
+  "aspect": 2.0802,
+  "ground": "relief",
+  "title": "Cardinal Consalvi presents to Pius VII the provinces restored to the Holy See",
+  "author": "Bertel Thorvaldsen",
+  "source": "https://kataloget.thorvaldsensmuseum.dk/en/A612",
+  "licence": "Public domain",
+  "photographer": "Jakob Faurvig, Thorvaldsens Museum",
+  "crop": "south_art_consalvi_relief.jpg"
+ },
+ {
+  "name": "art_consalvi_relief_marble",
+  "size_m": 1.0,
+  "colour": [
+   0.5106,
+   0.5001,
+   0.4756
+  ],
+  "roughness": 0.553,
+  "metallic": 0.0,
+  "aspect": 2.0802,
+  "ground": "relief",
+  "title": "Cardinal Ercole Consalvi restores the Papal Provinces to Pius VII, A612 (plaster model by Bertel Thorvaldsen) (rectified crop, toned to white marble)",
+  "author": "unknown",
+  "source": "https://kataloget.thorvaldsensmuseum.dk/en/A612",
+  "licence": "Public domain",
+  "photographer": "Jakob Faurvig, Thorvaldsens Museum",
+  "crop": "south_art_consalvi_relief_marble.jpg"
+ },
+ {
+  "name": "art_corelli_plaque",
+  "size_m": 1.0,
+  "colour": [
+   0.4842,
+   0.4076,
+   0.3399
+  ],
+  "roughness": 0.457,
+  "metallic": 0.0,
+  "aspect": 1.4184,
+  "ground": "engraved",
+  "title": "Plaque of Arcangelo Corelli",
+  "author": "unknown",
+  "source": "https://commons.wikimedia.org/wiki/File:Iscrizione_funeraria_per_Corelli_nel_Pantheon.jpg",
+  "licence": "CC0",
+  "photographer": "Bouncey2k",
+  "crop": "east_art_corelli_plaque.jpg"
+ },
+ {
+  "name": "art_coronation",
+  "size_m": 1.0,
+  "colour": [
+   0.3349,
+   0.2528,
+   0.1988
+  ],
+  "roughness": 0.85,
+  "metallic": 0.0,
+  "aspect": 0.5364,
+  "ground": "fresco",
+  "title": "Coronation of the Virgin",
+  "author": "Tuscan school, unknown",
+  "source": "https://www.flickr.com/photos/184393744@N06/49351952318/",
+  "licence": "CC BY-SA 2.0",
+  "photographer": "Carole Raddato",
+  "crop": "west_a_art_coronation.jpg"
+ },
+ {
+  "name": "art_cozza_adoration_magi",
+  "size_m": 1.0,
+  "colour": [
+   0.3539,
+   0.245,
+   0.1448
+  ],
+  "roughness": 0.421,
+  "metallic": 0.0,
+  "aspect": 0.8236,
+  "ground": "canvas",
+  "title": "Adoration of the Magi",
+  "author": "Francesco Cozza (NOT Fabrizio Chiari)",
+  "source": "https://commons.wikimedia.org/wiki/File:%CE%A0%CE%AC%CE%BD%CE%B8%CE%B5%CE%BF%CE%BD_%CE%A1%CF%8E%CE%BC%CE%B7%CF%82_2025-10-14_0386.jpg + https://commons.wikimedia.org/wiki/File:Pantheon_interior_(45696759504).jpg",
+  "licence": "CC BY-SA 4.0",
+  "photographer": "C messier + CC BY 2.0 | Deb Nystrom from Ann Arbor, Michigan, USA",
+  "crop": "east_art_cozza_adoration_magi.jpg"
+ },
+ {
+  "name": "art_cozza_adoration_shepherds",
+  "size_m": 1.0,
+  "colour": [
+   0.3366,
+   0.217,
+   0.1238
+  ],
+  "roughness": 0.421,
+  "metallic": 0.0,
+  "aspect": 0.8236,
+  "ground": "canvas",
+  "title": "Adoration of the Shepherds",
+  "author": "Francesco Cozza (NOT Fabrizio Chiari)",
+  "source": "https://commons.wikimedia.org/wiki/File:%CE%A0%CE%AC%CE%BD%CE%B8%CE%B5%CE%BF%CE%BD_%CE%A1%CF%8E%CE%BC%CE%B7%CF%82_2025-10-14_0386.jpg + https://commons.wikimedia.org/wiki/File:Pantheon_(Roman_Catholic_Church_of_St._Mary_%26_the_Martyrs)_(48424447667).jpg",
+  "licence": "CC BY-SA 4.0",
+  "photographer": "C messier + Public domain | Gary Todd from Xinzheng, China",
+  "crop": "east_art_cozza_adoration_shepherds.jpg"
+ },
+ {
+  "name": "art_david_garzi",
+  "size_m": 1.0,
+  "colour": [
+   0.3834,
+   0.2135,
+   0.0539
+  ],
+  "roughness": 0.418,
+  "metallic": 0.0,
+  "aspect": 1.8592,
+  "ground": "canvas",
+  "title": "King David",
+  "author": "Luigi Garzi",
+  "source": "https://commons.wikimedia.org/wiki/File:Rome_(Italy,_October_2019)_-_19_(50589652461).jpg + https://commons.wikimedia.org/wiki/File:Pantheon_interior_(45696759504).jpg",
+  "licence": "CC BY-SA 2.0",
+  "photographer": "Bruno Rijsman + CC BY 2.0 | Deb Nystrom from Ann Arbor, Michigan, USA",
+  "crop": "east_art_david_garzi.jpg"
+ },
+ {
+  "name": "art_eternal_father",
+  "size_m": 1.0,
+  "colour": [
+   0.0759,
+   0.0431,
+   0.0268
+  ],
+  "roughness": 0.405,
+  "metallic": 0.0,
+  "aspect": 1.0766,
+  "ground": "canvas",
+  "title": "Eternal Father",
+  "author": "reconstruction after Giovanni Peruzzini",
+  "source": "generated with agy (Gemini) after the description in ref/interior/east.json",
+  "licence": "generated",
+  "photographer": "",
+  "crop": "east_art_eternal_father_reconstruction.jpg",
+  "note": "Proven by a photograph: head, triangular halo, red cloak, white sleeve. Interpreted: globe and angels. Invented: lower third, details.",
+  "generated": true
+ },
+ {
+  "name": "art_icon_madonna",
+  "size_m": 1.0,
+  "colour": [
+   0.1538,
+   0.1192,
+   0.099
+  ],
+  "roughness": 0.435,
+  "metallic": 0.8,
+  "aspect": 0.5064,
+  "ground": "silver",
+  "title": "Virgin and Child (Hodegetria), copy under a silver cover",
+  "author": "Copy: Geneviève Garnier, 1959. Original: Byzantine or Roman painter",
+  "source": "https://commons.wikimedia.org/wiki/File:Rome_Pantheon_2020_P06.jpg",
+  "licence": "CC BY-SA 4.0",
+  "photographer": "Fallaner",
+  "crop": "apse_art_icon_madonna.jpg"
+ },
+ {
+  "name": "art_indulgentia_plate",
+  "size_m": 1.0,
+  "colour": [
+   0.403,
+   0.307,
+   0.1894
+  ],
+  "roughness": 0.481,
+  "metallic": 0.0,
+  "aspect": 1.8333,
+  "ground": "engraved",
+  "title": "INDVLGENTIA plate",
+  "author": "unknown",
+  "source": "https://commons.wikimedia.org/wiki/File:Pantheon_interior_(45696759504).jpg",
+  "licence": "CC BY 2.0",
+  "photographer": "Deb Nystrom from Ann Arbor, Michigan, USA",
+  "crop": "east_art_indulgentia_plate.jpg"
+ },
+ {
+  "name": "art_labruzzi_pentecost",
+  "size_m": 1.0,
+  "colour": [
+   0.0597,
+   0.0316,
+   0.0137
+  ],
+  "roughness": 0.412,
+  "metallic": 0.0,
+  "aspect": 0.5,
+  "ground": "canvas",
+  "title": "Descent of the Holy Ghost (Pentecost)",
+  "author": "reconstruction after Pietro Labruzzi",
+  "source": "generated with agy (Gemini) after the description in ref/interior/south.json",
+  "licence": "generated",
+  "photographer": "",
+  "crop": "south_art_labruzzi_pentecost_reconstruction.jpg",
+  "note": "Proven by a distant photograph: subject, light and colours only. Invented: all figures, kept dark and soft on purpose. The lowest quarter is hidden in the photographs.",
+  "generated": true
+ },
+ {
+  "name": "art_madonna_cintola",
+  "size_m": 1.0,
+  "colour": [
+   0.1193,
+   0.0826,
+   0.0723
+  ],
+  "roughness": 0.416,
+  "metallic": 0.0,
+  "aspect": 0.4357,
+  "ground": "canvas",
+  "title": "Madonna della Cintola with St Nicholas of Bari",
+  "author": "unknown painter",
+  "source": "https://www.flickr.com/photos/29172291@N00/1162718110/",
+  "licence": "Public domain",
+  "photographer": "Gary Todd from Xinzheng, China",
+  "crop": "west_a_art_madonna_cintola.jpg"
+ },
+ {
+  "name": "art_madonna_clemenza",
+  "size_m": 1.0,
+  "colour": [
+   0.3017,
+   0.185,
+   0.1274
+  ],
+  "roughness": 0.845,
+  "metallic": 0.0,
+  "aspect": 1.1345,
+  "ground": "fresco",
+  "title": "Madonna of Clemency between St John the Baptist and St Francis",
+  "author": "Umbrian-Roman school, anonymous",
+  "source": "https://commons.wikimedia.org/wiki/File:Madonna_della_Clemenza_fresco_in_the_Pantheon,_Rome.jpg",
+  "licence": "CC0",
+  "photographer": "Wilfredo Rodríguez (Wilfredor)",
+  "crop": "south_art_madonna_clemenza.jpg"
+ },
+ {
+  "name": "art_maioli_lorenzo_agnese",
+  "size_m": 1.0,
+  "colour": [
+   0.1825,
+   0.1332,
+   0.1012
+  ],
+  "roughness": 0.419,
+  "metallic": 0.0,
+  "aspect": 0.4814,
+  "ground": "canvas",
+  "title": "St Lawrence and St Agnes",
+  "author": "Clemente Maioli",
+  "source": "https://commons.wikimedia.org/wiki/File:Pantheon_interior,_Rome_,_Italy_(Ank_Kumar)_06.jpg",
+  "licence": "CC BY-SA 4.0",
+  "photographer": "Ank Kumar",
+  "crop": "west_a_art_maioli_lorenzo_agnese.jpg"
+ },
+ {
+  "name": "art_margherita_plaque",
+  "size_m": 1.0,
+  "colour": [
+   0.2146,
+   0.2275,
+   0.2418
+  ],
+  "roughness": 0.485,
+  "metallic": 0.0,
+  "aspect": 2.0312,
+  "ground": "engraved",
+  "title": "Tomb plaque of Queen Margherita",
+  "author": "unknown",
+  "source": "https://commons.wikimedia.org/wiki/File:Tomba_regina_margherita,_roma.jpg",
+  "licence": "Public domain",
+  "photographer": "Fioretti",
+  "crop": "east_art_margherita_plaque.jpg"
+ },
+ {
+  "name": "art_moses_rosa",
+  "size_m": 1.0,
+  "colour": [
+   0.0289,
+   0.0211,
+   0.0147
+  ],
+  "roughness": 0.386,
+  "metallic": 0.0,
+  "aspect": 1.8615,
+  "ground": "canvas",
+  "title": "Moses",
+  "author": "reconstruction after Francesco Rosa",
+  "source": "generated with agy (Gemini) after the description in ref/interior/east.json",
+  "licence": "generated",
+  "photographer": "",
+  "crop": "east_art_moses_rosa_reconstruction.jpg",
+  "note": "Proven by a photograph: the lights on head, forearm, hand, tablet edge and leg, and the dark right end. Invented: everything else.",
+  "generated": true
+ },
+ {
+  "name": "art_perino_plaque",
+  "size_m": 1.0,
+  "colour": [
+   0.4749,
+   0.465,
+   0.4577
+  ],
+  "roughness": 0.472,
+  "metallic": 0.0,
+  "aspect": 0.9346,
+  "ground": "engraved",
+  "title": "Plaque of Perin del Vaga",
+  "author": "unknown",
+  "source": "https://commons.wikimedia.org/wiki/File:Pantheon_-_tombe_di_Bonaccorsi_e_Taddeo_Zuccari_P1020613.JPG",
+  "licence": "CC BY-SA 3.0",
+  "photographer": "Lalupa",
+  "crop": "east_art_perino_plaque.jpg"
+ },
+ {
+  "name": "art_peruzzi_plaque",
+  "size_m": 1.0,
+  "colour": [
+   0.4307,
+   0.3846,
+   0.3434
+  ],
+  "roughness": 0.5,
+  "metallic": 0.0,
+  "aspect": 1.2929,
+  "ground": "engraved",
+  "title": "Plaque of Baldassare Peruzzi",
+  "author": "text of 1536/37, renewed by the citizens of Siena",
+  "source": "https://commons.wikimedia.org/wiki/File:Baldassare_Peruzzi.jpg",
+  "licence": "CC BY-SA 4.0",
+  "photographer": "Cmholm",
+  "crop": "east_art_peruzzi_plaque.jpg"
+ },
+ {
+  "name": "art_phocas_boniface",
+  "size_m": 1.0,
+  "colour": [
+   0.0768,
+   0.0625,
+   0.0401
+  ],
+  "roughness": 0.416,
+  "metallic": 0.0,
+  "aspect": 0.5646,
+  "ground": "canvas",
+  "title": "Emperor Phocas gives the Pantheon to Pope Boniface IV",
+  "author": "reconstruction after anonymous Roman, attributed to Giacomo Zoboli",
+  "source": "generated with agy (Gemini) after the description in ref/interior/south.json",
+  "licence": "generated",
+  "photographer": "",
+  "crop": "south_art_phocas_boniface_reconstruction.jpg",
+  "note": "Proven by a photograph and by the description of a sketch: the composition and the colours. Invented: faces and small details.",
+  "generated": true
+ },
+ {
+  "name": "art_raphael_epitaph",
+  "size_m": 1.0,
+  "colour": [
+   0.4544,
+   0.4316,
+   0.3968
+  ],
+  "roughness": 0.473,
+  "metallic": 0.0,
+  "aspect": 1.2999,
+  "ground": "engraved",
+  "title": "Epitaph of Raphael",
+  "author": "text by Pietro Bembo (or Antonio Tebaldeo)",
+  "source": "https://commons.wikimedia.org/wiki/File:%D0%95%D0%BF%D1%96%D1%82%D0%B0%D1%84%D1%96%D1%8F_%D0%BD%D0%B0_%D0%BD%D0%B0%D0%B4%D0%B3%D1%80%D0%BE%D0%B1%D0%BA%D1%83_%D0%A0%D0%B0%D1%84%D0%B0%D0%B5%D0%BB%D1%8F.jpg",
+  "licence": "CC BY-SA 4.0",
+  "photographer": "Vi Ko",
+  "crop": "east_art_raphael_epitaph.jpg"
+ },
+ {
+  "name": "art_raphael_sarcophagus_front",
+  "size_m": 1.0,
+  "colour": [
+   0.3677,
+   0.2934,
+   0.1618
+  ],
+  "roughness": 0.577,
+  "metallic": 0.0,
+  "aspect": 3.8567,
+  "ground": "relief",
+  "title": "Antique sarcophagus of Raphael",
+  "author": "Roman workshop; gift of Pope Gregory XVI",
+  "source": "https://commons.wikimedia.org/wiki/File:%CE%A0%CE%AC%CE%BD%CE%B8%CE%B5%CE%BF%CE%BD_%CE%A1%CF%8E%CE%BC%CE%B7%CF%82_2025-10-14_0397.jpg",
+  "licence": "CC BY-SA 4.0",
+  "photographer": "C messier",
+  "crop": "east_art_raphael_sarcophagus_front.jpg"
+ },
+ {
+  "name": "art_semidome_mosaic",
+  "size_m": 1.0,
+  "colour": [
+   0.3424,
+   0.2503,
+   0.1163
+  ],
+  "roughness": 0.339,
+  "metallic": 0.4,
+  "aspect": 2.0,
+  "ground": "mosaic",
+  "title": "Mosaic of the semidome",
+  "author": "design under Alessandro Specchi",
+  "source": "https://commons.wikimedia.org/wiki/File:Pantheon_gold_mosaic_ceiling.jpg",
+  "licence": "CC0",
+  "photographer": "Wilfredo Rodríguez (Wilfredor)",
+  "crop": "apse_art_semidome_mosaic.jpg"
+ },
+ {
+  "name": "art_sibyl_cumaean",
+  "size_m": 1.0,
+  "colour": [
+   0.0664,
+   0.0346,
+   0.0192
+  ],
+  "roughness": 0.393,
+  "metallic": 0.0,
+  "aspect": 1.1155,
+  "ground": "canvas",
+  "title": "Cumaean Sibyl",
+  "author": "reconstruction after Ludovico Gimignani",
+  "source": "generated with agy (Gemini) after the description in ref/interior/east.json",
+  "licence": "generated",
+  "photographer": "",
+  "crop": "east_art_sibyl_cumaean_reconstruction.jpg",
+  "note": "Proven by a photograph: only the places of the lights and of the red robe. Invented: everything else.",
+  "generated": true
+ },
+ {
+  "name": "art_sibyl_erythraean",
+  "size_m": 1.0,
+  "colour": [
+   0.0403,
+   0.0278,
+   0.0175
+  ],
+  "roughness": 0.385,
+  "metallic": 0.0,
+  "aspect": 1.1155,
+  "ground": "canvas",
+  "title": "Erythraean Sibyl",
+  "author": "reconstruction after Giovanni Andrea Carlone",
+  "source": "generated with agy (Gemini) after the description in ref/interior/east.json",
+  "licence": "generated",
+  "photographer": "",
+  "crop": "east_art_sibyl_erythraean_reconstruction.jpg",
+  "note": "Proven: subject, painter and size. No photograph shows the canvas, the picture is invented.",
+  "generated": true
+ },
+ {
+  "name": "art_slab_1588",
+  "size_m": 1.0,
+  "colour": [
+   0.4226,
+   0.3466,
+   0.2741
+  ],
+  "roughness": 0.677,
+  "metallic": 0.0,
+  "aspect": 1.1935,
+  "ground": "print",
+  "title": "Inscription of the altar of St Lawrence",
+  "author": "reconstruction after the original",
+  "source": "painted by a script after ref/interior/west_a_inscription_lorenzo_1.jpg",
+  "licence": "generated",
+  "photographer": "",
+  "crop": "west_a_art_slab_1588_reconstruction.jpg",
+  "note": "Proven by a photograph: colours, place and outline of the damp stain. Invented: veins and fine structure. No letters.",
+  "generated": true
+ },
+ {
+  "name": "art_slab_de_bellis",
+  "size_m": 1.0,
+  "colour": [
+   0.5694,
+   0.5708,
+   0.5948
+  ],
+  "roughness": 0.47,
+  "metallic": 0.0,
+  "aspect": 0.9412,
+  "ground": "engraved",
+  "title": "Tomb slab of the De Bellis family",
+  "author": "unknown",
+  "source": "https://www.flickr.com/photos/29172291@N00/1161833119/",
+  "licence": "CC BY 2.0",
+  "photographer": "Andy Hay",
+  "crop": "west_a_art_slab_de_bellis.jpg"
+ },
+ {
+  "name": "art_slab_de_bellis_left",
+  "size_m": 1.0,
+  "colour": [
+   0.5775,
+   0.5715,
+   0.5683
+  ],
+  "roughness": 0.468,
+  "metallic": 0.0,
+  "aspect": 0.7778,
+  "ground": "engraved",
+  "title": "Tomb slab of the De Bellis family",
+  "author": "unknown",
+  "source": "https://commons.wikimedia.org/wiki/File:Pantheon_interior,_Rome_,_Italy_(Ank_Kumar)_03.jpg",
+  "licence": "CC BY-SA 4.0",
+  "photographer": "Ank Kumar",
+  "crop": "west_a_art_slab_de_bellis_left.jpg"
+ },
+ {
+  "name": "art_tabernacle_door",
+  "size_m": 1.0,
+  "colour": [
+   0.3608,
+   0.2658,
+   0.1312
+  ],
+  "roughness": 0.44,
+  "metallic": 0.0,
+  "aspect": 0.6494,
+  "ground": "canvas",
+  "title": "Tabernacle",
+  "author": "unknown",
+  "source": "https://commons.wikimedia.org/wiki/File:Pantheon_interior,_Rome_,_Italy_(Ank_Kumar)_03.jpg",
+  "licence": "CC BY-SA 4.0",
+  "photographer": "Ank Kumar",
+  "crop": "west_a_art_tabernacle_door.jpg"
+ },
+ {
+  "name": "art_umberto_inscription",
+  "size_m": 1.0,
+  "colour": [
+   0.4147,
+   0.2973,
+   0.1267
+  ],
+  "roughness": 0.458,
+  "metallic": 0.0,
+  "aspect": 4.0,
+  "ground": "engraved",
+  "title": "Alabaster slab of Umberto I",
+  "author": "Giuseppe Sacconi and Guido Cirilli; bronze cast by Bastianelli",
+  "source": "https://commons.wikimedia.org/wiki/File:Pantheon_(6).jpg + https://commons.wikimedia.org/wiki/File:%CE%A0%CE%AC%CE%BD%CE%B8%CE%B5%CE%BF%CE%BD_%CE%A1%CF%8E%CE%BC%CE%B7%CF%82_2025-10-14_0391.jpg",
+  "licence": "CC BY-SA 4.0",
+  "photographer": "This Photo was taken by Andrea Bertozzi. Feel free to use my photos, but please  + CC BY-SA 4.0 | C messier",
+  "crop": "east_art_umberto_inscription.jpg"
+ },
+ {
+  "name": "art_vacca_plaque",
+  "size_m": 1.0,
+  "colour": [
+   0.2165,
+   0.2187,
+   0.2033
+  ],
+  "roughness": 0.513,
+  "metallic": 0.0,
+  "aspect": 1.1111,
+  "ground": "engraved",
+  "title": "Plaque of Flaminio Vacca",
+  "author": "unknown",
+  "source": "https://commons.wikimedia.org/wiki/File:Pigna_-_Pantheon_memoria_di_Flaminio_Vacca_1060421.JPG",
+  "licence": "CC BY-SA 3.0",
+  "photographer": "Lalupa",
+  "crop": "east_art_vacca_plaque.jpg"
+ },
+ {
+  "name": "art_ve2_plate",
+  "size_m": 1.0,
+  "colour": [
+   0.1321,
+   0.1126,
+   0.0868
+  ],
+  "roughness": 0.418,
+  "metallic": 0.0,
+  "aspect": 2.4014,
+  "ground": "canvas",
+  "title": "Tomb of King Vittorio Emanuele II, bronze plate",
+  "author": "Manfredo Manfredi (architect)",
+  "source": "https://commons.wikimedia.org/wiki/File:Pantheon_(8).jpg",
+  "licence": "CC BY-SA 4.0",
+  "photographer": "This Photo was taken by Andrea Bertozzi.    Feel free to use my photos, but please mention",
+  "crop": "west_a_art_ve2_plate.jpg"
+ },
+ {
+  "name": "art_zuccari_plaque",
+  "size_m": 1.0,
+  "colour": [
+   0.4715,
+   0.4568,
+   0.4185
+  ],
+  "roughness": 0.489,
+  "metallic": 0.0,
+  "aspect": 1.6954,
+  "ground": "engraved",
+  "title": "Plaque of Taddeo Zuccari",
+  "author": "set by his brother Federico Zuccari",
+  "source": "https://commons.wikimedia.org/wiki/File:Tomb_of_Taddeo_and_Federico_Zuccaro.jpg",
+  "licence": "CC BY-SA 4.0",
+  "photographer": "Allinio",
+  "crop": "east_art_zuccari_plaque.jpg"
+ }
+]

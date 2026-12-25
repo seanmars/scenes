@@ -1,7 +1,9 @@
 """Bake light transport to probes with Cycles. Every condition is one lamp set-up with unit strength.
 
-blender -b ../pantheon.blend -P tools/bake_light.py -- --probes <npz> --city <glb> --out <folder> --part 0/1 [--only name]
+blender -b ../pantheon.blend -P tools/bake_light.py -- --probes <npz> --surroundings <folder> --out <folder> --part 0/1 [--only name]
 Azimuth 0 is the facade side (-Y), 90 is -X (east). Directions that the sun and moon never reach over Rome are skipped.
+The eras share this light, so only the landscape stands around the building. piazza.json gives the street lamps.
+The lamps inside follow today's lighting: ref/interior/apse.json (floodlights) and the hidden lamps named in the other files there.
 Ambient cubes: six small quads per probe, one texel each, in the order +X -X +Y -Y +Z -Z of three.js axes.
 """
 
@@ -16,7 +18,11 @@ import bpy
 import numpy as np
 from mathutils import Vector
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+import dims as D
+
 WIDTH = 1024
+WARM, NEUTRAL, GOLDEN = (1.0, 0.70, 0.42), (1.0, 0.86, 0.68), (1.0, 0.80, 0.56)
 AXES = np.array([(1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1), (0, -1, 0), (0, 1, 0)], np.float32)
 SUN_AZIMUTHS = [15 * k for k in range(24)]
 SUN_ELEVATIONS = [3, 10, 20, 32, 45, 58, 72]
@@ -26,7 +32,7 @@ REACHABLE_FROM_AZIMUTH = {3: 0, 10: 0, 20: 45, 32: 45, 45: 60, 58: 75, 72: 90}
 def arguments():
     parser = argparse.ArgumentParser()
     parser.add_argument("--probes")
-    parser.add_argument("--city")
+    parser.add_argument("--surroundings", type=Path)
     parser.add_argument("--out")
     parser.add_argument("--part", default="0/1")
     parser.add_argument("--only", default="")
@@ -38,7 +44,7 @@ def conditions():
     suns.append(dict(kind="sun", name="sun_000_90", azimuth=0, elevation=90))
     suns.append(dict(kind="sun", name="sun_cal", azimuth=0, elevation=90))
     skies = [dict(kind="sky", name=f"sky_{k}", lobe=k) for k in ("px", "nx", "up", "pz", "nz")]
-    lamps = [dict(kind="lamp", name=f"lamp_{k}", lamp=k) for k in ("dome", "altar", "facade", "portico", "street")]
+    lamps = [dict(kind="lamp", name=f"lamp_{k}", lamp=k) for k in ("dome", "altar", "icon", "facade", "portico", "street")]
     return skies + lamps + suns
 
 
@@ -68,15 +74,6 @@ def prepare_scene():
     scene.world = bpy.data.worlds.new("Bake")
     scene.world.use_nodes = True
     return scene
-
-
-def import_city(path):
-    bpy.ops.import_scene.gltf(filepath=str(Path(path).resolve()))
-    for material in bpy.data.materials:
-        if material.name.split(".")[0] in {"stucco", "city_far"} and material.node_tree:
-            shader = next((n for n in material.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
-            if shader and not shader.inputs["Base Color"].links:
-                shader.inputs["Base Color"].default_value = (0.52, 0.38, 0.26, 1)
 
 
 def probe_object(positions, name):
@@ -175,39 +172,94 @@ def polar(r, azimuth, z):
     return r * math.sin(a), -r * math.cos(a), z
 
 
-def lamp(name, city_json):
-    warm, neutral = (1.0, 0.70, 0.42), (1.0, 0.86, 0.68)
-    made = []
-    if name == "dome":
-        for k in range(32):
-            azimuth = 11.25 * k + 5.6
-            made.append(add_light("L", "SPOT", polar(20.6, azimuth, 13.35), 600, neutral, aim=polar(8, azimuth, 40), spot_size=math.radians(110), spot_blend=0.9, shadow_soft_size=0.25))
-    elif name == "altar":
-        for azimuth in (45, 90, 135, 225, 270, 315):
-            made.append(add_light("L", "POINT", polar(23.6, azimuth, 9.6), 500, warm, shadow_soft_size=0.4))
-        for x in (-2.6, 2.6):
-            made.append(add_light("L", "POINT", (x, 23.2, 3.4), 160, warm, shadow_soft_size=0.3))
-        made.append(add_light("L", "SPOT", (0, 21.2, 12.2), 900, warm, aim=(0, 25.5, 12.0), spot_size=math.radians(150), spot_blend=1.0, shadow_soft_size=0.3))
-        for azimuth in (22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5):
-            made.append(add_light("L", "SPOT", polar(17.4, azimuth, 0.6), 260, warm, aim=polar(21.5, azimuth, 5.0), spot_size=math.radians(75), spot_blend=0.8, shadow_soft_size=0.2))
-    elif name == "facade":
-        for x in (-26, -13, 0, 13, 26):
-            made.append(add_light("L", "SPOT", (x, -76, 9.0), 14000, neutral, aim=(x * 0.5, -48, 17.5), spot_size=math.radians(62), spot_blend=0.8, shadow_soft_size=0.4))
-        for azimuth in range(60, 301, 24):
-            made.append(add_light("L", "SPOT", polar(36.5, azimuth, 0.6), 3200, neutral, aim=polar(28, azimuth, 20), spot_size=math.radians(95), spot_blend=0.9, shadow_soft_size=0.3))
-        for azimuth in range(0, 360, 30):
-            made.append(add_light("L", "SPOT", polar(27.0, azimuth, 31.8), 1500, neutral, aim=polar(12, azimuth, 41), spot_size=math.radians(110), spot_blend=0.9, shadow_soft_size=0.3))
-    elif name == "portico":
-        for x in (-11.45, 11.45):
-            made.append(add_light("L", "SPOT", (x, -40.6, 0.4), 1500, warm, aim=(x, -33, 9), spot_size=math.radians(120), spot_blend=0.9, shadow_soft_size=0.3))
-        for x in (-4.6, 4.6):
-            for y in (-46, -41, -36.5):
-                made.append(add_light("L", "SPOT", (x, y, 0.4), 900, warm, aim=(x * 0.6, y + 1, 18), spot_size=math.radians(100), spot_blend=0.9, shadow_soft_size=0.3))
-        made.append(add_light("L", "POINT", (0, -31.4, 10.2), 700, warm, shadow_soft_size=0.4))
-    elif name == "street":
-        for spot in city_json.get("lamps", []):
-            made.append(add_light("L", "POINT", (spot["x"], spot["y"], spot["z"]), 260, warm, shadow_soft_size=0.25))
-    return made
+def spot(location, aim, energy, colour, cone, size=0.1, blend=0.9):
+    return add_light("L", "SPOT", location, energy, colour, aim=aim, spot_size=math.radians(cone), spot_blend=blend, shadow_soft_size=size)
+
+
+def point(location, energy, colour=WARM, size=0.1):
+    return add_light("L", "POINT", location, energy, colour, shadow_soft_size=size)
+
+
+def dome_floodlights():
+    """Pairs of floodlights on the cornice under the dome, seen at azimuth 132 and 228, aimed up at the coffers."""
+    cornice = D.Z_SPRINGING + 0.2
+    for k in range(8):
+        azimuth = 45 * k + (3 if k > 4 else -3 if 0 < k < 4 else 6)
+        for side in (-22, 22):
+            yield spot(polar(20.9, azimuth + side / 30, cornice), polar(9, azimuth + 180 + side, 38), 2600, GOLDEN, 105, 0.12)
+
+
+WASHED_AZIMUTHS = (45.0, 225.0, 270.0, 315.0)
+
+
+def chapel_lamps():
+    """Hidden behind the architrave over the two free columns of every chapel. In four of them they wash the upper wall in golden light."""
+    for azimuth in D.EXEDRA_SEMICIRCULAR_AZIMUTHS + D.EXEDRA_TRAPEZOID_AZIMUTHS:
+        colour, energy, height = (GOLDEN, 380, 9.6) if azimuth in WASHED_AZIMUTHS else (WARM, 420, 5.5)
+        for side in (-1, 1):
+            place = polar(D.EXEDRA_COLUMN_R + 0.95, azimuth + side * D.EXEDRA_COLUMN_OFFSET_ANGLE, D.Z_INNER_CORNICE_BOTTOM + 0.35)
+            yield spot(place, polar(25.8, azimuth + side * 3, height), energy, colour, 150, 0.12, 1.0)
+
+
+def aedicule_lamps():
+    """Hidden behind the architrave of every aedicule, aimed down at the niche."""
+    for azimuth in D.AEDICULE_TRIANGULAR_AZIMUTHS + D.AEDICULE_SEGMENTAL_AZIMUTHS:
+        for side in (-1, 1):
+            yield spot(polar(D.ROTUNDA_R - 0.62, azimuth + side * 1.9, 6.05), polar(D.ROTUNDA_R + 0.3, azimuth, 3.2), 70, WARM, 120, 0.05, 1.0)
+
+
+def apse_lamps():
+    """On the cornice of the apse for the mosaic, on the main cornice for the high altar."""
+    for side in (-1, 1):
+        yield spot((side * 3.75, D.APSE_CENTRE_R + 0.7, D.Z_ARCH_SPRINGING + 0.25), (-side * 1.0, D.APSE_CENTRE_R + 3.6, D.Z_ARCH_SPRINGING + 3.2), 360, WARM, 140, 0.1, 1.0)
+        yield spot(polar(20.2, D.APSE_AZIMUTH + side * 33, D.Z_INNER_CORNICE_TOP + 0.45), (0, 19.2, 2.4), 1100, WARM, 32, 0.1)
+
+
+def constant_lamps():
+    """Burn all day: two upright strips hidden in the marble frame of the icon over the high altar, one lamp behind the sill of Raphael's tomb."""
+    yield point(polar(21.05, 247.5, 0.45), 6, WARM, 0.04)
+    for side in (-1, 1):
+        yield add_light("L", "AREA", (side * 0.47, 26.02, 7.10), 4, (1.0, 0.72, 0.38), aim=(0, 26.25, 7.12), shape="RECTANGLE", size=0.04, size_y=0.7)
+
+
+def tomb_lamps():
+    """The hanging lamps of the royal tombs. Each light hangs just below its glass."""
+    yield point((-23.75, 0.0, 6.75), 60, WARM, 0.3)
+    yield point((-25.45, 0.0, 1.75), 8, WARM, 0.04)
+    yield point((22.12, -0.05, 8.05), 30, WARM, 0.05)
+    for y in (-3.10, 3.01):
+        yield point((21.91, y, 5.2), 30, WARM, 0.05)
+
+
+def small_spots():
+    """The spot on the sill of the Coronation of the Virgin and the one on a bracket in the Clemenza chapel."""
+    yield spot((19.98, -8.36, 2.18), (20.6, -8.53, 5.0), 45, NEUTRAL, 80, 0.03)
+    yield spot((14.56, 21.02, 3.22), (18.3, 18.3, 3.7), 160, WARM, 45, 0.03)
+
+
+def facade_lamps():
+    for x in (-26, -13, 0, 13, 26):
+        yield spot((x, -76, 9.0), (x * 0.5, -48, 17.5), 14000, NEUTRAL, 62, 0.4, 0.8)
+    for azimuth in range(60, 301, 24):
+        yield spot(polar(36.5, azimuth, 0.6), polar(28, azimuth, 20), 3200, NEUTRAL, 95, 0.3)
+    for azimuth in range(0, 360, 30):
+        yield spot(polar(27.0, azimuth, 31.8), polar(12, azimuth, 41), 1500, NEUTRAL, 110, 0.3)
+
+
+def portico_lamps():
+    for x in (-D.NICHE_X, D.NICHE_X):
+        yield spot((x, -40.6, 0.4), (x, -33, 9), 1500, WARM, 120, 0.3)
+    for x in (-4.6, 4.6):
+        for y in (-46, -41, -36.5):
+            yield spot((x, y, 0.4), (x * 0.6, y + 1, 18), 900, WARM, 100, 0.3)
+    yield point((0, -31.4, 10.2), 700, WARM, 0.4)
+
+
+def lamp(name, posts):
+    if name == "street":
+        return [point((post["x"], post["y"], post["z"]), 260, WARM, 0.25) for post in posts]
+    sets = dict(dome=[dome_floodlights], altar=[chapel_lamps, aedicule_lamps, apse_lamps, tomb_lamps, small_spots], icon=[constant_lamps], facade=[facade_lamps], portico=[portico_lamps])
+    return [light for lamps in sets[name] for light in lamps()]
 
 
 def bake(obj, image, samples, passes):
@@ -231,9 +283,8 @@ def main():
     first = json.loads(str(archive["volumes"]))[0]["dims"]
     inner_count = int(archive["mask"][:first[0] * first[1] * first[2]].sum())
     prepare_scene()
-    import_city(args.city)
-    city_json_path = Path(args.city).with_name("city.json")
-    city_json = json.loads(city_json_path.read_text("utf-8")) if city_json_path.exists() else {}
+    bpy.ops.import_scene.gltf(filepath=str((args.surroundings / "landscape.glb").resolve()))
+    posts = json.loads((args.surroundings / "piazza.json").read_text("utf-8"))["lamps"]
     targets = [(*probe_object(positions[:inner_count], "ProbesInner"), inner_count, 512), (*probe_object(positions[inner_count:], "ProbesOuter"), len(positions) - inner_count, 128)]
     part, parts = map(int, args.part.split("/"))
     jobs = [c for c in conditions() if not args.only or c["name"] in args.only.split(",")][part::parts]
@@ -250,10 +301,13 @@ def main():
             sky(condition["lobe"])
             passes = {"DIRECT", "INDIRECT"}
         else:
-            lights, passes = lamp(condition["lamp"], city_json), {"DIRECT", "INDIRECT"}
+            lights, passes = lamp(condition["lamp"], posts), {"DIRECT", "INDIRECT"}
         boost = 1 if condition["kind"] == "sun" else 3
         values = np.concatenate([bake(obj, image, samples * boost, passes)[:count * 6] for obj, image, count, samples in targets])
-        np.save(target, (values * math.pi).astype(np.float32))
+        partial = target.with_suffix(".part")
+        with partial.open("wb") as handle:
+            np.save(handle, (values * math.pi).astype(np.float32))
+        partial.replace(target)
         for light in lights:
             data = light.data
             bpy.data.objects.remove(light)

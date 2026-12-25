@@ -1,34 +1,20 @@
-YOUR PART: "piazza" - the surroundings: Piazza della Rotonda and the city of Rome around the Pantheon, modelled by Blender Python scripts.
-YOUR FOLDERS: scripts-city\ (Python), assets\city\ (output), shots\ (prefix city_). Also read ..\scripts\kit.py, ..\scripts\parts\site.py, ..\scripts\orders.py and reuse them (import, do not edit).
+YOUR PART: "piazza" - the surroundings of the Pantheon, modelled by Blender Python scripts. The Pantheon is the only building. Do not add any other building in either era.
+YOUR FOLDERS: scripts-surroundings\ (Python), assets\surroundings\ (output). Also read ..\scripts\kit.py and ..\scripts\parts\site.py and reuse them (import, do not edit).
 
-OUTPUT
-  assets\city\city.glb           Draco off, no meshopt, instances as nodes that share one mesh, no cameras or lights. Vertex colours COLOR_0 where useful (multiplied with base colour).
-  assets\city\textures\<material>_{albedo,normal,roughness}.jpg   1024 px, tileable, for every new material. The glb itself references materials by NAME only, without images (the lead binds textures by name).
-  assets\city\materials.json     { name: { size_m, metallic, note } } for new materials. UVs are already scaled like in kit.py (UV 1 = one texture tile).
-  assets\city\city.json          { lamps: [{x,y,z,kind:"wall"|"post"}...], jets: [{x,y,z,vx,vy,vz}...] (fountain water jets, start point and velocity in m/s), waters: [names of water surface objects], masses: [[x0,x1,y0,y1,z_top]...] } in BLENDER coordinates
-  FIRST DELIVERY within your first few minutes: assets\city\masses.glb, plain closed boxes with simple gable or flat tops and one material "stucco" that follow the footprint plan below. The lead bakes global illumination with it. Keep the later detailed facades within 0.6 m of these masses.
+OUTPUT (bash scripts-surroundings/run.sh, blender must be in PATH)
+  landscape.glb    both eras: "Ground" (lawn, meadow, hills), "Tiber", "Kerb", trees and "grass_tuft"
+  piazza.glb       today: fountain with the Obelisco Macuteo, cafe tables and umbrellas, planters, lamp posts, bollards with chains, scooters
+  antiquity.glb    about AD 126: "PedimentEagle" (gilded relief of the pediment), altar, statues on pedestals
+  Draco off, no meshopt, instances as nodes that share one mesh, no cameras or lights. Vertex colours COLOR_0 are multiplied with the base colour, 1 is the maximum. The glb references materials by NAME only, without images (the engine binds textures by name).
+  textures\<material>_{albedo,normal,roughness}.jpg   1024 px, tileable, made by scripts-surroundings\make_textures.py. materials.json lists them. UVs are already scaled like in kit.py (UV 1 = one texture tile).
+  piazza.json      { lamps: [{x,y,z}...] for the light bake, jets: [{x,y,z,vx,vy,vz}...] (fountain water jets, start point and velocity in m/s) } in BLENDER coordinates
+  landscape.json   { low, spacing, count, heights } height of the land in centimetres for the visitor's feet, square grid in three.js axes
 
-FOOTPRINT PLAN (Blender coordinates, metres; ground z = -0.45; x right = west, y negative = north). Buildings are rows of 3 to 5 separate house fronts with their own height, colour and window grid.
-  North row (the view opposite the portico):   y -108 to -122, x -62 to 62, heights 17 to 22, street gaps x -20..-14 and x 22..28.
-  West side of the piazza:                      x 34 to 48,  y -108 to -61, heights 16 to 21.   Street gap y -61..-54.
-  West side of Via della Rotonda:               x 38.5 to 52, y -54 to 34, heights 15 to 20.
-  East side of the piazza:                      x -34 to -48, y -108 to -61, heights 17 to 22.  Street gap y -61..-53.
-  East side of Via della Minerva:               x -38.5 to -52, y -53 to 34, heights 16 to 21.
-  South, behind Via della Palombella:           y 43 to 57, x -52 to 52, heights 16 to 19, one street gap x 14..19.
-  Beyond these rows, out to a radius of about 420 m: blocks of roofs, cheaper with distance. Beyond that a low silhouette ring of hills (about 2 to 5 km, 40 to 130 m high).
-  The cobble ground of the building model covers x and y -110..110 (minus the building outline). You add the ground outside it.
+PLAN (Blender coordinates, metres; ground z = -0.45; x right = west, y negative = north). See scripts-surroundings\site_plan.py.
+  Paving: rounded rectangle x -38 to 38, y -109 to 43, with a travertine kerb 0.34 m wide and 0.13 m high. The cobbles belong to the building model and cover x and y -110..110; the lawn lies on top of them, so it never drops below z = -0.35 there.
+  Lawn and rolling meadow up to about 500 m, the Tiber in the west, the hills of Rome in their true directions between 1.5 and 5 km, end of the ground at 6.8 km below the haze.
+  Trees: groves at the corners of the paving frame the building, the axis from the portico to the north stays open. Keep trunks 9 m clear of the paving.
+  Fountain at (0, -80). Altar at (0, -98), statue rows at x = -24 and 24, two bronzes beside the steps.
 
-CONTENT, in this order of importance
-  1. The house fronts of the piazza, the look of real Rome: warm stucco (ochre, apricot, terracotta pink, cream, dusty red; faded, stained under sills and cornices), travertine or grey plaster ground floor with shop doors and arches, string courses, projecting
-     window surrounds with small cornices or pediments, open and closed louvred shutters in dark green and brown, a few balconies, a strong bracketed eaves cornice, clay tile roofs with chimneys, altane, roof terraces with plants, drain pipes.
-     Real depth: windows recessed 0.2 to 0.3 m, glass as a separate plane. Every window pane gets a random value 0..1 in COLOR_0 red (the lead lights random windows at night). Material names: window_glass, shop_glass.
-  2. Fontana del Pantheon at (0, -80): five oval travertine steps down one side, the quatrefoil grey marble basin by Della Porta (1575), four groups of masks and dolphins, the rock base with coats of arms, and the red granite Obelisco Macuteo
-     (shaft 6.34 m, total about 14.5 m) with hieroglyph relief, bronze star and cross on top. Water surface objects use material "water". This is a hero object: visitors walk up to it. About 60k triangles.
-  3. Street life without people: cafe tables, chairs and closed or open cream umbrellas along the west and east edge of the piazza, wall lanterns on brackets, a few cast-iron lamp posts, bollards with chains in front of the portico steps, a news stand, planters, some parked scooters if time permits.
-     Lantern glass uses material "lamp_glow".
-  4. City beyond: hundreds of roof blocks with varied ridge directions, a few landmark silhouettes in roughly true directions (Sant'Ivo spiral and Sant'Agnese dome to the west, St Peter's dome far to the west-north-west, Santa Maria sopra Minerva close behind to the south-east with the small elephant obelisk in front, Vittoriano to the south-east),
-     umbrella pines and cypresses on terraces and hills.
-BUDGET: 350k unique triangles, 1.6M drawn, at most 60 distinct meshes and 14 materials. Reuse existing material names from ..\scripts\kit.py (marble_weathered for travertine, roof_tile, granite_grey, granite_pink, bronze_patina, wood_beam, cobble_sampietrini, brick_roman) where they fit; the lead already ships these textures.
-  New materials you may add: stucco, shutter_wood, window_glass, shop_glass, water, lamp_glow, foliage, bark, canvas_cream, iron_black, city_far (vertex coloured), hill.
-  Generate new textures with numpy (tileable noise, stains, trowel marks); stucco must be light and neutral, the colour comes from vertex colours.
-CHECK: no z-fighting, faces wound outward, no gaps at roof eaves, nothing intersects the Pantheon (keep 0.5 m clear of ..\scripts\parts\site.py apron outline). Render previews with Cycles together with the building (append from ..\pantheon.blend) from street-level views such as cam (12,-104,1.6) look (0,-40,14), cam (-13,-46,1.8) look (-30,-90,8), cam (0,-60,1.6) look (0,-110,9), and an aerial.
+BUDGET: 100k unique triangles for the landscape without leaves, at most 14 materials. Reuse existing material names from ..\scripts\kit.py (marble_weathered for travertine, granite_pink, bronze_patina, wood_beam for bark, marble_white tinted for clay) where they fit.
+CHECK: nothing floats, no visible edge of the world, no gap between paving, kerb and lawn, nothing intersects the Pantheon (keep 0.5 m clear of the apron outline in ..\scripts\parts\site.py). Look at the page from the street, from the portico to the north, from the air and from the oculus rim, by day and night, in fog, rain and snow.

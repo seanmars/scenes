@@ -37,6 +37,9 @@ FALLBACK = {
     "void_dark": ((0.010, 0.010, 0.012), 1.0, 0.0),
 }
 SIZE_M = {entry["name"]: entry["size_m"] for entry in json.loads((ROOT / "textures" / "prompts.json").read_text("utf-8"))}
+REGISTERED = [entry for name in ("interior.json", "art.json") if (ROOT / "textures" / name).exists() for entry in json.loads((ROOT / "textures" / name).read_text("utf-8"))]
+FALLBACK.update({entry["name"]: (tuple(entry["colour"]), entry["roughness"], entry["metallic"]) for entry in REGISTERED})
+SIZE_M.update({entry["name"]: entry["size_m"] for entry in REGISTERED})
 
 
 def material(name):
@@ -354,6 +357,10 @@ class MeshBuilder:
         u, v = repeat[0] * size, repeat[1] * size
         self.face(corners, [(0, 0), (u, 0), (u, v), (0, v)], mat)
 
+    def picture(self, corners, mat):
+        """Map a whole registered picture (textures/art.json, UV 0..1) onto a quad: bottom-left, bottom-right, top-right, top-left."""
+        self.face(corners, [(0, 0), (1, 0), (1, 1), (0, 1)], mat)
+
     def to_mesh(self, smooth_angle=30.0, weld=1e-4):
         mesh = bpy.data.meshes.new(self.name)
         mesh.from_pydata(self.verts, [], self.faces)
@@ -396,6 +403,25 @@ def place(mesh, collection_name, location, rotation_z=0.0, scale=(1, 1, 1), name
     obj.scale = scale
     collection(collection_name).objects.link(obj)
     return obj
+
+
+def sculpt_mesh(name, mat, height=None, smooth_angle=60.0):
+    """Mesh from sculpts/<name>.npz: metres, front at -Y, foot centre at the origin. height rescales it uniformly."""
+    key = f"{name}_{mat}" + (f"_{height:.3f}" if height else "")
+    if key in bpy.data.meshes:
+        return bpy.data.meshes[key]
+    data = np.load(ROOT / "sculpts" / f"{name}.npz")
+    positions, triangles, uv = data["positions"], data["triangles"], data["uv"]
+    factor = height / (positions[:, 2].max() - positions[:, 2].min()) if height else 1.0
+    mesh = bpy.data.meshes.new(key)
+    mesh.from_pydata((positions * factor).tolist(), [], triangles.tolist())
+    corner_uv = uv[triangles.ravel()] if len(uv) == len(positions) else uv
+    mesh.uv_layers.new(name="UVMap").data.foreach_set("uv", (corner_uv * factor / SIZE_M.get(mat, 1.0)).astype(np.float32).ravel())
+    mesh.materials.append(material(mat))
+    mesh.polygons.foreach_set("use_smooth", [True] * len(mesh.polygons))
+    mesh.set_sharp_from_angle(angle=math.radians(smooth_angle))
+    mesh.update()
+    return mesh
 
 
 def box_uv(mesh, mat_size=None):

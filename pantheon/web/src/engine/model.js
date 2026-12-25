@@ -1,17 +1,24 @@
 import * as THREE from 'three';
 import { MeshoptDecoder } from 'meshoptimizer/decoder';
+import { insideRotunda, insidePassage } from './view.js';
 
+const FURNISHING = /^(Fit_|AediculePodiumRaphael|Exedra(Broken)?Brick|ApseAlbaniEmblem|AtticCorniceCrack|DomeStub)/;
+
+/** Altered parts of the building and the intact twin that replaces them in AD 126. */
+const ANCIENT_TWIN = { AediculePodium: 'AediculePodiumRaphael', ExedraFlush: 'ExedraBrick' };
 const INTERIOR = /^(Aedicule|Apse|Exedra|MainEntablature|Pier_|Attic|Coffer|DomeRibs|EntranceArch|Oculus(Cornice|Ornament|Strap)|FloorRotunda|FloorApse|FloorExedra|FloorBedding)/;
-const PASSAGE = /^(BlockPassage|BlockDoorBronze|block_door_leaf|FloorPassage|pilaster_7\.95)/;
+const PASSAGE = /^(BlockPassage|BlockDoorBronze|block_door_|FloorPassage|pilaster_[\d._]+_bronze_door)/;
 const EXTERIOR = /^(Drum|Dome(AtticRing|Shell|Stair|StepRings)|OculusRim|RearButtress|Block|portico|Site|block_)/;
 
-function classify(meshName, x, y, z) {
+const REACH = { grass_tuft: 48 };
+
+export function classify(meshName, x, y, z) {
+  if (FURNISHING.test(meshName)) return 'furnishing';
   if (PASSAGE.test(meshName)) return 'passage';
   if (INTERIOR.test(meshName)) return 'interior';
   if (EXTERIOR.test(meshName)) return 'exterior';
-  if (Math.hypot(x, z) < 26.6 && y < 44.7) return 'interior';
-  if (Math.abs(x) < 4.2 && z > 0 && z < 28.4 && y < 17) return 'passage';
-  return 'exterior';
+  if (insideRotunda({ x, y, z })) return 'interior';
+  return insidePassage({ x, y, z }) ? 'passage' : 'exterior';
 }
 
 function slice(bytes, [offset, length]) {
@@ -55,6 +62,10 @@ function decodeVertices(bytes, primitive, uvSteps) {
   return attributes;
 }
 
+function sameList(a, b) {
+  return a.length === b.length && a.every((value, k) => value === b[k]);
+}
+
 function release() {
   this.array = null;
 }
@@ -66,8 +77,9 @@ class Entry {
     this.materialName = primitive.material;
     this.errors = errors;
     this.count = matrices.length;
+    this.reach = REACH[name] ?? Infinity;
     this.triangles = geometries.map((g) => g.index.count / 3);
-    this.materials = library.get(primitive.material, zone === 'interior' || zone === 'passage', Boolean(primitive.tint), zone);
+    this.materials = library.get(primitive.material, zone, Boolean(primitive.tint));
     this.matrices = new Float32Array(matrices.length * 16);
     this.spheres = [];
     const dequantise = new THREE.Matrix4().makeScale(primitive.extent, primitive.extent, primitive.extent).setPosition(...primitive.low);
@@ -82,7 +94,7 @@ class Entry {
     });
     this.instanced = this.count > 1;
     this.meshes = geometries.map((geometry) => this.#mesh(geometry, group));
-    this.signature = geometries.map(() => '');
+    this.shown = geometries.map(() => []);
   }
 
   #mesh(geometry, group) {
@@ -106,7 +118,7 @@ class Entry {
     const lists = this.meshes.map(() => []);
     for (let k = 0; k < this.count; k++) {
       const sphere = this.spheres[k];
-      if (view.accepts(sphere, this.zone)) lists[this.#level(view, sphere)].push(k);
+      if (view.accepts(sphere, this.zone) && this.#near(view, sphere)) lists[this.#level(view, sphere)].push(k);
     }
     this.meshes.forEach((mesh, level) => {
       const chosen = lists[level];
@@ -115,15 +127,18 @@ class Entry {
       mesh.material = this.materials[view.pass];
       if (!this.instanced) return;
       mesh.count = chosen.length;
-      const signature = chosen.length === this.count ? 'all' : chosen.join();
-      if (signature === this.signature[level]) return;
-      this.signature[level] = signature;
+      if (sameList(chosen, this.shown[level])) return;
+      this.shown[level] = chosen;
       const target = mesh.instanceMatrix.array;
       chosen.forEach((k, slot) => target.set(this.matrices.subarray(k * 16, k * 16 + 16), slot * 16));
       mesh.instanceMatrix.clearUpdateRanges();
       mesh.instanceMatrix.addUpdateRange(0, chosen.length * 16);
       mesh.instanceMatrix.needsUpdate = true;
     });
+  }
+
+  #near(view, sphere) {
+    return this.reach === Infinity || view.position.distanceTo(sphere.center) < this.reach;
   }
 
   #level(view, sphere) {
@@ -152,8 +167,10 @@ export class Model {
   add(bytes, manifest, zoneOf = classify) {
     const [matrixOffset, matrixLength] = manifest.matrices;
     const matrixData = new Float32Array(bytes.slice(matrixOffset, matrixOffset + matrixLength).buffer);
+    const matricesOf = ({ first, instances }) => Array.from({ length: instances }, (_, k) => new THREE.Matrix4().fromArray(matrixData, (first + k) * 16));
     for (const mesh of manifest.meshes) {
-      const matrices = Array.from({ length: mesh.instances }, (_, k) => new THREE.Matrix4().fromArray(matrixData, (mesh.first + k) * 16));
+      const matrices = matricesOf(mesh);
+      const altered = manifest.meshes.find(({ name }) => name === ANCIENT_TWIN[mesh.name]);
       for (const primitive of mesh.primitives) {
         const attributes = decodeVertices(bytes, primitive, manifest.uvSteps);
         const geometries = primitive.lods.map((lod) => {
@@ -167,6 +184,7 @@ export class Model {
         for (const attribute of Object.values(attributes)) attribute.onUpload(release);
         const errors = primitive.lods.map((lod) => lod.error * primitive.extent);
         this.#split(mesh.name, primitive, geometries, errors, matrices, zoneOf);
+        if (altered) this.#split(mesh.name, primitive, geometries, errors, matricesOf(altered), () => 'ancient');
       }
     }
   }

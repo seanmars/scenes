@@ -1,0 +1,1823 @@
+[
+ {
+  "id": "aedicule_112_structure",
+  "azimuth": 112.5,
+  "kind": "structure",
+  "name": {
+   "it": "Edicola di Sant'Anna",
+   "en": "Aedicule of St Anne (third on the right)",
+   "zh": "聖亞納壁龕(右側第三座)"
+  },
+  "author": "Roman, revetment restored in the 18th century",
+  "date": "2nd century, 18th century revetment",
+  "materials": [
+   "red porphyry",
+   "giallo antico",
+   "pavonazzetto",
+   "green breccia (verde)",
+   "white marble",
+   "dark grey marble"
+  ],
+  "shape": "Order from bottom to top, the same in all three southern aedicules. 1) Podium: low plain white marble plinth step 0.25 m, die 1.35 m high faced with book-matched slabs of pavonazzetto (white with grey-violet veins), white-grey moulded cornice 0.15 m. The podium projects as one flat block under both columns; on both sides the same slabs and cornice line continue on the wall as a dado. There is NO recessed panel and NO porphyry tablet in the podium. 2) On the cornice, under each column, a square plinth block 0.20 m high of green breccia (dark green ground, white and black clasts). Between the blocks, under the niche: a stepped sill of a thin giallo antico moulding, a strip of green breccia and a second thin giallo moulding. 3) Two free columns and, 0.6 m behind them on the wall, two flat responds of the same stone with their own Corinthian capitals. Attic bases, white marble Corinthian capitals with two rows of leaves. 4) Wall between the responds: green breccia frame round the niche. Niche frame: architrave frame with three fasciae and outer cyma, 0.30 m wide on the sides and top. 5) Entablature: architrave of three fasciae in white marble with a coffer panel on its soffit and a small black hook in the middle, flat frieze of green stone 0.30 m, cornice in white marble with one row of egg-and-dart, a plain corona and a small leaf-and-tongue strip. 6) Pediment with the same egg-and-dart and leaf strips under the raking cornice, plain field of green stone. HERE: smooth unfluted columns of dark red-violet porphyry with bases and capitals of white marble; responds are flat smooth porphyry strips. SEGMENTAL pediment with a dark green field; frieze light green breccia. Niche frame of veined white-violet marble (a warm lamp above makes its top look yellow). Niche back, sides and ceiling: large slabs of dark grey, fine-veined marble with visible joints. Wall panels on each side between aedicule and main pilaster, from the podium line up: white-violet pavonazzetto strip 0.4 m; then a ground of green breccia that carries (a) a giallo antico panel 0.88 x 0.72 m in a thin white-violet marble frame, (b) a tall panel 0.85 x 1.70 m of dark breccia with ochre and brown clasts in a violet-black matrix, book-matched about its horizontal axis, in the same frame, (c) a giallo panel 0.88 x 0.75 m. Above them a white moulded string course, a green band and a white band in line with the aedicule entablature. In the spandrels beside the pediment: giallo squares with a disc of grey-violet breccia, diameter 0.95 m, inside a white marble ring. Top band between the main capitals: alternating upright rectangles of dark grey-violet breccia and pink-yellow giallo. There are no oval porphyry medallions; the ovals in other bays are bust niches. ",
+  "size_m": {
+   "w": 4.2,
+   "h": 8.25,
+   "d": 1.4
+  },
+  "position": "Left and right are those of a viewer who faces the bay. Between exedra 135 (left) and the tomb of Vittorio Emanuele II (right). Heights above the floor: podium cornice 1.75, column plinth 1.95, abacus 6.25, cornice 7.25, crown of the pediment 8.25 m. Column axes 3.05 m apart, shaft diameter 0.43 m, column with base and capital 4.25 m. Niche opening 1.80 x 3.45 m, sill 1.95 m, depth about 1.0 m; frame outer size 2.4 x 3.8 m.",
+  "size_basis": "measured from photo with a camera fitted to the capitals of the main order (abacus at 10.6 m, columns at r 22.35 m); error about 5 %; niche depth is an estimate",
+  "images": [
+   "south_aedicule112_1.jpg",
+   "south_aedicule112_3.jpg",
+   "south_aedicule112_2.jpg",
+   "south_aedicule112_4.jpg",
+   "south_context_right_bays_1.jpg"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+   "https://commons.wikimedia.org/wiki/File:Santa_Maria_della_Rotonda_圓殿聖母教堂_-_panoramio.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "st_anne_and_virgin",
+  "azimuth": 112.5,
+  "kind": "statue",
+  "name": {
+   "it": "Sant'Anna e la Vergine",
+   "en": "St Anne and the Virgin",
+   "zh": "聖亞納與聖母"
+  },
+  "author": "Lorenzo Ottoni (il Lorenzone)",
+  "date": "1707-1716",
+  "materials": [
+   "white marble"
+  ],
+  "shape": "Group of two standing figures on one low rectangular plinth. St Anne, over life size, stands frontal in the right two thirds; elderly face turned down and to the viewer's left; a veil lies over the head with a pointed fold on the forehead and falls on both shoulders. Heavy mantle over a long tunic: her left forearm lies across the waist and gathers the mantle in the fist, so that a long tubular fold with a curled zigzag edge hangs from the hand to the knee; a second end of the mantle hangs free at the viewer's right side down to the knee. Her right arm goes down behind the shoulder of the child. Weight on her right leg, left knee pushes through the cloth, sandalled feet visible. The young Virgin, about half her height, stands in front at the viewer's left: hair parted and tied back, short sleeves, mantle knotted at the hip, looks down at a half unrolled scroll that she holds with both hands (left hand raised, right hand below). Deep undercut parallel folds to the ground. Warm grey-brown dust in the hollows, clean white on top planes.",
+  "size_m": {
+   "w": 1.18,
+   "h": 2.9,
+   "d": 0.75
+  },
+  "position": "Left and right are those of a viewer who faces the bay. In the niche of aedicule 112.5, centred, plinth 1.08 x 0.12 m on the niche sill at 1.95 m. Top of St Anne's head 2.8 m above the plinth, the child 1.45 m.",
+  "size_basis": "measured from photo with a camera fitted to the capitals of the main order (abacus at 10.6 m, columns at r 22.35 m); error about 5 %; depth is an estimate",
+  "images": [
+   "south_st_anne_1.jpg",
+   "south_st_anne_2.jpg",
+   "south_st_anne_3.jpg",
+   "south_aedicule112_4.jpg"
+  ],
+  "sources": [
+   "https://www.treccani.it/enciclopedia/lorenzo-ottoni_(Dizionario-Biografico)/",
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "aedicule_157_structure",
+  "azimuth": 157.5,
+  "kind": "structure",
+  "name": {
+   "it": "Edicola di Sant'Anastasio",
+   "en": "Aedicule of St Anastasius (right of the apse)",
+   "zh": "聖亞納斯塔修壁龕(祭壇右側)"
+  },
+  "author": "Roman, revetment restored in the 18th century",
+  "date": "2nd century, 18th century revetment",
+  "materials": [
+   "giallo antico",
+   "pavonazzetto",
+   "green breccia (verde)",
+   "white marble",
+   "light grey marble"
+  ],
+  "shape": "Order from bottom to top, the same in all three southern aedicules. 1) Podium: low plain white marble plinth step 0.25 m, die 1.35 m high faced with book-matched slabs of pavonazzetto (white with grey-violet veins), white-grey moulded cornice 0.15 m. The podium projects as one flat block under both columns; on both sides the same slabs and cornice line continue on the wall as a dado. There is NO recessed panel and NO porphyry tablet in the podium. 2) On the cornice, under each column, a square plinth block 0.20 m high of green breccia (dark green ground, white and black clasts). Between the blocks, under the niche: a stepped sill of a thin giallo antico moulding, a strip of green breccia and a second thin giallo moulding. 3) Two free columns and, 0.6 m behind them on the wall, two flat responds of the same stone with their own Corinthian capitals. Attic bases, white marble Corinthian capitals with two rows of leaves. 4) Wall between the responds: green breccia frame round the niche. Niche frame: architrave frame with three fasciae and outer cyma, 0.30 m wide on the sides and top. 5) Entablature: architrave of three fasciae in white marble with a coffer panel on its soffit and a small black hook in the middle, flat frieze of green stone 0.30 m, cornice in white marble with one row of egg-and-dart, a plain corona and a small leaf-and-tongue strip. 6) Pediment with the same egg-and-dart and leaf strips under the raking cornice, plain field of green stone. HERE: fluted columns of pale yellow-pink giallo antico with dark veins, flutes run the whole shaft; fluted responds of the same stone in a stronger orange. TRIANGULAR pediment, field and frieze of green breccia. Niche frame of veined white-violet to yellowish marble. Niche lining: large slabs of pale warm-grey stone with horizontal joints; behind the shoulders of the statue a dark rectangular slot about 0.55 x 0.12 m opens in the back wall. A warm spot lamp sits behind the architrave and lights the frame from above. Wall panels on each side between aedicule and main pilaster, from the podium line up: white-violet pavonazzetto strip 0.4 m; then a ground of green breccia that carries (a) a giallo antico panel 0.88 x 0.72 m in a thin white-violet marble frame, (b) a tall panel 0.85 x 1.70 m of dark breccia with ochre and brown clasts in a violet-black matrix, book-matched about its horizontal axis, in the same frame, (c) a giallo panel 0.88 x 0.75 m. Above them a white moulded string course, a green band and a white band in line with the aedicule entablature. In the spandrels beside the pediment: giallo squares with a disc of grey-violet breccia, diameter 0.95 m, inside a white marble ring. Top band between the main capitals: alternating upright rectangles of dark grey-violet breccia and pink-yellow giallo. There are no oval porphyry medallions; the ovals in other bays are bust niches. ",
+  "size_m": {
+   "w": 4.2,
+   "h": 8.0,
+   "d": 1.4
+  },
+  "position": "Left and right are those of a viewer who faces the bay. Between the apse (left) and exedra 135 (right). Same heights and sizes as aedicule 112.5, apex 8.0 m.",
+  "size_basis": "measured from photo with a camera fitted to the capitals of the main order (abacus at 10.6 m, columns at r 22.35 m); error about 5 %; niche depth is an estimate",
+  "images": [
+   "south_aedicule157_1.jpg",
+   "south_aedicule157_2.jpg",
+   "south_aedicule157_3.jpg",
+   "south_context_apse_1.jpg"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "st_anastasius",
+  "azimuth": 157.5,
+  "kind": "statue",
+  "name": {
+   "it": "Sant'Anastasio",
+   "en": "St Anastasius",
+   "zh": "聖亞納斯塔修"
+  },
+  "author": "Bernardino Cametti",
+  "date": "1725",
+  "materials": [
+   "white marble"
+  ],
+  "shape": "Standing martyr priest in Mass vestments, body in a strong S-curve. Head thrown back and turned up to the viewer's left, mouth open, short curly beard, thick curly hair to the neck. His right arm (viewer's left) is raised with bent elbow, open palm up at the height of the forehead, sleeve pushed into rings with a lace cuff; the hand comes forward in front of the niche frame. His left arm hangs away from the body and holds the thick round stem of a large palm branch that rises behind his shoulder to the height of the ear. Chasuble (fiddle-back planeta) with raised Baroque scroll ornament on the orphrey and a horizontal ornamented band across the breast; its front swings diagonally to the viewer's right and ends in a straight ornamented hem at the knee. Fringed maniple on the left forearm, fringed stole end and a tasselled cord at the viewer's left hip. Long pleated alb with a scalloped lace hem, one shoe tip visible. A long smooth drapery support falls behind his right arm. Rectangular plinth 0.95 x 0.17 m, set obliquely, with a second smaller block at the viewer's left. Surface light grey-beige, very detailed chisel work. Sources agree that Cametti made the right-hand statue and Moderati the left-hand one. The names of the saints are exchanged in older guides and in the Dizionario Biografico (Cametti = S. Rasio). The names used here follow Marder 1980 and the parish organ text, which calls the statue in front of the organ (left) Sant'Erasio.",
+  "size_m": {
+   "w": 1.5,
+   "h": 2.95,
+   "d": 0.9
+  },
+  "position": "Left and right are those of a viewer who faces the bay. In the niche of aedicule 157.5, on the sill at 1.95 m; the raised hand reaches 0.2 m in front of the niche plane.",
+  "size_basis": "measured from photo with a camera fitted to the capitals of the main order (abacus at 10.6 m, columns at r 22.35 m); error about 5 %; depth is an estimate",
+  "images": [
+   "south_st_anastasius_1.jpg",
+   "south_st_anastasius_2.jpg",
+   "south_st_anastasius_3.jpg",
+   "south_aedicule157_1.jpg"
+  ],
+  "sources": [
+   "Marder 1980, Burlington Magazine 122 (922), 30-40, https://www.jstor.org/stable/879867 (cited through en.wikipedia, not read)",
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+   "https://www.treccani.it/enciclopedia/bernardino-cametti_(Dizionario-Biografico)/",
+   "https://romapedia.blogspot.com/2017/12/pantheon-third-part.html",
+   "https://romanchurches.fandom.com/wiki/Santa_Maria_ad_Martyres"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "presider_chair_platform",
+  "azimuth": 157.5,
+  "kind": "furniture",
+  "name": {
+   "it": "Sede del celebrante su pedana",
+   "en": "Presidential chair on a carpeted platform",
+   "zh": "主禮座椅與紅毯木臺"
+  },
+  "author": "unknown",
+  "date": "modern",
+  "materials": [
+   "dark wood",
+   "crimson damask",
+   "crimson carpet",
+   "brass nails"
+  ],
+  "shape": "Two-step wooden platform covered with crimson carpet, front edge dark brown wood. On the upper step a high-backed armchair with dark turned wood and crimson damask on seat and back. On both sides low dark wooden stools with carved lyre-shaped backs (sgabelli), five or more in a row that turns toward the nave. On the lower step a square lectern block about 0.55 m wide and 1.15 m high; covered with a white cloth or with a grey stone-patterned panel.",
+  "size_m": {
+   "w": 3.6,
+   "h": 1.5,
+   "d": 2.4
+  },
+  "position": "Left and right are those of a viewer who faces the bay. On the floor in front of the podium of aedicule 157.5, about 0.4 m in front of it, seen in photos of 2019, 2021 and 2023. Liturgical furniture, so its place can change by a metre.",
+  "size_basis": "estimate against the podium (1.75 m)",
+  "images": [
+   "south_chair_platform_1.jpg",
+   "south_aedicule157_3.jpg",
+   "south_aedicule157_2.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Rome_(Italy,_October_2019)_-_15_(50589653546).jpg",
+   "https://www.flickr.com/photos/xiquinho/53188598727/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "aedicule_202_structure",
+  "azimuth": 202.5,
+  "kind": "structure",
+  "name": {
+   "it": "Edicola di San Rasio (Erasio)",
+   "en": "Aedicule of St Rasius (left of the apse)",
+   "zh": "聖拉西歐壁龕(祭壇左側)"
+  },
+  "author": "Roman, revetment restored in the 18th century",
+  "date": "2nd century, 18th century revetment",
+  "materials": [
+   "giallo antico",
+   "pavonazzetto",
+   "green breccia (verde)",
+   "verde antico",
+   "white marble",
+   "painted wood"
+  ],
+  "shape": "Order from bottom to top, the same in all three southern aedicules. 1) Podium: low plain white marble plinth step 0.25 m, die 1.35 m high faced with book-matched slabs of pavonazzetto (white with grey-violet veins), white-grey moulded cornice 0.15 m. The podium projects as one flat block under both columns; on both sides the same slabs and cornice line continue on the wall as a dado. There is NO recessed panel and NO porphyry tablet in the podium. 2) On the cornice, under each column, a square plinth block 0.20 m high of green breccia (dark green ground, white and black clasts). Between the blocks, under the niche: a stepped sill of a thin giallo antico moulding, a strip of green breccia and a second thin giallo moulding. 3) Two free columns and, 0.6 m behind them on the wall, two flat responds of the same stone with their own Corinthian capitals. Attic bases, white marble Corinthian capitals with two rows of leaves. 4) Wall between the responds: green breccia frame round the niche. Niche frame: architrave frame with three fasciae and outer cyma, 0.30 m wide on the sides and top. 5) Entablature: architrave of three fasciae in white marble with a coffer panel on its soffit and a small black hook in the middle, flat frieze of green stone 0.30 m, cornice in white marble with one row of egg-and-dart, a plain corona and a small leaf-and-tongue strip. 6) Pediment with the same egg-and-dart and leaf strips under the raking cornice, plain field of green stone. HERE: fluted columns of pale giallo antico with orange and grey veins; orange fluted responds. TRIANGULAR pediment; field and frieze of bright green verde antico with white veins. Niche frame of giallo antico with violet veins, warm orange at the top. The back of the niche is NOT stone: it is a wall of vertical wooden boards painted grey-green, with horizontal rails at the lower quarter and at two thirds of the height; the boards are swell shutters of the organ behind and can stand half open as dark vertical slits. Wall panels on each side between aedicule and main pilaster, from the podium line up: white-violet pavonazzetto strip 0.4 m; then a ground of green breccia that carries (a) a giallo antico panel 0.88 x 0.72 m in a thin white-violet marble frame, (b) a tall panel 0.85 x 1.70 m of dark breccia with ochre and brown clasts in a violet-black matrix, book-matched about its horizontal axis, in the same frame, (c) a giallo panel 0.88 x 0.75 m. Above them a white moulded string course, a green band and a white band in line with the aedicule entablature. In the spandrels beside the pediment: giallo squares with a disc of grey-violet breccia, diameter 0.95 m, inside a white marble ring. Top band between the main capitals: alternating upright rectangles of dark grey-violet breccia and pink-yellow giallo. There are no oval porphyry medallions; the ovals in other bays are bust niches. ",
+  "size_m": {
+   "w": 4.2,
+   "h": 8.0,
+   "d": 1.4
+  },
+  "position": "Left and right are those of a viewer who faces the bay. Between exedra 225 (left) and the apse (right). Same heights and sizes as aedicule 112.5, apex 8.0 m.",
+  "size_basis": "measured from photo with a camera fitted to the capitals of the main order (abacus at 10.6 m, columns at r 22.35 m); error about 5 %; niche depth is an estimate",
+  "images": [
+   "south_aedicule202_1.jpg",
+   "south_aedicule202_2.jpg",
+   "south_aedicule202_3.jpg",
+   "south_context_apse_1.jpg"
+  ],
+  "sources": [
+   "https://it.wikipedia.org/wiki/Pantheon_(Roma)#Organo_a_canne",
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "st_rasius",
+  "azimuth": 202.5,
+  "kind": "statue",
+  "name": {
+   "it": "San Rasio (Erasio, Evasio)",
+   "en": "St Rasius (Erasius, Evasius)",
+   "zh": "聖拉西歐"
+  },
+  "author": "Francesco Moderati",
+  "date": "1727 (older guides: 1717)",
+  "materials": [
+   "white marble"
+  ],
+  "shape": "Standing martyr priest, calm pose, weight on his right leg, his left foot steps forward to the viewer's right on a higher part of the rock. Head bowed to the viewer's right, eyes lowered, short curly hair with a bald forehead, forked curly beard. His right hand (viewer's left) holds a tall palm branch upright; the leaves twist like a flame and reach a little above the head, the lower part curls against the hip. His left forearm crosses the belly with an open, relaxed hand, palm down; lace cuff. Chasuble covers the body like a smooth bell to the knee, thickly ornamented: bust of the Virgin in a scroll medallion on the breast and lace-like borders on the orphrey. Broad fringed maniple hangs from the left forearm with small tassels. Long alb with fine pleats and a wide openwork lace hem that spreads to the viewer's right; plain round shoes. Irregular rock plinth 1.45 x 0.22 m with rough chisel marks.",
+  "size_m": {
+   "w": 1.45,
+   "h": 2.95,
+   "d": 0.8
+  },
+  "position": "Left and right are those of a viewer who faces the bay. In the niche of aedicule 202.5, on the sill at 1.95 m, about 0.15 m behind the niche plane.",
+  "size_basis": "measured from photo with a camera fitted to the capitals of the main order (abacus at 10.6 m, columns at r 22.35 m); error about 5 %; depth is an estimate",
+  "images": [
+   "south_st_rasius_1.jpg",
+   "south_st_rasius_3.jpg",
+   "south_st_rasius_2.jpg",
+   "south_aedicule202_1.jpg"
+  ],
+  "sources": [
+   "Marder 1980, Burlington Magazine 122 (922), 30-40, https://www.jstor.org/stable/879867 (cited through en.wikipedia, not read)",
+   "https://it.wikipedia.org/wiki/Pantheon_(Roma)#Organo_a_canne",
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+   "https://romapedia.blogspot.com/2017/12/pantheon-third-part.html",
+   "https://romanchurches.fandom.com/wiki/Santa_Maria_ad_Martyres"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "organ_console",
+  "azimuth": 202.5,
+  "kind": "furniture",
+  "name": {
+   "it": "Consolle dell'organo Tamburini",
+   "en": "Console of the Tamburini organ",
+   "zh": "塔布里尼管風琴演奏臺"
+  },
+  "author": "Giovanni Tamburini (op. 99 or 100)",
+  "date": "1926, restored 2019",
+  "materials": [
+   "reddish brown varnished wood",
+   "brass"
+  ],
+  "shape": "Large plain box console seen from its back: vertical boards in a frame, flat projecting top board, warm red-brown varnish, on a low wooden platform. Behind it a slatted wooden organ bench or music desk 0.6 m wide and a black desk lamp. The ten ranks of pipes are not visible; they stand in the niche behind the statue of St Rasius. Next to it: a wooden music stand with a twisted stem and a black microphone stand; a plain dark wooden bench 0.45 m high runs along the whole podium.",
+  "size_m": {
+   "w": 1.8,
+   "h": 1.35,
+   "d": 1.0
+  },
+  "position": "Left and right are those of a viewer who faces the bay. On the floor in front of the right half of the podium of aedicule 202.5, its back to the nave, about 0.8 m in front of the podium.",
+  "size_basis": "measured from photo against the aedicule columns",
+  "images": [
+   "south_organ_console_1.jpg",
+   "south_aedicule202_1.jpg",
+   "south_aedicule202_2.jpg"
+  ],
+  "sources": [
+   "https://it.wikipedia.org/wiki/Pantheon_(Roma)#Organo_a_canne",
+   "https://commons.wikimedia.org/wiki/File:Roma,_Pantheon_-_Organo_a_canne.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "exedra_135_structure",
+  "azimuth": 135,
+  "kind": "structure",
+  "name": {
+   "it": "Cappella della Madonna della Clemenza, muratura",
+   "en": "Chapel of the Madonna della Clemenza, wall and niches",
+   "zh": "慈悲聖母小堂,牆體與壁龕"
+  },
+  "author": "Roman; revetment removed",
+  "date": "2nd century; stripped in modern times",
+  "materials": [
+   "Roman brick",
+   "pavonazzetto",
+   "giallo antico",
+   "white marble",
+   "red-brown plaster"
+  ],
+  "shape": "BARE BRICK CHAPEL: the marble revetment of the back wall is gone; do not use marble panels here. Two free-standing columns: pale marble shafts with a net of violet to red-brown veins (white-pink pavonazzetto at 135; cream to light yellow at 225, more yellow in the lower third), never saturated yellow; 24 flutes, open in the upper two thirds; from the base to 3.4 m the flutes are filled with nearly flat cables, whose tops form a visible horizontal line with dark dust. White Attic bases, white Corinthian capitals. Main pilasters beside the opening: pale giallo antico with violet veins, fluted. Back wall from bottom to top: rough dark brick with grey mortar remains up to 2.1 m; regular Roman brick courses above, red-brown to violet; three niches; at about 6.0 m a ragged horizontal scar where a rougher, lighter ochre brick face steps forward 3 to 5 cm; big relieving arches of radiating tiles; rows of small square beam holes and of cut-out rectangular patches at 6.8 m and 8.9 m; a strip with remains of white marble blocks 9.5 to 10.0 m; a complete white marble entablature 10.0 to 10.9 m that runs round the three walls; above it bare dark brick in shadow with one projecting marble block (0.6 x 0.4 m) in the middle at 11.2 m; dark ceiling above the main architrave. Rear corners: narrow fluted giallo antico pilasters (shaft 0.57 m wide, bases on the floor, white Corinthian capitals under the inner entablature), broken edges filled with white mortar. Side walls: between the main pilaster and the rear pilaster a field 1.7 m wide of plain red-brown rough plaster; at 5.7 to 6.5 m a loose piece of the ancient white moulded string course; only the top zone below the inner entablature keeps upright panels of giallo antico and dark breccia. Niches in the back wall: MIDDLE niche 1.80 m wide, sill 2.1 m, segmental brick arch with springing at 5.55 m and crown at 5.8 m, arch of upright tiles 0.7 to 0.9 m high; SIDE niches 1.35 m wide, centred 2.9 m left and right of the axis, lower: sill 1.75 m, crown 4.95 m, tile arch 0.55 m high, about 0.6 m deep, empty, bare dark brick inside. HERE: the bricks around the middle niche are a neat modern repair, even red-brown courses without holes. The middle niche is closed almost flush by the painted panels and the painting; its arch reveal is dark blue-grey; below the painted panel follows a plain white plaster field 0.35 m high, then rough brick down to the altar gradine. The upper zone is lit by warm lamps behind the capitals (yellow-orange light), the lower zone is dim. A small black spot lamp or camera on a bracket sits on the left rear pilaster at 3.1 m.",
+  "size_m": {
+   "w": 8.4,
+   "h": 12.4,
+   "d": 4.2
+  },
+  "position": "Left and right are those of a viewer who faces the bay. Whole exedra; width at the back wall 8.4 m. Left = apse side, right = St Anne side.",
+  "size_basis": "measured from photo with a camera fitted to the capitals of the main order (abacus at 10.6 m, columns at r 22.35 m); error about 5 %",
+  "images": [
+   "south_exedra135_1.jpg",
+   "south_exedra135_3.jpg",
+   "south_exedra135_2.jpg",
+   "south_exedra135_4.jpg",
+   "south_context_right_bays_1.jpg",
+   "south_context_right_bays_2.jpg"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+   "https://commons.wikimedia.org/wiki/File:Rome_Pantheon_2020_P08_side_altar.jpg",
+   "https://www.flickr.com/photos/antmoose/45076445/"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "madonna_della_clemenza",
+  "azimuth": 135,
+  "kind": "painting",
+  "name": {
+   "it": "Madonna della Clemenza (o della Misericordia, o del Cancello) tra i santi Giovanni Battista e Francesco",
+   "en": "Madonna of Clemency between St John the Baptist and St Francis",
+   "zh": "慈悲聖母與施洗聖若翰、聖方濟各"
+  },
+  "author": "Umbrian-Roman school, anonymous",
+  "date": "15th century",
+  "materials": [
+   "fresco detached and mounted on a panel"
+  ],
+  "shape": "Almost square picture. Semicircular lunette outlined with an ochre band on an olive-grey ground; field inside dark red. Middle: golden-yellow throne niche with shell half-dome, frieze with five rosettes, pilasters with candelabra ornament, round flower finials and volute feet. The Virgin sits in front of it, dark red dress, violet-red mantle over the head, green lining, looks to the viewer's right; the naked Child stands on her lap at the right, both with thin gold rings as haloes. Left St John the Baptist: camel-hair shirt, green and red-orange mantle, thin reed cross, points to the middle. Right St Francis (some take him for St Anthony): grey-green Franciscan habit, red cross and red book. Fine cracks and pale repairs. Use the art file as texture.",
+  "size_m": {
+   "w": 1.62,
+   "h": 1.43,
+   "d": 0.05
+  },
+  "position": "Left and right are those of a viewer who faces the bay. In the middle niche of exedra 135, centred, lower edge 3.45 m, upper edge 4.9 m above the floor, about 0.15 m behind the brick face.",
+  "size_basis": "measured from photo against the niche opening (1.80 m)",
+  "images": [
+   "south_clemenza_painting_1.jpg",
+   "south_art_madonna_clemenza.jpg",
+   "south_art_clemenza_niche_stack.jpg",
+   "south_clemenza_painting_2.jpg"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+   "https://commons.wikimedia.org/wiki/File:Madonna_della_Clemenza_fresco_in_the_Pantheon,_Rome.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "clemenza_frame",
+  "azimuth": 135,
+  "kind": "structure",
+  "name": {
+   "it": "Telaio della Madonna della Clemenza",
+   "en": "Mounting frame of the painting",
+   "zh": "慈悲聖母畫框架"
+  },
+  "author": "modern",
+  "date": "20th century",
+  "materials": [
+   "wood painted dark red",
+   "iron"
+  ],
+  "shape": "Flat plain frame bars 0.05 to 0.06 m wide (bottom bar 0.08 m), matt dark red paint, no ornament, butt joints; the side bars stand a few cm outside the picture edge with a dark gap on the right. On the top bar two yellow-green pulley-like clamps on short rusty hooks, 0.10 m from each corner; on each side two small iron hinge plates that hold the bars to the brick. Behind the frame the niche is hollow and dark at the sides.",
+  "size_m": {
+   "w": 1.7,
+   "h": 1.53,
+   "d": 0.07
+  },
+  "position": "Round the painting, front face about 0.10 m behind the brick face.",
+  "size_basis": "measured from photo against the niche opening (1.80 m)",
+  "images": [
+   "south_clemenza_painting_1.jpg",
+   "south_art_clemenza_niche_stack.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Madonna_della_Clemenza_fresco_in_the_Pantheon,_Rome.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "clemenza_painted_panel_upper",
+  "azimuth": 135,
+  "kind": "painting",
+  "name": {
+   "it": "Specchiatura dipinta superiore, VIRGO CLEMENS",
+   "en": "Upper painted marble panel",
+   "zh": "上方仿大理石彩繪嵌板"
+  },
+  "author": "anonymous",
+  "date": "19th century (estimate)",
+  "materials": [
+   "paint on plaster"
+  ],
+  "shape": "Trompe-l'oeil cosmatesque panel on a dark blue-green ground with ochre bands: central disc of dark porphyry colour in an ochre ring, two lozenges, small squares, arrow-shaped fields in porphyry red, four small discs. The disc carries capitals in ochre. Its top half is always in the shadow of the niche arch and looks almost black. The art file has lifted shadows.",
+  "size_m": {
+   "w": 1.6,
+   "h": 0.6,
+   "d": 0.0
+  },
+  "position": "In the middle niche above the painting, 5.0 to 5.6 m above the floor.",
+  "size_basis": "measured from photo against the niche opening (1.80 m)",
+  "inscription": "VIRGO\nCLEMENS",
+  "images": [
+   "south_art_clemenza_panel_upper.jpg",
+   "south_clemenza_painting_1.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Madonna_della_Clemenza_fresco_in_the_Pantheon,_Rome.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "clemenza_painted_panel_lower",
+  "azimuth": 135,
+  "kind": "painting",
+  "name": {
+   "it": "Specchiatura dipinta inferiore con monogramma mariano",
+   "en": "Lower painted marble panel with the monogram of Mary",
+   "zh": "下方仿大理石彩繪嵌板(聖母瑪利亞花押)"
+  },
+  "author": "anonymous",
+  "date": "19th century (estimate)",
+  "materials": [
+   "paint on plaster"
+  ],
+  "shape": "Same pattern as the upper panel. Central disc porphyry red in a white-grey ring with the monogram MA (Maria) made of gold leaf twigs with buds, two rows of small gold stars above. The two lozenges are pale grey-white. Outer border green-blue serpentine imitation with dark drops, small white paint losses.",
+  "size_m": {
+   "w": 1.62,
+   "h": 0.6,
+   "d": 0.0
+  },
+  "position": "In the middle niche below the painting, 2.8 to 3.4 m above the floor; white plaster field below it.",
+  "size_basis": "measured from photo against the niche opening (1.80 m)",
+  "images": [
+   "south_art_clemenza_panel_lower.jpg",
+   "south_clemenza_painting_1.jpg",
+   "south_clemenza_painting_2.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Madonna_della_Clemenza_fresco_in_the_Pantheon,_Rome.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "altar_135",
+  "azimuth": 135,
+  "kind": "altar",
+  "name": {
+   "it": "Altare della Madonna della Clemenza",
+   "en": "Altar of the Madonna della Clemenza",
+   "zh": "慈悲聖母祭臺"
+  },
+  "author": "unknown",
+  "date": "18th-19th century (estimate)",
+  "materials": [
+   "white marble",
+   "fior di pesco or red-violet breccia",
+   "giallo antico",
+   "green marble"
+  ],
+  "shape": "Block altar. From bottom to top: plain white marble plinth with grey veins 0.15 m; body 0.62 m high with a giallo antico frame: in the front one wide panel and two narrow corner panels (0.15 m), each of violet-grey-white mottled fior di pesco with red patches and a thin dark green border; thin white moulding; recessed strip of dark mottled marble 0.08 m; projecting white moulded cornice that is the edge of the mensa. On the mensa a white moulded step and on it a gradine with a red-violet breccia front 0.13 m and a white top slab. Usually a white altar cloth with a scalloped lace hem lies on the mensa, sometimes a gold-coloured cloth above it.",
+  "size_m": {
+   "w": 1.95,
+   "h": 1.0,
+   "d": 0.75
+  },
+  "position": "Left and right are those of a viewer who faces the bay. On the axis of exedra 135, its back against the back wall, on the predella at 0.40 m; mensa top 1.35 m, top of the gradine 1.65 m above the floor.",
+  "size_basis": "measured from photo against the niche opening (1.80 m); depth is an estimate",
+  "images": [
+   "south_altar135_1.jpg",
+   "south_altar135_2.jpg",
+   "south_clemenza_painting_2.jpg",
+   "south_exedra135_2.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Rome_Pantheon_2020_P09_side_altar.jpg",
+   "https://commons.wikimedia.org/wiki/File:Roma_-_Pantheon_(41893756805).jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "altar_135_cross",
+  "azimuth": 135,
+  "kind": "relief",
+  "name": {
+   "it": "Croce raggiata del paliotto",
+   "en": "Radiant cross on the altar front",
+   "zh": "祭臺正面放射狀十字"
+  },
+  "author": "unknown",
+  "date": "18th-19th century (estimate)",
+  "materials": [
+   "gilt bronze, dull"
+  ],
+  "shape": "Cross with leafy, flower-like arm ends and a lower arm that is longer and ends in a small leaf bracket; four bundles of rays between the arms; small round boss in the middle; dark brown-gold patina.",
+  "size_m": {
+   "w": 0.33,
+   "h": 0.4,
+   "d": 0.04
+  },
+  "position": "Centre of the altar front, 0.85 m above the floor.",
+  "size_basis": "measured from photo against the altar front",
+  "images": [
+   "south_altar135_cross_1.jpg",
+   "south_altar135_1.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Rome_Pantheon_2020_P09_side_altar.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "altar_135_candlesticks",
+  "azimuth": 135,
+  "kind": "furniture",
+  "name": {
+   "it": "Candelieri dell'altare",
+   "en": "Altar candlesticks",
+   "zh": "祭臺燭臺"
+  },
+  "author": "unknown",
+  "date": "19th-20th century",
+  "materials": [
+   "brass"
+  ],
+  "shape": "Set of four equal brass candlesticks: tripod or three-sided foot, slim baluster stem with knops, wide drip pan, tall white candle about 0.35 m. The number changes: two short ones in 2013, four in 2018, none in September 2020, at least two tall white candles in February 2024.",
+  "size_m": {
+   "w": 0.14,
+   "h": 0.62,
+   "d": 0.14
+  },
+  "position": "Four in a row on the gradine step, two at the ends and two 0.35 m from the axis.",
+  "size_basis": "measured from photo against the altar front",
+  "images": [
+   "south_candlesticks135_1.jpg",
+   "south_altar135_2.jpg",
+   "south_exedra135_2.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Roma_-_Pantheon_(41893756805).jpg"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "altar_135_steps",
+  "azimuth": 135,
+  "kind": "structure",
+  "name": {
+   "it": "Gradini e pedana dell'altare",
+   "en": "Altar steps and kneeling board",
+   "zh": "祭臺臺階與跪板"
+  },
+  "author": "unknown",
+  "date": "18th-19th century (estimate)",
+  "materials": [
+   "white-grey marble",
+   "varnished wood"
+  ],
+  "shape": "Two marble steps that run round three sides, nosing with a deep half-round and a hollow below it, front corners rounded with a radius of about 0.25 m. The lower step is wide and reaches the column bases, the upper one is the predella. On the predella in front of the altar lies a flat red-brown varnished wooden kneeling board with bevelled edges, 1.9 x 0.45 x 0.05 m.",
+  "size_m": {
+   "w": 3.5,
+   "h": 0.4,
+   "d": 2.3
+  },
+  "position": "In front of and beside the altar; lower step 0.18 m, predella 0.40 m high.",
+  "size_basis": "measured from photo against the altar; heights are an estimate",
+  "images": [
+   "south_altar135_2.jpg",
+   "south_exedra135_2.jpg",
+   "south_exedra135_4.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Pantheon,_side_altar,_2013-03-07-3.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "phocas_boniface_canvas",
+  "azimuth": 135,
+  "kind": "painting",
+  "name": {
+   "it": "L'imperatore Foca dona il Pantheon a papa Bonifacio IV",
+   "en": "Emperor Phocas gives the Pantheon to Pope Boniface IV",
+   "zh": "福卡斯皇帝將萬神殿獻給教宗波尼法爵四世"
+  },
+  "author": "anonymous Roman, attributed to Giacomo Zoboli",
+  "date": "about 1750",
+  "materials": [
+   "oil on canvas",
+   "thin dark frame"
+  ],
+  "shape": "Upright dark canvas with a thin dark frame. Composition known from a sketch sold at Finarte in 2019 (92.5 x 58.5 cm), which agrees with what the photos show: at the top two putti sit on grey clouds in a blue sky; left a grey classical doorway and a dark green Corinthian column; left of the middle stands the bearded Pope in white tiara and gold cope, both arms open; right the Emperor with laurel wreath, blue cuirass and big red cloak steps up to him and hands over a rolled deed with a seal, gold baton in the other hand; a page with a round silver tray between them; at the lower left a kneeling cleric in white surplice and blue-black cassock, seen from the back, an icon of the Virgin behind him, a bishop with mitre and a processional cross; right soldiers with helmets; behind them the dome of the Pantheon; two round marble steps at the bottom. In the chapel the picture looks very dark: only the clouds, the white surplice and the red cloak stand out. The low-resolution art file (150 px wide in the source photo) is only a dark placeholder for a distant view.",
+  "size_m": {
+   "w": 1.75,
+   "h": 3.1,
+   "d": 0.06
+  },
+  "position": "Left and right are those of a viewer who faces the bay. RIGHT side wall of exedra 135 (St Anne side), fills the plaster field between the pilasters, lower edge about 2.2 m, upper edge about 5.35 m, just under the marble fragment.",
+  "size_basis": "measured from photo against the pilaster beside it; error about 10 %",
+  "images": [
+   "south_phocas_canvas_3.jpg",
+   "south_phocas_canvas_1.jpg",
+   "south_phocas_canvas_2.jpg",
+   "south_art_phocas_boniface_reconstruction.jpg"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+   "https://finarte.it/asta/dipinti-antichi-e-arte-del-xix-secolo-roma-2019-11-25/scuola-romana-secolo-xviii-donazione-del-pantheon-a-bonifacio-iv-dall-imperatore-foca-33027?lang=en"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "braschi_onesti_plaque",
+  "azimuth": 135,
+  "kind": "inscription",
+  "name": {
+   "it": "Lapide dei precordi del cardinale Romualdo Braschi Onesti",
+   "en": "Plaque for the praecordia of Cardinal Romualdo Braschi Onesti",
+   "zh": "布拉斯基-奧內斯蒂樞機內臟安葬紀念碑"
+  },
+  "author": "unknown",
+  "date": "1817",
+  "materials": [
+   "white marble",
+   "black filled letters"
+  ],
+  "shape": "Rectangular slab with a flat raised border 0.09 m wide and a sunk text field; on the top edge a semicircular lunette with a moulded edge, 0.42 m wide and 0.25 m high, in which the arms of the cardinal are engraved and blackened: oval shield under a cardinal's hat with hanging tassels. The slab stands off the wall on iron brackets, about 0.12 m thick. Yellowish stains.",
+  "size_m": {
+   "w": 1.6,
+   "h": 1.2,
+   "d": 0.12
+  },
+  "position": "Left and right are those of a viewer who faces the bay. RIGHT side wall of exedra 135, below the Phocas canvas, about 0.95 to 2.15 m above the floor. Forcella (1869) gives the left wall; the photographs show the right wall.",
+  "size_basis": "measured from photo against the wall field (1.70 m); error about 10 %",
+  "inscription": "D · O · M\nHEIC IN TEMPLO SVÆ DIACONIÆ SITA SVNT PRÆCORDIA\nROMVALDI S·R·E·CARD·BRASCHI DE HONESTIS\nPII·VI·P·M·EX SORORE NEPOTIS·\nBREVIVM A SECRETIS·\nORDINIS HIEROSOL·IN VRBE MAGNI PRIORIS·\nSS·BASIL·VATIC·ARCHIPRESBITERI·\nVIRI ANIMI FORTITVDINE·RELIGIONE·\nMORVM CANDORE ET COMITATE·NVLLI SECVNDI·\nQVI VIXIT ANNOS LXIII·MENS IX·DIES XI·\nOBIIT ROMÆ PRID·KAL·MAIAS AN·MDCCCXVII·\nORATE PRO EO",
+  "images": [
+   "south_braschi_plaque_1.jpg",
+   "south_art_braschi_plaque.jpg",
+   "south_phocas_canvas_2.jpg"
+  ],
+  "sources": [
+   "https://archive.org/details/iscrizionidelle01forcgoog (V. Forcella, Iscrizioni delle chiese di Roma I, 1869, pp. 289-310)",
+   "https://commons.wikimedia.org/wiki/File:Pantheon_-_Praecordia_del_card_Romualdo_Braschi_Onesti_nella_capp_d_Madonna_della_Clemenza_P1020607.JPG"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "clement_xi_bronze_inscription",
+  "azimuth": 135,
+  "kind": "inscription",
+  "name": {
+   "it": "Epigrafe bronzea di Clemente XI per l'altare maggiore",
+   "en": "Bronze inscription of Clement XI about the high altar",
+   "zh": "克萊孟十一世青銅銘文"
+  },
+  "author": "unknown",
+  "date": "1723",
+  "materials": [
+   "bronze, dark",
+   "partly gilt bronze"
+  ],
+  "shape": "Dark bronze tablet of shield-like outline in a wild Rococo-like frame of scrolls, shells and gadrooned bands with worn gilding on the ridges; upper corners roll outward like horns, lower edge a row of wavy ribbons. On the top a small convex shield of the Pope with crossed keys and the egg-shaped tiara, turned a little forward. The letters are raised bronze on the dark plate and cannot be read in any photo found. Forcella saw the same bronze tablet with arms on the wall just inside the entrance in 1869, so it was moved here later.",
+  "size_m": {
+   "w": 1.75,
+   "h": 1.75,
+   "d": 0.15
+  },
+  "position": "Left and right are those of a viewer who faces the bay. LEFT side wall of exedra 135 (apse side), above the marble doorway: plate 2.4 to 3.4 m, tiara up to 4.15 m above the floor.",
+  "size_basis": "measured from photo with a camera fitted to the capitals of the main order (abacus at 10.6 m, columns at r 22.35 m); error about 5 %",
+  "inscription": "CLEMENS XI · PONT MAX\nCELEBERRIMA HAC AEDE A TEMPORIS INIVRIIS VINDICATA\nNOVISQVE E MARMORE IMAGINIBVS INSIGNITER EXCVLTA\nARAM MAXIMAM IN HONOREM S. MARIAE AD MARTYRES LONGE MAGNIFICENTIOREM\nEXCITANDAM DESIGNAVERAT\nIPSIVS TAMEN OBITV INTERCEDENTE\nEAM NICOLAVS IVDICE S. P. A. PRAEFECTVS CVI ASSIGNATA IN SVMPTVS PECVNIA\nAB EODEM PONTIFICE TOTIVS OPERIS PERFICIENDI MVNVS\nFVERAT DEMANDATVM EXPLERI CVRAVIT\nET EX IVSSV\nINNOCENTII XIII · P · M.\nFELICITER SEDENTIS MONVMENTVM POSVIT\nANNO SALVTIS MDCCXXIII.",
+  "images": [
+   "south_clement_xi_bronze_3.jpg",
+   "south_clement_xi_bronze_1.jpg",
+   "south_clement_xi_bronze_2.jpg"
+  ],
+  "sources": [
+   "https://archive.org/details/iscrizionidelle01forcgoog (V. Forcella, Iscrizioni delle chiese di Roma I, 1869, pp. 289-310)",
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "exedra_135_side_door",
+  "azimuth": 135,
+  "kind": "structure",
+  "name": {
+   "it": "Porta laterale con cornice marmorea",
+   "en": "Side doorway with marble frame",
+   "zh": "側牆大理石框門"
+  },
+  "author": "unknown",
+  "date": "18th century (estimate)",
+  "materials": [
+   "white-grey marble",
+   "dark wood"
+  ],
+  "shape": "Narrow doorway with a plain flat white-grey marble frame 0.2 m wide and a thin projecting moulded cornice; the opening looks black (dark door leaf or passage). A small white half-round holy-water stoup projects from the wall at its left jamb, 1.0 m above the floor.",
+  "size_m": {
+   "w": 1.6,
+   "h": 2.1,
+   "d": 0.2
+  },
+  "position": "Left and right are those of a viewer who faces the bay. LEFT side wall of exedra 135, under the bronze inscription; opening about 0.9 x 1.9 m, cornice top 2.05 m.",
+  "size_basis": "measured from photo with a camera fitted to the capitals of the main order (abacus at 10.6 m, columns at r 22.35 m); error about 5 %",
+  "images": [
+   "south_clement_xi_bronze_2.jpg",
+   "south_clement_xi_bronze_3.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Intérieur_Panthéon_-_Rome_(IT62)_-_2021-08-30_-_26.jpg"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "floor_slab_tebaldi_1414",
+  "azimuth": 135,
+  "kind": "inscription",
+  "name": {
+   "it": "Lapide terragna di Marco Tebaldi",
+   "en": "Floor slab of Marcus de Thebaldis",
+   "zh": "馬爾科・泰巴爾迪地面墓碑"
+  },
+  "author": "unknown",
+  "date": "1414",
+  "materials": [
+   "white marble, worn"
+  ],
+  "shape": "Worn floor slab with a small coat of arms (shield) above a text of eleven short centred lines in Gothic-period capitals. No photograph found; text and form after Forcella no. 1107.",
+  "size_m": {
+   "w": 0.6,
+   "h": 1.0,
+   "d": 0.0
+  },
+  "position": "In the pavement in front of the chapel (Forcella: before the chapel of S. Stefano, the old name of this exedra, as the Braschi plaque shows). Exact place unknown.",
+  "size_basis": "estimate",
+  "inscription": "HIC · IACET · MA\nRCVS · D · THEBA\nLDIS · GENITOR.\nDÑI · CARD' · SCE · A\nNASTASIE · AC · D\nNI SIMONIS · AL\nME · VRBIS · CÃCE\nLLARII PRIMI · OBI\nIT · AÑO · DÑI · M.\nCCCCXIIII · I · DIE.\nLVCIE.",
+  "images": [],
+  "sources": [
+   "https://archive.org/details/iscrizionidelle01forcgoog (V. Forcella, Iscrizioni delle chiese di Roma I, 1869, pp. 289-310)",
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome"
+  ],
+  "confidence": "low"
+ },
+ {
+  "id": "floor_slab_gismunda_1476",
+  "azimuth": 135,
+  "kind": "inscription",
+  "name": {
+   "it": "Lapide terragna di Gismonda, in volgare",
+   "en": "Floor slab of Gismunda, in the vernacular",
+   "zh": "吉斯蒙達地面墓碑(義大利俗語)"
+  },
+  "author": "unknown",
+  "date": "1476",
+  "materials": [
+   "white marble, very worn"
+  ],
+  "shape": "Long floor slab with a low, rough relief figure of the dead woman, two different coats of arms beside the head and a candlestick at the feet. The text runs round the four edges, very worn. No photograph found; after Forcella no. 1112.",
+  "size_m": {
+   "w": 0.8,
+   "h": 1.9,
+   "d": 0.0
+  },
+  "position": "In the pavement inside the chapel. Exact place unknown; the altar steps cover most of the floor, so it lies between the steps and the columns or at one side.",
+  "size_basis": "estimate",
+  "inscription": "+ CHI GIACIE · GISM\nVNDA .......... FIGLI · DEANTEA · FOI..GOLIO · DEG\nGINILLO · M CCCC\nLXXVI ''X' IVNII ·:·",
+  "images": [],
+  "sources": [
+   "https://archive.org/details/iscrizionidelle01forcgoog (V. Forcella, Iscrizioni delle chiese di Roma I, 1869, pp. 289-310)",
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome"
+  ],
+  "confidence": "low"
+ },
+ {
+  "id": "floor_slab_paolo_pino",
+  "azimuth": 135,
+  "kind": "inscription",
+  "name": {
+   "it": "Lapide terragna di Paolo Pino Scoziapile",
+   "en": "Floor slab of Paolo Pino Scotiapile",
+   "zh": "保羅・皮諾地面墓碑"
+  },
+  "author": "unknown",
+  "date": "15th-16th century",
+  "materials": [
+   "white marble, worn"
+  ],
+  "shape": "Floor slab with the relief figure of the dead lawyer, two equal coats of arms beside the head, the text in ten lines at his feet. No photograph found; after Forcella no. 1117.",
+  "size_m": {
+   "w": 0.9,
+   "h": 2.0,
+   "d": 0.0
+  },
+  "position": "In the pavement near the chapel. Exact place unknown.",
+  "size_basis": "estimate",
+  "inscription": "D · O · M\nPAVLO · PINO SCOTIAPILAE STLITIB\nPROCVRAND · DIRIMVNDISQ · IN · QVOVIS\nFORO · PATRONO · PRIMARIO · CLIENTVMQ ·\nINOPVM · GRATVITA · OPE · ET · OPERA · DEFENSORI\nACERRIMO · AEQVI · HONESTIQ · STVDIOSISSIMO\nHIERONYMA · CAPREOLA · CONIVX · IN · ASSIDVO\nLVCTV · ET · LACHRIMIS DESTITVTA · CONIVGI\nAMANTISS · POS · QVOCVM · ANN · XX · SINE QVERELA\nVIXIT · V · A · LIII",
+  "images": [],
+  "sources": [
+   "https://archive.org/details/iscrizionidelle01forcgoog (V. Forcella, Iscrizioni delle chiese di Roma I, 1869, pp. 289-310)",
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome"
+  ],
+  "confidence": "low"
+ },
+ {
+  "id": "exedra_225_structure",
+  "azimuth": 225,
+  "kind": "structure",
+  "name": {
+   "it": "Cappella del Crocifisso, muratura romana a vista",
+   "en": "Chapel of the Crucifix, exposed Roman brickwork",
+   "zh": "十字架小堂,裸露羅馬磚牆"
+  },
+  "author": "Roman; revetment removed",
+  "date": "2nd century",
+  "materials": [
+   "Roman brick",
+   "pavonazzetto",
+   "giallo antico",
+   "white marble",
+   "red-brown plaster"
+  ],
+  "shape": "BARE BRICK CHAPEL: the marble revetment of the back wall is gone; do not use marble panels here. Two free-standing columns: pale marble shafts with a net of violet to red-brown veins (white-pink pavonazzetto at 135; cream to light yellow at 225, more yellow in the lower third), never saturated yellow; 24 flutes, open in the upper two thirds; from the base to 3.4 m the flutes are filled with nearly flat cables, whose tops form a visible horizontal line with dark dust. White Attic bases, white Corinthian capitals. Main pilasters beside the opening: pale giallo antico with violet veins, fluted. Back wall from bottom to top: rough dark brick with grey mortar remains up to 2.1 m; regular Roman brick courses above, red-brown to violet; three niches; at about 6.0 m a ragged horizontal scar where a rougher, lighter ochre brick face steps forward 3 to 5 cm; big relieving arches of radiating tiles; rows of small square beam holes and of cut-out rectangular patches at 6.8 m and 8.9 m; a strip with remains of white marble blocks 9.5 to 10.0 m; a complete white marble entablature 10.0 to 10.9 m that runs round the three walls; above it bare dark brick in shadow with one projecting marble block (0.6 x 0.4 m) in the middle at 11.2 m; dark ceiling above the main architrave. Rear corners: narrow fluted giallo antico pilasters (shaft 0.57 m wide, bases on the floor, white Corinthian capitals under the inner entablature), broken edges filled with white mortar. Side walls: between the main pilaster and the rear pilaster a field 1.7 m wide of plain red-brown rough plaster; at 5.7 to 6.5 m a loose piece of the ancient white moulded string course; only the top zone below the inner entablature keeps upright panels of giallo antico and dark breccia. Niches in the back wall: MIDDLE niche 1.80 m wide, sill 2.1 m, segmental brick arch with springing at 5.55 m and crown at 5.8 m, arch of upright tiles 0.7 to 0.9 m high; SIDE niches 1.35 m wide, centred 2.9 m left and right of the axis, lower: sill 1.75 m, crown 4.95 m, tile arch 0.55 m high, about 0.6 m deep, empty, bare dark brick inside. HERE: the lower wall is much rougher than in exedra 135: broken brick edges, grey mortar patches, white mortar beside the middle niche. Above the middle niche: a semicircular relieving arch of tiles on the axis, inner radius 0.85 m, outer radius 1.2 m, springing at 6.9 m, crown at 8.0 m; five rectangular brick patches and one round one sit on its springing line together with about 40 small holes; larger arches of the same kind stand over the side niches, crown about 8.3 m. A brick parapet with smoothed grey face closes the middle niche from the altar gradine up to the sill at 2.1 m. Floor in front of the steps: large plain grey granite slab with pale marble round it.",
+  "size_m": {
+   "w": 8.4,
+   "h": 12.4,
+   "d": 4.2
+  },
+  "position": "Left and right are those of a viewer who faces the bay. Whole exedra. Left = Raphael side, right = apse side.",
+  "size_basis": "measured from photo with a camera fitted to the capitals of the main order (abacus at 10.6 m, columns at r 22.35 m); error about 5 %",
+  "images": [
+   "south_exedra225_1.jpg",
+   "south_exedra225_3.jpg",
+   "south_exedra225_4.jpg",
+   "south_exedra225_5.jpg",
+   "south_exedra225_2.jpg"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+   "https://commons.wikimedia.org/wiki/File:Intérieur_Panthéon_-_Rome_(IT62)_-_2021-08-30_-_14.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "crucifix_niche_lining",
+  "azimuth": 225,
+  "kind": "structure",
+  "name": {
+   "it": "Fondo della nicchia in tessuto ocra",
+   "en": "Ochre fabric back of the crucifix niche",
+   "zh": "十字架壁龕赭色布面背板"
+  },
+  "author": "modern",
+  "date": "20th-21st century",
+  "materials": [
+   "ochre moire fabric on board"
+  ],
+  "shape": "Flat panel that fills the middle niche, set back about 0.45 m, covered with ochre-yellow moire fabric in vertical webs 0.12 m wide with one horizontal seam at half height; it glows orange under the lamp hidden behind the arch. Shadow of the cross on it.",
+  "size_m": {
+   "w": 1.75,
+   "h": 3.5,
+   "d": 0.03
+  },
+  "position": "In the middle niche of exedra 225 behind the crucifix, 2.1 to 5.6 m above the floor.",
+  "size_basis": "measured from photo with a camera fitted to the capitals of the main order (abacus at 10.6 m, columns at r 22.35 m); error about 5 %",
+  "images": [
+   "south_crucifix_1.jpg",
+   "south_crucifix_2.jpg",
+   "south_exedra225_1.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Wooden_crucifix_in_the_third_chapel_of_the_Pantheon,_Rome.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "wooden_crucifix",
+  "azimuth": 225,
+  "kind": "statue",
+  "name": {
+   "it": "Crocifisso ligneo",
+   "en": "Wooden crucifix",
+   "zh": "木雕十字架苦像"
+  },
+  "author": "anonymous",
+  "date": "15th century",
+  "materials": [
+   "polychrome wood",
+   "gilding",
+   "dark stained wood"
+  ],
+  "shape": "Latin cross of flat dark brown boards, 0.17 m wide and 0.06 m thick, ends cut straight. Pale wooden tablet with incised capitals INRI, 0.34 x 0.24 m, nailed on the upright. Christ dead, body hangs almost straight and frontal: arms stretched nearly horizontal with a slight upward line, fingers curled; head sunk forward to the viewer's left, brown hair and beard, crown of real thorn twigs; thin body, ribs and arched lower rib line strongly cut, wound on the right side of the chest; skin yellow-brown. Loincloth completely gilded, wrapped flat across the hips, one diagonal front fold, knotted end hanging at his right hip to mid thigh. Legs straight and close together, knees a little bent, right foot over left foot with one nail. The foot of the cross ends behind the reliquary.",
+  "size_m": {
+   "w": 1.75,
+   "h": 3.2,
+   "d": 0.35
+  },
+  "position": "Left and right are those of a viewer who faces the bay. In the middle niche of exedra 225, on the axis; crossbar at 4.75 m, top of the cross 5.3 m above the floor; figure from head to feet 1.55 m, arm span 1.6 m.",
+  "size_basis": "measured from photo with a camera fitted to the capitals of the main order (abacus at 10.6 m, columns at r 22.35 m); error about 5 %",
+  "inscription": "I·N·R·I",
+  "images": [
+   "south_crucifix_1.jpg",
+   "south_crucifix_2.jpg",
+   "south_crucifix_3.jpg",
+   "south_exedra225_1.jpg"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+   "https://commons.wikimedia.org/wiki/File:Wooden_crucifix_from_the_15th_in_the_third_Chapel_of_the_Pantheon_Basilica_in_Rome.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "reliquary_225",
+  "azimuth": 225,
+  "kind": "furniture",
+  "name": {
+   "it": "Urna reliquiario",
+   "en": "Reliquary casket",
+   "zh": "聖髑箱"
+  },
+  "author": "unknown",
+  "date": "18th century (estimate)",
+  "materials": [
+   "ebonized wood",
+   "gilt metal",
+   "glass",
+   "silvered wood"
+  ],
+  "shape": "Sarcophagus-shaped casket, wider at the top: dark box on four small ball feet and a stepped black base, sloping front with a glass pane in a thin gold frame, dark inside; flat dark cornice with a light upper edge. On the lid a silvered and gilded crest: two inward volutes, in the middle a cartouche with crossed branches and two curled leaves, two gilded putti sitting on the volutes that each hold up a small candle holder with a wreath, and on top a flat gold Chi-Rho monogram on two palm twigs.",
+  "size_m": {
+   "w": 0.7,
+   "h": 0.9,
+   "d": 0.35
+  },
+  "position": "On the sill of the middle niche at 2.1 m, centred, directly in front of the foot of the cross; box 0.42 m high, crest 0.45 m.",
+  "size_basis": "measured from photo with a camera fitted to the capitals of the main order (abacus at 10.6 m, columns at r 22.35 m); error about 5 %; depth is an estimate",
+  "images": [
+   "south_reliquary_2.jpg",
+   "south_reliquary_1.jpg",
+   "south_crucifix_1.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Wooden_crucifix_from_the_15th_in_the_third_Chapel_of_the_Pantheon_Basilica_in_Rome.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "altar_225",
+  "azimuth": 225,
+  "kind": "altar",
+  "name": {
+   "it": "Altare del Crocifisso",
+   "en": "Altar of the Crucifix",
+   "zh": "十字架小堂祭臺"
+  },
+  "author": "unknown",
+  "date": "18th-19th century (estimate)",
+  "materials": [
+   "white marble",
+   "red-violet breccia (fior di pesco)",
+   "giallo antico",
+   "pavonazzetto",
+   "bardiglio"
+  ],
+  "shape": "Block altar. From bottom to top: low socle 0.25 m, lower half grey rough marble, upper half a strip of yellow-orange giallo, yellow corner pieces; white-grey marble base with a cyma and flat step 0.17 m; body: plain flat white marble frame (stiles and rails 0.11 m wide) round one large panel of mottled violet-brown breccia with orange-red patches and white flower-like spots near both ends, book-matched; plain white mensa slab 0.06 m that projects 0.08 m on three sides. Behind it a gradine: pavonazzetto front 0.17 m and white top slab 0.05 m, 1.75 m wide. The mensa carries a white cloth with a lace edge and a hem of 0.45 m that hangs at both short ends, often a yellow-gold diamond-pattern cloth above it.",
+  "size_m": {
+   "w": 2.1,
+   "h": 1.15,
+   "d": 0.8
+  },
+  "position": "Left and right are those of a viewer who faces the bay. On the axis of exedra 225 with its back at the wall, on the predella at 0.40 m; mensa top 1.55 m, gradine top 1.77 m above the floor. Front panel 1.78 x 0.65 m.",
+  "size_basis": "measured from photo with a camera fitted to the capitals of the main order (abacus at 10.6 m, columns at r 22.35 m); error about 5 %; depth is an estimate",
+  "images": [
+   "south_altar225_1.jpg",
+   "south_exedra225_2.jpg",
+   "south_altar225_2.jpg",
+   "south_exedra225_1.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Rome_-_Pantheon_-_Altar_(5186034854).jpg",
+   "https://www.flickr.com/photos/kentwang/53569275289/"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "altar_225_cross",
+  "azimuth": 225,
+  "kind": "relief",
+  "name": {
+   "it": "Croce bronzea del paliotto",
+   "en": "Bronze cross on the altar front",
+   "zh": "祭臺正面青銅十字"
+  },
+  "author": "unknown",
+  "date": "18th-19th century (estimate)",
+  "materials": [
+   "bronze, green-black patina"
+  ],
+  "shape": "Equal-armed cross, flat arms with a raised border, each arm ends in a trefoil-like capsule with a small rosette and a pointed tip; four fans of five rays between the arms.",
+  "size_m": {
+   "w": 0.38,
+   "h": 0.41,
+   "d": 0.04
+  },
+  "position": "Centre of the altar front, 1.05 m above the floor.",
+  "size_basis": "measured from photo with a camera fitted to the capitals of the main order (abacus at 10.6 m, columns at r 22.35 m); error about 5 %",
+  "images": [
+   "south_altar225_cross_1.jpg",
+   "south_altar225_1.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Rome_-_Pantheon_-_Altar_(5186034854).jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "altar_225_candlesticks",
+  "azimuth": 225,
+  "kind": "furniture",
+  "name": {
+   "it": "Candelieri dell'altare",
+   "en": "Altar candlesticks",
+   "zh": "祭臺燭臺"
+  },
+  "author": "modern",
+  "date": "in use since about 2019-2021",
+  "materials": [
+   "black wrought iron",
+   "white wax"
+  ],
+  "shape": "PRESENT SET (photos of 2021 to 2024): four black wrought-iron candlesticks, square straight stem on a square flat foot, one square collar at half height, square pan with a toothed edge, short thick white candle 0.07 x 0.18 m. FORMER SET (photos of 2010 and 2019): six brass candlesticks, 0.60 m, three-lobed bell-shaped embossed foot, slim baluster stem, tall thin candles.",
+  "size_m": {
+   "w": 0.16,
+   "h": 0.9,
+   "d": 0.16
+  },
+  "position": "Four on the mensa in front of the gradine, at 0.35 m and 1.05 m left and right of the axis.",
+  "size_basis": "measured from photo with a camera fitted to the capitals of the main order (abacus at 10.6 m, columns at r 22.35 m); error about 5 %",
+  "images": [
+   "south_candlesticks225_1.jpg",
+   "south_altar225_2.jpg",
+   "south_candlesticks225_2.jpg",
+   "south_crucifix_3.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Intérieur_Panthéon_-_Rome_(IT62)_-_2021-08-30_-_14.jpg",
+   "https://www.flickr.com/photos/kentwang/53569275289/"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "altar_225_arms_left",
+  "azimuth": 225,
+  "kind": "relief",
+  "name": {
+   "it": "Stemma marmoreo a sinistra dell'altare",
+   "en": "Marble coat of arms left of the altar",
+   "zh": "祭臺左側大理石紋章"
+  },
+  "author": "unknown",
+  "date": "17th century (estimate)",
+  "materials": [
+   "white marble, weathered"
+  ],
+  "shape": "Rectangular slab with a low relief: oval shield in a strapwork cartouche with scrolls at the top and curled ends at the bottom, a closed helmet with fluttering ribbons and leaves above it. The shield has a row of small lilies under a label at the top and one raised diagonal band from upper left to lower right. Edges broken, set flush in the brick. Owner not identified.",
+  "size_m": {
+   "w": 0.4,
+   "h": 0.52,
+   "d": 0.06
+  },
+  "position": "Left and right are those of a viewer who faces the bay. In the brick wall directly left of the altar, 0.90 to 1.42 m above the floor, 1.25 to 1.65 m from the axis.",
+  "size_basis": "measured from photo with a camera fitted to the capitals of the main order (abacus at 10.6 m, columns at r 22.35 m); error about 5 %",
+  "images": [
+   "south_altar225_arms_1.jpg",
+   "south_altar225_1.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Rome_-_Pantheon_-_Altar_(5186034854).jpg"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "altar_225_arms_right",
+  "azimuth": 225,
+  "kind": "relief",
+  "name": {
+   "it": "Stemma marmoreo a destra dell'altare",
+   "en": "Marble coat of arms right of the altar",
+   "zh": "祭臺右側大理石紋章"
+  },
+  "author": "unknown",
+  "date": "17th century (estimate)",
+  "materials": [
+   "white marble, weathered"
+  ],
+  "shape": "Pair to the left slab, same relief, bluish shadow side; the shield is partly hidden by the hanging altar cloth. Diagonal band in the same direction as on the left slab.",
+  "size_m": {
+   "w": 0.4,
+   "h": 0.52,
+   "d": 0.06
+  },
+  "position": "Left and right are those of a viewer who faces the bay. In the brick wall directly right of the altar, 0.90 to 1.42 m above the floor, 1.45 to 1.85 m from the axis.",
+  "size_basis": "measured from photo with a camera fitted to the capitals of the main order (abacus at 10.6 m, columns at r 22.35 m); error about 5 %",
+  "images": [
+   "south_altar225_arms_2.jpg",
+   "south_altar225_1.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Rome_-_Pantheon_-_Altar_(5186034854).jpg"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "altar_225_steps",
+  "azimuth": 225,
+  "kind": "structure",
+  "name": {
+   "it": "Gradini dell'altare",
+   "en": "Altar steps",
+   "zh": "祭臺臺階"
+  },
+  "author": "unknown",
+  "date": "18th-19th century (estimate)",
+  "materials": [
+   "white-grey marble"
+  ],
+  "shape": "Two marble steps round three sides, thick half-round nosing with a deep hollow below, front corners rounded. The lower step is straight and reaches from column base to column base; the upper one, the predella, is 3.0 m wide. No kneeling board here. The tread in front of the altar shows a rectangle of older, rougher marble.",
+  "size_m": {
+   "w": 3.6,
+   "h": 0.4,
+   "d": 2.4
+  },
+  "position": "In front of and beside the altar; lower step 0.18 m, predella 0.40 m high; front edge about 0.6 m behind the column axis line.",
+  "size_basis": "measured from photo with a camera fitted to the capitals of the main order (abacus at 10.6 m, columns at r 22.35 m); error about 5 %",
+  "images": [
+   "south_altar225_1.jpg",
+   "south_exedra225_2.jpg",
+   "south_exedra225_1.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Rome_-_Pantheon_-_Altar_(5186034854).jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "labruzzi_pentecost",
+  "azimuth": 225,
+  "kind": "painting",
+  "name": {
+   "it": "Discesa dello Spirito Santo (Pentecoste)",
+   "en": "Descent of the Holy Ghost (Pentecost)",
+   "zh": "聖神降臨"
+  },
+  "author": "Pietro Labruzzi",
+  "date": "1790",
+  "materials": [
+   "oil on canvas",
+   "thin dark frame"
+  ],
+  "shape": "Upright dark canvas, brown and red tones. At the top a warm orange-gold glow round the dove, dark clouds; below the crowd of the apostles with the Virgin, spots of dull blue, red and ochre clothes; the lowest quarter is almost black. Only distant oblique photographs exist under a free licence, so the figures cannot be described one by one. Do not invent a sharp composition; a dark, blurred image is honest. The low-resolution art file (100 px wide in the source photo) is only a placeholder; its lowest quarter is a plain dark fill, because the candelabrum hides it.",
+  "size_m": {
+   "w": 1.7,
+   "h": 3.4,
+   "d": 0.06
+  },
+  "position": "Left and right are those of a viewer who faces the bay. LEFT side wall of exedra 225 (Raphael side), fills the plaster field between the pilasters, lower edge about 2.7 m, upper edge about 6.1 m above the floor.",
+  "size_basis": "measured from photo against the column beside it; error about 10 %",
+  "images": [
+   "south_labruzzi_pentecost_3.jpg",
+   "south_labruzzi_pentecost_1.jpg",
+   "south_labruzzi_pentecost_2.jpg",
+   "south_art_labruzzi_pentecost_reconstruction.jpg"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+   "https://romapedia.blogspot.com/2017/12/pantheon-third-part.html"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "consalvi_monument",
+  "azimuth": 225,
+  "kind": "tomb",
+  "name": {
+   "it": "Monumento del cuore del cardinale Ercole Consalvi",
+   "en": "Monument for the heart of Cardinal Ercole Consalvi",
+   "zh": "孔薩爾維樞機心臟紀念碑"
+  },
+  "author": "Bertel Thorvaldsen",
+  "date": "1824 (bust placed 17 September 1824; relief model dated beginning of 1825)",
+  "materials": [
+   "white marble",
+   "dark grey marble (bardiglio)"
+  ],
+  "shape": "Neoclassical sarcophagus-stele against the wall. From bottom to top: plain dark grey plinth block 0.65 m; white base with a cyma 0.25 m; die of white marble that tapers slightly upward, in its front the relief in a sunk field; thin moulding and a row of egg-and-dart; low pitched gable roof with plain field, in its middle a round wreath (snake or laurel ring, diameter 0.21 m) with the Chi-Rho monogram; quarter-round corner acroteria with acanthus leaves. On the ridge a square plinth, a round spool-shaped foot and the bust. The side faces are plain.",
+  "size_m": {
+   "w": 1.75,
+   "h": 2.85,
+   "d": 0.5
+  },
+  "position": "Left and right are those of a viewer who faces the bay. RIGHT side wall of exedra 225 (apse side), fills the wall between the pilasters, stands on the floor. Plinth 0 to 0.65 m, die 0.90 to 1.70 m, cornice 1.75 m, ridge 2.05 m, top of the bust 2.8 m. A black power socket box hangs on the wall right of it. The inscription stands below the relief (order after Forcella); it is outside the frame of the photographs found.",
+  "size_basis": "relief published (A612), other parts measured against it",
+  "inscription": "D · O · M.\nHERCULI · CONSALUI · S · R · E · DIAC · CARD · S · MARIAE · AD · MARTYRES.\nCUIUS · COR · HIC · CONDITUM · EST · HOCCE · PIETATIS · MONUMENTUM.\nAMICI · TANTI · VIRI · POSUERUNT · MDCCCXXIIII.",
+  "images": [
+   "south_consalvi_monument_1.jpg",
+   "south_consalvi_monument_2.jpg",
+   "south_rivarola_bust_2.jpg",
+   "south_exedra225_1.jpg"
+  ],
+  "sources": [
+   "https://kataloget.thorvaldsensmuseum.dk/en/AX391",
+   "https://kataloget.thorvaldsensmuseum.dk/en/A612",
+   "https://kataloget.thorvaldsensmuseum.dk/en/A271",
+   "https://kataloget.thorvaldsensmuseum.dk/en/C275r",
+   "https://archive.org/details/iscrizionidelle01forcgoog (V. Forcella, Iscrizioni delle chiese di Roma I, 1869, pp. 289-310)",
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "consalvi_relief",
+  "azimuth": 225,
+  "kind": "relief",
+  "name": {
+   "it": "Il cardinale Consalvi presenta a Pio VII le province restituite alla Santa Sede",
+   "en": "Cardinal Consalvi presents to Pius VII the provinces restored to the Holy See",
+   "zh": "孔薩爾維樞機向碧岳七世呈獻歸還聖座的諸省"
+  },
+  "author": "Bertel Thorvaldsen",
+  "date": "1824-1825",
+  "materials": [
+   "white marble"
+  ],
+  "shape": "Low relief, long rectangle. Left: Pius VII in mozzetta, skull cap and long robe sits in profile on a high-backed armchair on a two-stepped platform, blesses with the right hand; beside him a table with a fringed cloth with the arms of the Pope, on it a crucifix, an inkwell with quill and a small bell. Middle: Consalvi stands, looks back to the Pope, holds a document in the lowered right hand and points with the left arm to the group at the right. Right: five or six women with mural crowns (the provinces), four kneel, one stands behind with an ear or branch; the first has an oval shield with an owl and the word DOCET (Bologna), another a cornucopia; behind them a pillar with the she-wolf. The art file is Thorvaldsen's plaster model and can serve as a height map.",
+  "size_m": {
+   "w": 1.207,
+   "h": 0.58,
+   "d": 0.05
+  },
+  "position": "Front of the die of the Consalvi monument, 1.05 to 1.63 m above the floor.",
+  "size_basis": "published (plaster model A612: 58 x 120.7 cm)",
+  "inscription": "DOCET (on the shield)",
+  "images": [
+   "south_art_consalvi_relief.jpg",
+   "south_consalvi_relief_1.jpg",
+   "south_consalvi_monument_1.jpg"
+  ],
+  "sources": [
+   "https://kataloget.thorvaldsensmuseum.dk/en/A612",
+   "https://kataloget.thorvaldsensmuseum.dk/en/AX391"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "consalvi_bust",
+  "azimuth": 225,
+  "kind": "statue",
+  "name": {
+   "it": "Busto del cardinale Ercole Consalvi",
+   "en": "Bust of Cardinal Ercole Consalvi",
+   "zh": "孔薩爾維樞機胸像"
+  },
+  "author": "Bertel Thorvaldsen",
+  "date": "1824",
+  "materials": [
+   "white marble"
+  ],
+  "shape": "Frontal bust with full shoulders, cut in a curve below the breast. Narrow face, high forehead, straight nose, blank eyes, small skull cap, wavy hair over the ears. High standing collar, mozzetta with a vertical row of small round buttons and soft pull folds to both sides. Round spool-shaped foot.",
+  "size_m": {
+   "w": 0.54,
+   "h": 0.74,
+   "d": 0.32
+  },
+  "position": "On the ridge of the Consalvi monument, 2.05 to 2.8 m above the floor; it covers the lower middle of the Rivarola plaque.",
+  "size_basis": "published (plaster model A271: height 73.9 cm); width from photo",
+  "images": [
+   "south_consalvi_bust_1.jpg",
+   "south_consalvi_bust_2.jpg",
+   "south_consalvi_monument_1.jpg",
+   "south_rivarola_bust_2.jpg"
+  ],
+  "sources": [
+   "https://kataloget.thorvaldsensmuseum.dk/en/A271",
+   "https://kataloget.thorvaldsensmuseum.dk/en/AX391"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "rivarola_bust",
+  "azimuth": 225,
+  "kind": "statue",
+  "name": {
+   "it": "Busto del cardinale Agostino Rivarola",
+   "en": "Bust of Cardinal Agostino Rivarola",
+   "zh": "里瓦羅拉樞機胸像"
+  },
+  "author": "unknown",
+  "date": "1843",
+  "materials": [
+   "white marble",
+   "yellowish marble frame"
+  ],
+  "shape": "Bust in an oval niche. Oval frame of cream marble, 0.10 m wide, with a round outer torus, a hollow and an inner step, made of two halves with a visible crack line at half height; background inside the oval red-brown plaster. Bust frontal, bald old man with skull cap, broad cheeks, slight smile, stand-up collar, buttoned mozzetta without folds, shoulders pointed at the ends. It stands on a small stepped block and a fluted scroll console that overlaps the lower frame.",
+  "size_m": {
+   "w": 0.78,
+   "h": 1.1,
+   "d": 0.3
+  },
+  "position": "Left and right are those of a viewer who faces the bay. RIGHT side wall of exedra 225, above the plaque: frame 3.45 to 4.3 m, console down to 3.2 m. Bust alone 0.55 x 0.55 m.",
+  "size_basis": "measured from photo with a camera fitted to the capitals of the main order (abacus at 10.6 m, columns at r 22.35 m); error about 5 %",
+  "images": [
+   "south_rivarola_bust_1.jpg",
+   "south_rivarola_bust_2.jpg"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+   "https://commons.wikimedia.org/wiki/File:Pantheon_-_capp_Crocifisso_busto_Rivarola_P1020781.JPG"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "rivarola_plaque",
+  "azimuth": 225,
+  "kind": "inscription",
+  "name": {
+   "it": "Lapide del cardinale Agostino Rivarola",
+   "en": "Plaque of Cardinal Agostino Rivarola",
+   "zh": "里瓦羅拉樞機紀念碑文"
+  },
+  "author": "canons of the Pantheon",
+  "date": "1843",
+  "materials": [
+   "white-grey marble",
+   "dark letters"
+  ],
+  "shape": "Plain rectangular slab without frame, flush in the plaster, 18 centred lines in capitals with dots between the words, first line larger. The head of Consalvi's bust hides the lower middle. In 1869 the plaque was on the left pillar of the high altar.",
+  "size_m": {
+   "w": 0.8,
+   "h": 0.56,
+   "d": 0.03
+  },
+  "position": "Left and right are those of a viewer who faces the bay. RIGHT side wall of exedra 225, 2.5 to 3.08 m above the floor, between the Rivarola oval and the Consalvi bust.",
+  "size_basis": "measured from photo with a camera fitted to the capitals of the main order (abacus at 10.6 m, columns at r 22.35 m); error about 5 %",
+  "inscription": "AVGVSTINO · CARDINALI · RIVAROLA\nDIACONO\nSANCTAE MARIAE AD MARTYRES\nPRAESTANTISSIMO · MVNIFICO · OPTIMEQVE · MERITO\nQVOD\nAMPLISSIMVM · SVBSELLIARIVM\nEXQVISITO · OPERE · PROPRIO · AERE\nCONFICIENDVM · CVRAVERIT\nET\nOMNIGENA SACRAE SVPELLECTILIS COPIA\nECCLESIAE · DIGNITATI · TVENDAE · AVGENDAEQVE\nSTVDVERIT · IMPENSISSIME\nCOLLEGIVM · CANONICORVM\nNE TANTAE · LIBERALITATIS · FIDELIS · INTERCIDERET · MEMORIA\nEFFIGIE · E · MARMORE · CONSTITVTA\nPERENNE · GRATI · ANIMI · MONVMENTVM\nPOSVIT\nANNO · MDCCCXLIII",
+  "images": [
+   "south_rivarola_plaque_1.jpg",
+   "south_rivarola_bust_2.jpg"
+  ],
+  "sources": [
+   "https://archive.org/details/iscrizionidelle01forcgoog (V. Forcella, Iscrizioni delle chiese di Roma I, 1869, pp. 289-310)",
+   "https://commons.wikimedia.org/wiki/File:Pantheon_-_capp_Crocifisso_-_monumenti_Consalvi_e_Rivarola_P1020782.JPG"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "confessional_225",
+  "azimuth": 225,
+  "kind": "furniture",
+  "name": {
+   "it": "Confessionale o inginocchiatoio ligneo",
+   "en": "Wooden confessional",
+   "zh": "木製告解座"
+  },
+  "author": "unknown",
+  "date": "19th century (estimate)",
+  "materials": [
+   "dark walnut"
+  ],
+  "shape": "Half-high dark walnut confessional or priest's seat with side grille: closed panelled upper part with a small carved pediment, open dark lower part with an armrest and a kneeling step. Only its left part is visible in the photos.",
+  "size_m": {
+   "w": 0.9,
+   "h": 1.7,
+   "d": 0.8
+  },
+  "position": "Left and right are those of a viewer who faces the bay. On the floor in the right rear corner of exedra 225, between the altar and the side wall, half hidden by the right column.",
+  "size_basis": "measured from photo with a camera fitted to the capitals of the main order (abacus at 10.6 m, columns at r 22.35 m); error about 5 %; width and depth are an estimate",
+  "images": [
+   "south_confessional225_1.jpg",
+   "south_exedra225_2.jpg",
+   "south_consalvi_monument_2.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Rome_-_Pantheon_-_Altar_(5186034854).jpg"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "gilt_candelabrum_225_left",
+  "azimuth": 225,
+  "kind": "lamp",
+  "name": {
+   "it": "Grande candelabro dorato sinistro",
+   "en": "Large gilded candelabrum, left",
+   "zh": "大型鎏金枝狀燭臺(左)"
+  },
+  "author": "unknown",
+  "date": "18th-19th century (estimate)",
+  "materials": [
+   "carved wood, gilded",
+   "metal arms"
+  ],
+  "shape": "One of a pair. From bottom to top: three-sided base 0.95 m high with concave faces on three lion paws, brown-gold ground with gilded acanthus corners, a fruit garland on each face and a moulded top plate; a leaf cup and round neck; stem of three fluted bell-shaped vases one above the other, each grows out of a leaf collar and is smaller than the one below; on the top a shallow scalloped dish. Three tiers of S-shaped leaf arms with round pans and pricket or candle: lowest tier about 9 arms, radius 0.90 m, at 2.0 m; middle tier about 9 arms, radius 0.65 m, at 2.6 m; top tier about 6 arms, radius 0.45 m, at 3.1 m. Dull gold with dark hollows.",
+  "size_m": {
+   "w": 1.8,
+   "h": 3.55,
+   "d": 1.8
+  },
+  "position": "Left and right are those of a viewer who faces the bay. On the floor in front of the opening between the main pilaster and the left column of exedra 225, 1.6 m left of the left column axis, about 0.7 m in front of the columns.",
+  "size_basis": "measured from photo with a camera fitted to the capitals of the main order (abacus at 10.6 m, columns at r 22.35 m); error about 5 %",
+  "images": [
+   "south_candelabra_1.jpg",
+   "south_exedra225_1.jpg",
+   "south_candelabra_2.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Intérieur_Panthéon_-_Rome_(IT62)_-_2021-08-30_-_14.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "gilt_candelabrum_225_right",
+  "azimuth": 225,
+  "kind": "lamp",
+  "name": {
+   "it": "Grande candelabro dorato destro",
+   "en": "Large gilded candelabrum, right",
+   "zh": "大型鎏金枝狀燭臺(右)"
+  },
+  "author": "unknown",
+  "date": "18th-19th century (estimate)",
+  "materials": [
+   "carved wood, gilded",
+   "metal arms"
+  ],
+  "shape": "One of a pair. From bottom to top: three-sided base 0.95 m high with concave faces on three lion paws, brown-gold ground with gilded acanthus corners, a fruit garland on each face and a moulded top plate; a leaf cup and round neck; stem of three fluted bell-shaped vases one above the other, each grows out of a leaf collar and is smaller than the one below; on the top a shallow scalloped dish. Three tiers of S-shaped leaf arms with round pans and pricket or candle: lowest tier about 9 arms, radius 0.90 m, at 2.0 m; middle tier about 9 arms, radius 0.65 m, at 2.6 m; top tier about 6 arms, radius 0.45 m, at 3.1 m. Dull gold with dark hollows.",
+  "size_m": {
+   "w": 1.8,
+   "h": 3.55,
+   "d": 1.8
+  },
+  "position": "Left and right are those of a viewer who faces the bay. On the floor in front of the opening between the main pilaster and the right column of exedra 225, 1.6 m right of the right column axis, about 0.7 m in front of the columns.",
+  "size_basis": "measured from photo with a camera fitted to the capitals of the main order (abacus at 10.6 m, columns at r 22.35 m); error about 5 %",
+  "images": [
+   "south_candelabra_2.jpg",
+   "south_consalvi_monument_2.jpg",
+   "south_exedra225_1.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Intérieur_Panthéon_-_Rome_(IT62)_-_2021-08-30_-_14.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "via_crucis_I",
+  "azimuth": 146.5,
+  "kind": "relief",
+  "name": {
+   "it": "Via Crucis, stazione I",
+   "en": "Way of the Cross, station I",
+   "zh": "苦路第一處"
+  },
+  "author": "Federico Severino (living artist)",
+  "date": "2010",
+  "materials": [
+   "bronze, brown patina"
+  ],
+  "shape": "Square bronze relief with a raised ornamental frame band 0.07 m wide, deep modelling; below its lower edge a small bronze plate with the Roman number. Subject: in the middle an upright block like a pillar or well-house with an arched top and a round-headed niche, small tablets in both upper corners, small figures in the lower corners. The artist is alive: model a simplified relief, do not use the photo as texture. The order runs from the pilaster right of the apse (I) round the church to the pilaster left of the apse (XIV); the plates II and IV are legible in photos of 2011.",
+  "size_m": {
+   "w": 0.8,
+   "h": 0.82,
+   "d": 0.1
+  },
+  "position": "On the main pilaster at about azimuth 146.5, over the flutes, centred, 2.5 to 3.35 m above the floor.",
+  "size_basis": "measured from photo with a camera fitted to the capitals of the main order (abacus at 10.6 m, columns at r 22.35 m); error about 5 %",
+  "images": [
+   "south_via_crucis_4.jpg",
+   "south_via_crucis_5.jpg"
+  ],
+  "sources": [
+   "https://cultura.gov.it/evento/la-via-crucis-al-pantheon-larte-incontra-la-fede",
+   "https://commons.wikimedia.org/wiki/File:Stations_of_the_Cross_3_(5675018380).jpg"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "consecration_cross_I",
+  "azimuth": 146.5,
+  "kind": "relief",
+  "name": {
+   "it": "Croce raggiata sul pilastro",
+   "en": "Radiant cross on the pilaster",
+   "zh": "壁柱放射狀十字"
+  },
+  "author": "unknown",
+  "date": "18th-19th century (estimate)",
+  "materials": [
+   "carved wood or stucco, gilded"
+  ],
+  "shape": "Equal-armed cross with trefoil arm ends, raised borders on the arms and four fan-shaped bundles of rays between the arms. Surface here gilded.",
+  "size_m": {
+   "w": 0.66,
+   "h": 0.7,
+   "d": 0.08
+  },
+  "position": "On the same pilaster, 0.1 m under the bronze station, 1.75 to 2.45 m above the floor.",
+  "size_basis": "measured from photo with a camera fitted to the capitals of the main order (abacus at 10.6 m, columns at r 22.35 m); error about 5 %",
+  "images": [
+   "south_via_crucis_4.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Intérieur_Panthéon_-_Rome_(IT62)_-_2021-08-30_-_14.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "via_crucis_II",
+  "azimuth": 124,
+  "kind": "relief",
+  "name": {
+   "it": "Via Crucis, stazione II",
+   "en": "Way of the Cross, station II",
+   "zh": "苦路第二處"
+  },
+  "author": "Federico Severino (living artist)",
+  "date": "2010",
+  "materials": [
+   "bronze, brown patina"
+  ],
+  "shape": "Square bronze relief with a raised ornamental frame band 0.07 m wide, deep modelling; below its lower edge a small bronze plate with the Roman number. Subject: wooden cross tilted to the left that overlaps the frame at the top; at the crossing a big crown of thorns round the face of Christ; an angel hangs at the left arm; hills, two palm twigs and a big ox at the lower right; small sunk fields in the ends of the crossbar. The artist is alive: model a simplified relief, do not use the photo as texture. The order runs from the pilaster right of the apse (I) round the church to the pilaster left of the apse (XIV); the plates II and IV are legible in photos of 2011.",
+  "size_m": {
+   "w": 0.8,
+   "h": 0.82,
+   "d": 0.1
+  },
+  "position": "On the main pilaster at about azimuth 124, over the flutes, centred, 2.5 to 3.35 m above the floor.",
+  "size_basis": "measured from photo with a camera fitted to the capitals of the main order (abacus at 10.6 m, columns at r 22.35 m); error about 5 %",
+  "images": [
+   "south_via_crucis_6.jpg",
+   "south_via_crucis_3.jpg",
+   "south_via_crucis_5.jpg"
+  ],
+  "sources": [
+   "https://cultura.gov.it/evento/la-via-crucis-al-pantheon-larte-incontra-la-fede",
+   "https://commons.wikimedia.org/wiki/File:Stations_of_the_Cross_3_(5675018380).jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "consecration_cross_II",
+  "azimuth": 124,
+  "kind": "relief",
+  "name": {
+   "it": "Croce raggiata sul pilastro",
+   "en": "Radiant cross on the pilaster",
+   "zh": "壁柱放射狀十字"
+  },
+  "author": "unknown",
+  "date": "18th-19th century (estimate)",
+  "materials": [
+   "carved wood or stucco, gilded"
+  ],
+  "shape": "Equal-armed cross with trefoil arm ends, raised borders on the arms and four fan-shaped bundles of rays between the arms. Surface here gilded.",
+  "size_m": {
+   "w": 0.66,
+   "h": 0.7,
+   "d": 0.08
+  },
+  "position": "On the same pilaster, 0.1 m under the bronze station, 1.75 to 2.45 m above the floor.",
+  "size_basis": "measured from photo with a camera fitted to the capitals of the main order (abacus at 10.6 m, columns at r 22.35 m); error about 5 %",
+  "images": [
+   "south_via_crucis_3.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Intérieur_Panthéon_-_Rome_(IT62)_-_2021-08-30_-_14.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "via_crucis_XIII",
+  "azimuth": 236.5,
+  "kind": "relief",
+  "name": {
+   "it": "Via Crucis, stazione XIII",
+   "en": "Way of the Cross, station XIII",
+   "zh": "苦路第十三處"
+  },
+  "author": "Federico Severino (living artist)",
+  "date": "2010",
+  "materials": [
+   "bronze, brown patina"
+  ],
+  "shape": "Square bronze relief with a raised ornamental frame band 0.07 m wide, deep modelling; below its lower edge a small bronze plate with the Roman number. Subject: upright empty cross as wide as the frame with torn nail holes in the arms, crown of thorns hooked over the top and a long narrow cloth on the post; plants at the foot and an ox group at the lower right; text on the lower frame bar ends with SVPER LIGNVM. The artist is alive: model a simplified relief, do not use the photo as texture. The order runs from the pilaster right of the apse (I) round the church to the pilaster left of the apse (XIV); the plates II and IV are legible in photos of 2011.",
+  "size_m": {
+   "w": 0.8,
+   "h": 0.82,
+   "d": 0.1
+  },
+  "position": "On the main pilaster at about azimuth 236.5, over the flutes, centred, 2.5 to 3.35 m above the floor.",
+  "size_basis": "measured from photo with a camera fitted to the capitals of the main order (abacus at 10.6 m, columns at r 22.35 m); error about 5 %",
+  "images": [
+   "south_via_crucis_1.jpg",
+   "south_via_crucis_5.jpg"
+  ],
+  "sources": [
+   "https://cultura.gov.it/evento/la-via-crucis-al-pantheon-larte-incontra-la-fede",
+   "https://commons.wikimedia.org/wiki/File:Stations_of_the_Cross_3_(5675018380).jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "consecration_cross_XIII",
+  "azimuth": 236.5,
+  "kind": "relief",
+  "name": {
+   "it": "Croce raggiata sul pilastro",
+   "en": "Radiant cross on the pilaster",
+   "zh": "壁柱放射狀十字"
+  },
+  "author": "unknown",
+  "date": "18th-19th century (estimate)",
+  "materials": [
+   "carved wood or stucco, ungilded, grey-beige"
+  ],
+  "shape": "Equal-armed cross with trefoil arm ends, raised borders on the arms and four fan-shaped bundles of rays between the arms. Surface here ungilded, grey-beige.",
+  "size_m": {
+   "w": 0.66,
+   "h": 0.7,
+   "d": 0.08
+  },
+  "position": "On the same pilaster, 0.1 m under the bronze station, 1.75 to 2.45 m above the floor.",
+  "size_basis": "measured from photo with a camera fitted to the capitals of the main order (abacus at 10.6 m, columns at r 22.35 m); error about 5 %",
+  "images": [
+   "south_via_crucis_1.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Intérieur_Panthéon_-_Rome_(IT62)_-_2021-08-30_-_14.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "via_crucis_XIV",
+  "azimuth": 213.5,
+  "kind": "relief",
+  "name": {
+   "it": "Via Crucis, stazione XIV",
+   "en": "Way of the Cross, station XIV",
+   "zh": "苦路第十四處"
+  },
+  "author": "Federico Severino (living artist)",
+  "date": "2010",
+  "materials": [
+   "bronze, brown patina"
+  ],
+  "shape": "Square bronze relief with a raised ornamental frame band 0.07 m wide, deep modelling; below its lower edge a small bronze plate with the Roman number. Subject: garden with two trees and between them a doorway closed by a round stone; flat tablet at the lower right corner. The artist is alive: model a simplified relief, do not use the photo as texture. The order runs from the pilaster right of the apse (I) round the church to the pilaster left of the apse (XIV); the plates II and IV are legible in photos of 2011.",
+  "size_m": {
+   "w": 0.8,
+   "h": 0.82,
+   "d": 0.1
+  },
+  "position": "On the main pilaster at about azimuth 213.5, over the flutes, centred, 2.5 to 3.35 m above the floor.",
+  "size_basis": "measured from photo with a camera fitted to the capitals of the main order (abacus at 10.6 m, columns at r 22.35 m); error about 5 %",
+  "images": [
+   "south_via_crucis_2.jpg",
+   "south_via_crucis_5.jpg"
+  ],
+  "sources": [
+   "https://cultura.gov.it/evento/la-via-crucis-al-pantheon-larte-incontra-la-fede",
+   "https://commons.wikimedia.org/wiki/File:Stations_of_the_Cross_3_(5675018380).jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "consecration_cross_XIV",
+  "azimuth": 213.5,
+  "kind": "relief",
+  "name": {
+   "it": "Croce raggiata sul pilastro",
+   "en": "Radiant cross on the pilaster",
+   "zh": "壁柱放射狀十字"
+  },
+  "author": "unknown",
+  "date": "18th-19th century (estimate)",
+  "materials": [
+   "carved wood or stucco, ungilded, grey-beige"
+  ],
+  "shape": "Equal-armed cross with trefoil arm ends, raised borders on the arms and four fan-shaped bundles of rays between the arms. Surface here ungilded, grey-beige.",
+  "size_m": {
+   "w": 0.66,
+   "h": 0.7,
+   "d": 0.08
+  },
+  "position": "On the same pilaster, 0.1 m under the bronze station, 1.75 to 2.45 m above the floor.",
+  "size_basis": "measured from photo with a camera fitted to the capitals of the main order (abacus at 10.6 m, columns at r 22.35 m); error about 5 %",
+  "images": [
+   "south_via_crucis_2.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Intérieur_Panthéon_-_Rome_(IT62)_-_2021-08-30_-_14.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "column_loudspeakers",
+  "azimuth": 213.5,
+  "kind": "furniture",
+  "name": {
+   "it": "Diffusori acustici a colonna",
+   "en": "Column loudspeakers",
+   "zh": "柱狀揚聲器"
+  },
+  "author": "modern",
+  "date": "21st century",
+  "materials": [
+   "black steel pole",
+   "light grey plastic"
+  ],
+  "shape": "Thin black pole on a flat round black foot (diameter 0.5 m) with one or two narrow light-grey line loudspeakers 0.11 x 0.65 m, tilted a little.",
+  "size_m": {
+   "w": 0.5,
+   "h": 3.0,
+   "d": 0.5
+  },
+  "position": "On the floor in front of main pilasters: left pilaster of exedra 135 (azimuth 146.5), right pilaster of exedra 225 (213.5), and in 2015 beside the right column of aedicule 112.5.",
+  "size_basis": "measured from photo with a camera fitted to the capitals of the main order (abacus at 10.6 m, columns at r 22.35 m); error about 5 %",
+  "images": [
+   "south_exedra225_1.jpg",
+   "south_exedra135_1.jpg",
+   "south_st_anne_3.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Intérieur_Panthéon_-_Rome_(IT62)_-_2021-08-30_-_14.jpg"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "sacred_place_signs",
+  "azimuth": 213.5,
+  "kind": "furniture",
+  "name": {
+   "it": "Cartelli BASILICA",
+   "en": "BASILICA signs on stands",
+   "zh": "「聖殿」告示牌"
+  },
+  "author": "modern",
+  "date": "21st century",
+  "materials": [
+   "white tubular steel",
+   "white printed board"
+  ],
+  "shape": "White board with rounded corners on two thin white legs, black serif text, thin rules between the lines.",
+  "size_m": {
+   "w": 0.62,
+   "h": 1.65,
+   "d": 0.45
+  },
+  "position": "On the floor in front of the pilasters beside exedra 225 (right) and exedra 135 (right), seen from 2015 to 2021. Board 0.62 x 0.75 m.",
+  "size_basis": "measured from photo with a camera fitted to the capitals of the main order (abacus at 10.6 m, columns at r 22.35 m); error about 5 %",
+  "inscription": "BASILICA\nSANTA MARIA AD MARTYRES\nLUOGO SACRO\nMANTENERE IL SILENZIO\nSACRED PLACE\nSILENCE PLEASE\nPANTHEON",
+  "images": [
+   "south_exedra225_1.jpg",
+   "south_crucifix_3.jpg",
+   "south_aedicule112_1.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Intérieur_Panthéon_-_Rome_(IT62)_-_2021-08-30_-_14.jpg"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "fire_extinguishers",
+  "azimuth": 225,
+  "kind": "furniture",
+  "name": {
+   "it": "Estintori",
+   "en": "Fire extinguishers",
+   "zh": "滅火器"
+  },
+  "author": "modern",
+  "date": "21st century",
+  "materials": [
+   "red steel"
+  ],
+  "shape": "Red fire extinguisher 0.5 m high on a thin red post with a small red square sign at 1.6 m.",
+  "size_m": {
+   "w": 0.18,
+   "h": 1.6,
+   "d": 0.18
+  },
+  "position": "Left and right are those of a viewer who faces the bay. One at the left rear pilaster of exedra 225, one at the right rear pilaster of exedra 135. Optional detail.",
+  "size_basis": "estimate",
+  "images": [
+   "south_exedra225_1.jpg",
+   "south_exedra135_1.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Rome_Pantheon_2020_P08_side_altar.jpg"
+  ],
+  "confidence": "medium"
+ }
+]

@@ -1,6 +1,7 @@
+import * as DIMS from '../dims.json';
+
 const RAD = Math.PI / 180;
-const ROTUNDA_R = 21.7;
-const DRUM_R = 27.9;
+const { ROTUNDA_R, DRUM_R, OCULUS_R, Z_OCULUS_RIM: RIM_Y } = DIMS;
 
 const point = ([x, y]) => `${x.toFixed(2)} ${y.toFixed(2)}`;
 const polyline = (points, closed = false) => `M${points.map(point).join('L')}${closed ? 'Z' : ''}`;
@@ -18,22 +19,26 @@ function arcRecess(offset, centre, radius) {
 
 function innerRadius(azimuth) {
   const entrance = angleBetween(azimuth, 0);
-  if (Math.tan(entrance * RAD) * ROTUNDA_R < 4 && entrance < 20) return Math.min(27 / Math.cos(entrance * RAD), 4 / Math.max(1e-6, Math.sin(entrance * RAD)));
-  if ([45, 135, 225, 315].some((centre) => angleBetween(azimuth, centre) < 11.3)) return 25.85;
-  const side = Math.min(angleBetween(azimuth, 90), angleBetween(azimuth, 270));
-  if (side < 11.3) return Math.max(ROTUNDA_R, arcRecess(side, 22, 4.3));
-  const apse = angleBetween(azimuth, 180);
-  if (apse < 12) return Math.max(ROTUNDA_R, arcRecess(apse, 21.7, 4.5));
+  const half = DIMS.ENTRANCE_HALF_WIDTH;
+  if (Math.tan(entrance * RAD) * ROTUNDA_R < half && entrance < 20) return Math.min(-DIMS.PASSAGE_FRONT_Y / Math.cos(entrance * RAD), half / Math.max(1e-6, Math.sin(entrance * RAD)));
+  const nearest = (centres) => Math.min(...centres.map((centre) => angleBetween(azimuth, centre)));
+  if (nearest(DIMS.EXEDRA_TRAPEZOID_AZIMUTHS) < DIMS.EXEDRA_HALF_ANGLE) return DIMS.EXEDRA_TRAPEZOID_BACK_R;
+  const side = nearest(DIMS.EXEDRA_SEMICIRCULAR_AZIMUTHS);
+  if (side < DIMS.EXEDRA_HALF_ANGLE) return Math.max(ROTUNDA_R, arcRecess(side, DIMS.EXEDRA_SEMICIRCLE_CENTRE_R, DIMS.EXEDRA_SEMICIRCLE_R));
+  const apse = angleBetween(azimuth, DIMS.APSE_AZIMUTH);
+  if (apse < 12.5) return Math.max(ROTUNDA_R, arcRecess(apse, DIMS.APSE_CENTRE_R, DIMS.APSE_R));
   return ROTUNDA_R;
 }
 
 function outerWall() {
-  const blockFoot = Math.asin(16.65 / DRUM_R) / RAD;
-  const buttress = Math.asin(7.4 / DRUM_R) / RAD;
+  const { BLOCK_HALF_WIDTH: block, BUTTRESS_HALF_WIDTH: rear, DOOR_HALF_WIDTH: door, RECESS_HALF_WIDTH: recess, NICHE_X, NICHE_R } = DIMS;
+  const [front, antae, back, recessBack, passage] = [DIMS.BLOCK_FRONT_Y, DIMS.BLOCK_ANTAE_FRONT_Y, DIMS.BUTTRESS_BACK_Y, DIMS.RECESS_BACK_Y, DIMS.PASSAGE_FRONT_Y].map((y) => -y);
+  const blockFoot = Math.asin(block / DRUM_R) / RAD;
+  const buttress = Math.asin(rear / DRUM_R) / RAD;
   const side = [];
   for (let a = blockFoot; a <= 180 - buttress; a += 2) side.push([Math.sin(a * RAD) * DRUM_R, Math.cos(a * RAD) * DRUM_R]);
-  const niche = Array.from({ length: 13 }, (_, k) => [11.45 - Math.cos(k * 15 * RAD) * 2.93, 33.4 - Math.sin(k * 15 * RAD) * 2.93]);
-  const half = [[2.93, 27], [2.93, 28.6], [5.63, 28.6], [5.63, 33.4], ...niche, [16.65, 33.4], [16.65, 35.07], [16.65, Math.cos(blockFoot * RAD) * DRUM_R], ...side, [7.4, -Math.cos(buttress * RAD) * DRUM_R], [7.4, -29.9]];
+  const niche = Array.from({ length: 13 }, (_, k) => [NICHE_X - Math.cos(k * 15 * RAD) * NICHE_R, front - Math.sin(k * 15 * RAD) * NICHE_R]);
+  const half = [[door, passage], [door, recessBack], [recess, recessBack], [recess, front], ...niche, [block, front], [block, antae], [block, Math.cos(blockFoot * RAD) * DRUM_R], ...side, [rear, -Math.cos(buttress * RAD) * DRUM_R], [rear, back]];
   return [...half, ...half.map(([x, z]) => [-x, z]).reverse()].map(([x, z]) => plan(x, z));
 }
 
@@ -44,40 +49,41 @@ function innerWall() {
 }
 
 export const PLAN_WALL = `${polyline(outerWall(), true)}${polyline(innerWall(), true)}`;
-export const PLAN_STYLOBATE = polyline([plan(17.1, 35), plan(17.1, 49.6), plan(-17.1, 49.6), plan(-17.1, 35)]);
+export const PLAN_STYLOBATE = polyline([[1, 35], [1, -DIMS.STYLOBATE_FRONT_Y], [-1, -DIMS.STYLOBATE_FRONT_Y], [-1, 35]].map(([side, z]) => plan(side * DIMS.STYLOBATE_HALF_WIDTH, z)));
 
 export const PLAN_COLUMNS = [
-  ...[-15.95, -11.45, -6.9, -2.4, 2.4, 6.9, 11.45, 15.95].map((x) => plan(x, 48.3)),
-  ...[-15.95, -6.9, 6.9, 15.95].flatMap((x) => [plan(x, 43.56), plan(x, 38.83)]),
-  ...[45, 90, 135, 225, 270, 315].flatMap((a) => [planPolar(22.35, a - 4.6), planPolar(22.35, a + 4.6)]),
+  ...DIMS.COLUMN_X_FRONT.map((x) => plan(x, -DIMS.COLUMN_Y_FRONT)),
+  ...DIMS.COLUMN_X_INNER.flatMap((x) => DIMS.COLUMN_Y_INNER.map((y) => plan(x, -y))),
+  ...[...DIMS.EXEDRA_TRAPEZOID_AZIMUTHS, ...DIMS.EXEDRA_SEMICIRCULAR_AZIMUTHS].flatMap((a) => [-1, 1].map((side) => planPolar(DIMS.EXEDRA_COLUMN_R, a + side * DIMS.EXEDRA_COLUMN_OFFSET_ANGLE))),
+  ...[-1, 1].map((side) => plan(side * DIMS.APSE_FLANK_COLUMN_X, -DIMS.APSE_FLANK_COLUMN_Y)),
 ];
 
 export function isStandable(x, z) {
   const radius = Math.hypot(x, z);
-  if (radius < 19.5) return true;
+  if (radius < 19.5) return Math.abs(x) > 4 || z > -17.5;
   if (Math.abs(x) < 2.2 && z > 0 && z < 60) return true;
   if (Math.abs(x) < 17.5 && z > 36.5 && z < 50) return PLAN_COLUMNS.every(([px, py]) => Math.hypot(px + x, py + z) > 1.6);
   const outside = radius > 30.5 && !(Math.abs(x) < 18.5 && z > 0 && z < 51) && !(Math.abs(x) < 9 && z < 0 && z > -31);
   return outside && Math.abs(x) < 33 && z > -41 && z < 105 && Math.hypot(x, z - 80) > 7;
 }
 
-const RINGS = [[25.2, 33.9], [23.79, 34.67], [22.92, 35.54], [21.78, 36.37], [20.63, 37.22], [19.49, 38.07], [18.35, 39.35]];
+const RINGS = [[DIMS.ATTIC_RING_R, DIMS.Z_ATTIC_RING[1]], ...DIMS.STEP_RINGS_R.map((radius, k) => [radius, DIMS.STEP_RINGS_TOP_Z[k]])];
 
 function domeArc(from, to, count = 18) {
   return Array.from({ length: count + 1 }, (_, k) => {
     const r = from + (to - from) * (k / count);
-    return [r, 19.67 + Math.sqrt(25.66 ** 2 - r ** 2)];
+    return [r, DIMS.DOME_SHELL_CENTRE_Z + Math.sqrt(DIMS.DOME_SHELL_R ** 2 - r ** 2)];
   });
 }
 
 function halfShell() {
   const rings = [];
-  let height = 31;
+  let height = DIMS.Z_BLOCK_TOP;
   for (const [radius, top] of RINGS) {
     rings.push([radius, height], [radius, top]);
     height = top;
   }
-  return [...rings, ...domeArc(16.47, 6.08), [6.08, 44.85], [4.46, 44.85]];
+  return [...rings, ...domeArc(DIMS.DOME_SHELL_FOOT[0], DIMS.OCULUS_OUTER_R), [DIMS.OCULUS_OUTER_R, RIM_Y], [OCULUS_R, RIM_Y]];
 }
 
 export function profilePoints() {
@@ -90,15 +96,17 @@ export function profilePoints() {
 
 export function sectionPoints() {
   const dome = Array.from({ length: 33 }, (_, k) => {
-    const angle = (k / 32) * Math.acos(4.46 / ROTUNDA_R);
-    return [Math.cos(angle) * ROTUNDA_R, 21.7 + Math.sin(angle) * ROTUNDA_R];
+    const angle = (k / 32) * Math.acos(OCULUS_R / ROTUNDA_R);
+    return [Math.cos(angle) * ROTUNDA_R, DIMS.Z_SPRINGING + Math.sin(angle) * ROTUNDA_R];
   });
-  const vault = (k) => [21.7 + Math.cos(k * 15 * RAD) * 4.5, 12.4 + Math.sin(k * 15 * RAD) * 4.5];
-  const apse = [[26.2, 0], ...[0, 1, 2, 3, 4, 5, 6].map(vault)];
+  const vault = (k) => [DIMS.APSE_CENTRE_R + Math.cos(k * 15 * RAD) * DIMS.APSE_R, DIMS.Z_ARCH_SPRINGING + Math.sin(k * 15 * RAD) * DIMS.APSE_R];
+  const back = DIMS.APSE_CENTRE_R + DIMS.APSE_R;
+  const crown = DIMS.Z_ENTRANCE_ARCH_SPRINGING + DIMS.ENTRANCE_HALF_WIDTH;
+  const door = DIMS.PASSAGE_FRONT_Y;
   return [
-    [[-27, 0], [26.2, 0]],
-    [...apse, [21.7, 21.7], ...dome, [4.46, 44.85]],
-    [[-4.46, 44.85], ...dome.map(([x, y]) => [-x, y]).reverse(), [-21.7, 16.9], [-27, 16.9], [-27, 11.9]],
+    [[door, 0], [back, 0]],
+    [[back, 0], ...[0, 1, 2, 3, 4, 5, 6].map(vault), [ROTUNDA_R, DIMS.Z_SPRINGING], ...dome, [OCULUS_R, RIM_Y]],
+    [[-OCULUS_R, RIM_Y], ...dome.map(([x, y]) => [-x, y]).reverse(), [-ROTUNDA_R, crown], [door, crown], [door, DIMS.Z_DOOR_TOP]],
   ];
 }
 

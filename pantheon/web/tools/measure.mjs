@@ -6,6 +6,8 @@ const VIEWS = {
   rain: [[8.6, 1.3, 98], [-1.5, 12.5, 40], 'rain'],
   portico: [[-13.6, 1.8, 47.2], [4, 7.6, 31], 'clear'],
   interior: [[0, 1.75, 20.5], [0, 13.2, -10], 'clear'],
+  altar: [[1.5, 1.7, -11], [0, 2.5, -20], 'clear'],
+  tomb: [[-12, 1.75, -3.5], [-19.4, 3.7, -8], 'clear'],
   aerial: [[-56, 60, 92], [0, 13, 10], 'fair'],
 };
 const [size = '1920x1080', ...qualities] = process.argv.slice(2);

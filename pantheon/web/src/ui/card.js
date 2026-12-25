@@ -57,8 +57,8 @@ export function createCard(app, commands, { onChange }) {
   }
 
   function step(delta) {
-    const index = HOTSPOTS.indexOf(current);
-    const next = HOTSPOTS[(index + delta + HOTSPOTS.length) % HOTSPOTS.length];
+    const shown = HOTSPOTS.filter((point) => point === current || !point.era || point.era === app.state.era);
+    const next = shown[(shown.indexOf(current) + delta + shown.length) % shown.length];
     open(next.id);
     commands.goHotspot(next.id);
   }

@@ -19,14 +19,15 @@ from scipy import ndimage
 
 TEXTURES = Path(__file__).resolve().parents[1] / "textures"
 RAW, PBR = TEXTURES / "raw", TEXTURES / "pbr"
+LUMA = np.array([0.299, 0.587, 0.114], np.float32)
 
-# relief: metres between black and white of the height map. grade: saturation, brightness, RGB tint.
+# relief: metres between black and white of the height map. grade: saturation, brightness, RGB tint. calm: 0..1, fades bright and dark patches.
 SETTINGS = {
     "brick_roman": dict(relief=0.012, rough=(0.82, 0.97), grade=(0.66, 0.74, (1.04, 0.985, 0.87))),
     "roof_tile": dict(relief=0.070, rough=(0.80, 0.95), grade=(0.62, 0.78, (1.00, 0.97, 0.93))),
     "cobble_sampietrini": dict(relief=0.018, rough=(0.55, 0.92), grade=(0.9, 1.02, (1.10, 1.00, 0.88))),
     "paving_portico": dict(relief=0.006, rough=(0.38, 0.75), grade=(0.95, 0.95, (1, 1, 1))),
-    "dome_concrete": dict(relief=0.008, rough=(0.80, 0.95), grade=(0.95, 0.96, (1, 1, 1))),
+    "dome_concrete": dict(relief=0.005, rough=(0.80, 0.95), grade=(0.70, 0.975, (0.985, 1.0, 1.015)), calm=0.72),
     "granite_grey": dict(relief=0.0004, rough=(0.42, 0.62), grade=(0.8, 0.70, (1.07, 1.00, 0.92))),
     "granite_pink": dict(relief=0.0004, rough=(0.42, 0.62), grade=(0.66, 0.68, (1.04, 0.98, 0.92))),
     "porphyry_red": dict(relief=0.0001, rough=(0.16, 0.30), grade=(0.90, 1.08, (1.04, 1.00, 0.94))),
@@ -35,7 +36,6 @@ SETTINGS = {
     "wood_beam": dict(relief=0.010, rough=(0.76, 0.95), grade=(0.95, 1.0, (1, 1, 1))),
     "marble_weathered": dict(relief=0.004, rough=(0.62, 0.88), grade=(0.90, 0.80, (1.02, 0.985, 0.93))),
     "marble_white": dict(relief=0.0001, rough=(0.26, 0.42), grade=(1.0, 0.95, (1.00, 0.985, 0.955))),
-    "marble_pavonazzetto": dict(relief=0.0001, rough=(0.14, 0.26), grade=(0.55, 0.96, (1.01, 1.00, 0.97))),
     "marble_giallo": dict(relief=0.0001, rough=(0.16, 0.30), grade=(0.44, 0.96, (1.02, 0.985, 0.95))),
     "lead_sheet": dict(relief=0.014, rough=(0.50, 0.80), grade=(0.95, 1.08, (1.05, 1.00, 0.92))),
     "mosaic_apse": dict(relief=0.003, rough=(0.22, 0.48), grade=(0.85, 0.85, (1, 1, 1))),
@@ -113,8 +113,15 @@ def flatten_tone(albedo, layout):
     return albedo * (luma.mean() / slow)[..., None] ** 0.7
 
 
+def calm_patches(albedo, strength):
+    """Even out patches and stains between a few pixels and a tenth of the tile; the fine grain stays."""
+    near = ndimage.gaussian_filter(albedo, (2, 2, 0), mode="wrap")
+    around = ndimage.gaussian_filter(albedo, (110, 110, 0), mode="wrap")
+    return albedo * (around / near) ** strength
+
+
 def grade(albedo, saturation, brightness, tint):
-    luma = (albedo @ np.array([0.299, 0.587, 0.114], np.float32))[..., None]
+    luma = (albedo @ LUMA)[..., None]
     return np.clip((luma + (albedo - luma) * saturation) * brightness * np.array(tint, np.float32), 0, 1)
 
 
@@ -137,7 +144,10 @@ def process(entry):
     else:
         height = albedo.mean(axis=2)
     albedo, height, report = make_seamless(albedo, height, entry["layout"])
-    albedo = grade(flatten_tone(albedo, entry["layout"]), *settings["grade"])
+    albedo = flatten_tone(albedo, entry["layout"])
+    if "calm" in settings:
+        albedo = calm_patches(albedo, settings["calm"])
+    albedo = grade(albedo, *settings["grade"])
     if has_height and settings["relief"] >= 0.01:
         cavity = np.clip((height - ndimage.gaussian_filter(height, 9, mode="wrap")) * 1.2 + 1.0, 0.6, 1.08)
         albedo = np.clip(albedo * cavity[..., None], 0, 1)

@@ -1,1 +1,1647 @@
-["brick_roman","bronze_patina","cobble_sampietrini","dome_concrete","granite_grey","granite_pink","lead_sheet","marble_giallo","marble_green","marble_pavonazzetto","marble_weathered","marble_white","mosaic_apse","ornament_cornice","panel_attic","paving_portico","porphyry_red","relief_garland","roof_tile","wood_beam"]
+{
+ "alabaster": {
+  "size": {
+   "albedo": 512,
+   "surface": 512
+  },
+  "metallic": 0,
+  "roughness": 0.195,
+  "colour": [
+   0.4299,
+   0.2549,
+   0.112
+  ]
+ },
+ "alabaster_honey": {
+  "size": {
+   "albedo": 512,
+   "surface": 512
+  },
+  "metallic": 0,
+  "roughness": 0.191,
+  "colour": [
+   0.6995,
+   0.4398,
+   0.2049
+  ]
+ },
+ "alabaster_rose": {
+  "size": {
+   "albedo": 512,
+   "surface": 512
+  },
+  "metallic": 0,
+  "roughness": 0.192,
+  "colour": [
+   0.5001,
+   0.2649,
+   0.168
+  ]
+ },
+ "art_altar_135_gradine_tavola": {
+  "size": {
+   "albedo": 1024,
+   "surface": 512
+  },
+  "metallic": 0,
+  "roughness": 0.271,
+  "colour": [
+   0.3294,
+   0.2372,
+   0.2606
+  ],
+  "ground": "stone"
+ },
+ "art_altar_135_tavola": {
+  "size": {
+   "albedo": 896,
+   "surface": 448
+  },
+  "metallic": 0,
+  "roughness": 0.255,
+  "colour": [
+   0.374,
+   0.336,
+   0.364
+  ],
+  "ground": "stone"
+ },
+ "art_altar_225_tavola": {
+  "size": {
+   "albedo": 1024,
+   "surface": 512
+  },
+  "metallic": 0,
+  "roughness": 0.265,
+  "colour": [
+   0.2963,
+   0.1883,
+   0.18
+  ],
+  "ground": "stone"
+ },
+ "art_altar_frontal": {
+  "size": {
+   "albedo": 1024,
+   "surface": 512
+  },
+  "metallic": 0,
+  "roughness": 0.428,
+  "colour": [
+   0.2408,
+   0.1904,
+   0.1522
+  ],
+  "ground": "canvas"
+ },
+ "art_altar_gradine": {
+  "size": {
+   "albedo": 896,
+   "surface": 448
+  },
+  "metallic": 0,
+  "roughness": 0.419,
+  "colour": [
+   0.2468,
+   0.151,
+   0.0891
+  ],
+  "ground": "canvas"
+ },
+ "art_annunciation": {
+  "size": {
+   "albedo": 1024,
+   "surface": 512
+  },
+  "metallic": 0,
+  "roughness": 0.856,
+  "colour": [
+   0.302,
+   0.2358,
+   0.1969
+  ],
+  "ground": "fresco"
+ },
+ "art_arms_inlay": {
+  "size": {
+   "albedo": 768,
+   "surface": 384
+  },
+  "metallic": 0,
+  "roughness": 0.568,
+  "colour": [
+   0.2938,
+   0.2786,
+   0.2653
+  ],
+  "ground": "relief"
+ },
+ "art_assumption": {
+  "size": {
+   "albedo": 1024,
+   "surface": 512
+  },
+  "metallic": 0,
+  "roughness": 0.423,
+  "colour": [
+   0.1546,
+   0.1332,
+   0.129
+  ],
+  "ground": "canvas"
+ },
+ "art_belletti_plaque": {
+  "size": {
+   "albedo": 704,
+   "surface": 320
+  },
+  "metallic": 0,
+  "roughness": 0.491,
+  "colour": [
+   0.3556,
+   0.3556,
+   0.3821
+  ],
+  "ground": "engraved"
+ },
+ "art_bibbiena_plaque": {
+  "size": {
+   "albedo": 704,
+   "surface": 320
+  },
+  "metallic": 0,
+  "roughness": 0.497,
+  "colour": [
+   0.4241,
+   0.3872,
+   0.3668
+  ],
+  "ground": "engraved"
+ },
+ "art_bonzi_tommaso": {
+  "size": {
+   "albedo": 1024,
+   "surface": 512
+  },
+  "metallic": 0,
+  "roughness": 0.4,
+  "colour": [
+   0.1212,
+   0.0878,
+   0.0667
+  ],
+  "ground": "canvas"
+ },
+ "art_carracci_plaque": {
+  "size": {
+   "albedo": 512,
+   "surface": 256
+  },
+  "metallic": 0,
+  "roughness": 0.442,
+  "colour": [
+   0.3928,
+   0.4013,
+   0.3818
+  ],
+  "ground": "engraved"
+ },
+ "art_ceiling_45": {
+  "size": {
+   "albedo": 1024,
+   "surface": 512
+  },
+  "metallic": 0,
+  "roughness": 0.351,
+  "colour": [
+   0.1084,
+   0.0902,
+   0.0731
+  ],
+  "ground": "panel"
+ },
+ "art_clemenza_panel_lower": {
+  "size": {
+   "albedo": 1024,
+   "surface": 512
+  },
+  "metallic": 0,
+  "roughness": 0.848,
+  "colour": [
+   0.2402,
+   0.1772,
+   0.1547
+  ],
+  "ground": "fresco"
+ },
+ "art_clemenza_panel_upper": {
+  "size": {
+   "albedo": 1024,
+   "surface": 512
+  },
+  "metallic": 0,
+  "roughness": 0.853,
+  "colour": [
+   0.213,
+   0.1757,
+   0.1562
+  ],
+  "ground": "fresco"
+ },
+ "art_corelli_plaque": {
+  "size": {
+   "albedo": 576,
+   "surface": 256
+  },
+  "metallic": 0,
+  "roughness": 0.457,
+  "colour": [
+   0.4842,
+   0.4076,
+   0.3399
+  ],
+  "ground": "engraved"
+ },
+ "art_coronation": {
+  "size": {
+   "albedo": 1024,
+   "surface": 512
+  },
+  "metallic": 0,
+  "roughness": 0.85,
+  "colour": [
+   0.3349,
+   0.2528,
+   0.1988
+  ],
+  "ground": "fresco"
+ },
+ "art_cozza_adoration_magi": {
+  "size": {
+   "albedo": 1024,
+   "surface": 512
+  },
+  "metallic": 0,
+  "roughness": 0.421,
+  "colour": [
+   0.3539,
+   0.245,
+   0.1448
+  ],
+  "ground": "canvas"
+ },
+ "art_cozza_adoration_shepherds": {
+  "size": {
+   "albedo": 1024,
+   "surface": 512
+  },
+  "metallic": 0,
+  "roughness": 0.421,
+  "colour": [
+   0.3366,
+   0.217,
+   0.1238
+  ],
+  "ground": "canvas"
+ },
+ "art_david_garzi": {
+  "size": {
+   "albedo": 1024,
+   "surface": 512
+  },
+  "metallic": 0,
+  "roughness": 0.418,
+  "colour": [
+   0.3834,
+   0.2135,
+   0.0539
+  ],
+  "ground": "canvas"
+ },
+ "art_eternal_father": {
+  "size": {
+   "albedo": 960,
+   "surface": 512
+  },
+  "metallic": 0,
+  "roughness": 0.405,
+  "colour": [
+   0.0759,
+   0.0431,
+   0.0268
+  ],
+  "ground": "canvas"
+ },
+ "art_icon_madonna": {
+  "size": {
+   "albedo": 576,
+   "surface": 256
+  },
+  "metallic": 0.8,
+  "roughness": 0.435,
+  "colour": [
+   0.1538,
+   0.1192,
+   0.099
+  ],
+  "ground": "silver"
+ },
+ "art_indulgentia_plate": {
+  "size": {
+   "albedo": 960,
+   "surface": 448
+  },
+  "metallic": 0,
+  "roughness": 0.481,
+  "colour": [
+   0.403,
+   0.307,
+   0.1894
+  ],
+  "ground": "engraved"
+ },
+ "art_labruzzi_pentecost": {
+  "size": {
+   "albedo": 1024,
+   "surface": 512
+  },
+  "metallic": 0,
+  "roughness": 0.412,
+  "colour": [
+   0.0597,
+   0.0316,
+   0.0137
+  ],
+  "ground": "canvas"
+ },
+ "art_madonna_cintola": {
+  "size": {
+   "albedo": 1024,
+   "surface": 512
+  },
+  "metallic": 0,
+  "roughness": 0.416,
+  "colour": [
+   0.1193,
+   0.0826,
+   0.0723
+  ],
+  "ground": "canvas"
+ },
+ "art_madonna_clemenza": {
+  "size": {
+   "albedo": 1024,
+   "surface": 512
+  },
+  "metallic": 0,
+  "roughness": 0.845,
+  "colour": [
+   0.3017,
+   0.185,
+   0.1274
+  ],
+  "ground": "fresco"
+ },
+ "art_maioli_lorenzo_agnese": {
+  "size": {
+   "albedo": 1024,
+   "surface": 512
+  },
+  "metallic": 0,
+  "roughness": 0.419,
+  "colour": [
+   0.1825,
+   0.1332,
+   0.1012
+  ],
+  "ground": "canvas"
+ },
+ "art_moses_rosa": {
+  "size": {
+   "albedo": 1024,
+   "surface": 512
+  },
+  "metallic": 0,
+  "roughness": 0.386,
+  "colour": [
+   0.0289,
+   0.0211,
+   0.0147
+  ],
+  "ground": "canvas"
+ },
+ "art_perino_plaque": {
+  "size": {
+   "albedo": 448,
+   "surface": 256
+  },
+  "metallic": 0,
+  "roughness": 0.472,
+  "colour": [
+   0.4749,
+   0.465,
+   0.4577
+  ],
+  "ground": "engraved"
+ },
+ "art_peruzzi_plaque": {
+  "size": {
+   "albedo": 704,
+   "surface": 320
+  },
+  "metallic": 0,
+  "roughness": 0.5,
+  "colour": [
+   0.4307,
+   0.3846,
+   0.3434
+  ],
+  "ground": "engraved"
+ },
+ "art_phocas_boniface": {
+  "size": {
+   "albedo": 1024,
+   "surface": 512
+  },
+  "metallic": 0,
+  "roughness": 0.416,
+  "colour": [
+   0.0768,
+   0.0625,
+   0.0401
+  ],
+  "ground": "canvas"
+ },
+ "art_raphael_epitaph": {
+  "size": {
+   "albedo": 704,
+   "surface": 320
+  },
+  "metallic": 0,
+  "roughness": 0.473,
+  "colour": [
+   0.4544,
+   0.4316,
+   0.3968
+  ],
+  "ground": "engraved"
+ },
+ "art_sibyl_cumaean": {
+  "size": {
+   "albedo": 960,
+   "surface": 512
+  },
+  "metallic": 0,
+  "roughness": 0.393,
+  "colour": [
+   0.0664,
+   0.0346,
+   0.0192
+  ],
+  "ground": "canvas"
+ },
+ "art_sibyl_erythraean": {
+  "size": {
+   "albedo": 960,
+   "surface": 512
+  },
+  "metallic": 0,
+  "roughness": 0.385,
+  "colour": [
+   0.0403,
+   0.0278,
+   0.0175
+  ],
+  "ground": "canvas"
+ },
+ "art_slab_1588": {
+  "size": {
+   "albedo": 448,
+   "surface": 256
+  },
+  "metallic": 0,
+  "roughness": 0.677,
+  "colour": [
+   0.4226,
+   0.3466,
+   0.2741
+  ],
+  "ground": "print"
+ },
+ "art_tabernacle_door": {
+  "size": {
+   "albedo": 320,
+   "surface": 256
+  },
+  "metallic": 0,
+  "roughness": 0.44,
+  "colour": [
+   0.3608,
+   0.2658,
+   0.1312
+  ],
+  "ground": "canvas"
+ },
+ "art_vacca_plaque": {
+  "size": {
+   "albedo": 320,
+   "surface": 256
+  },
+  "metallic": 0,
+  "roughness": 0.513,
+  "colour": [
+   0.2165,
+   0.2187,
+   0.2033
+  ],
+  "ground": "engraved"
+ },
+ "art_zuccari_plaque": {
+  "size": {
+   "albedo": 448,
+   "surface": 256
+  },
+  "metallic": 0,
+  "roughness": 0.489,
+  "colour": [
+   0.4715,
+   0.4568,
+   0.4185
+  ],
+  "ground": "engraved"
+ },
+ "attic_scagliola": {
+  "size": {
+   "albedo": 1280,
+   "surface": 768
+  },
+  "metallic": 0,
+  "roughness": 0.245,
+  "colour": [
+   0.4497,
+   0.3148,
+   0.2496
+  ]
+ },
+ "belt_blue": {
+  "size": {
+   "albedo": 256,
+   "surface": 256
+  },
+  "metallic": 0,
+  "roughness": 0.606,
+  "colour": [
+   0.015,
+   0.0275,
+   0.096
+  ]
+ },
+ "brass": {
+  "size": {
+   "albedo": 512,
+   "surface": 384
+  },
+  "metallic": 1,
+  "roughness": 0.197,
+  "colour": [
+   0.7942,
+   0.582,
+   0.2719
+  ]
+ },
+ "brick_roman": {
+  "size": {
+   "albedo": 1216,
+   "surface": 960
+  }
+ },
+ "brick_yellow": {
+  "size": {
+   "albedo": 1216,
+   "surface": 960
+  },
+  "metallic": 0,
+  "roughness": 0.852,
+  "colour": [
+   0.3066,
+   0.184,
+   0.09
+  ]
+ },
+ "bronze_dark": {
+  "size": {
+   "albedo": 512,
+   "surface": 384
+  },
+  "metallic": 1,
+  "roughness": 0.4,
+  "colour": [
+   0.1407,
+   0.0864,
+   0.0485
+  ]
+ },
+ "bronze_door": {
+  "size": {
+   "albedo": 896,
+   "surface": 768
+  },
+  "metallic": 0.8,
+  "roughness": 0.446,
+  "colour": [
+   0.0275,
+   0.0305,
+   0.0285
+  ]
+ },
+ "bronze_patina": {
+  "size": {
+   "albedo": 960,
+   "surface": 768
+  }
+ },
+ "canvas_cream": {
+  "size": {
+   "albedo": 512,
+   "surface": 384
+  }
+ },
+ "carpet_grey": {
+  "size": {
+   "albedo": 256,
+   "surface": 256
+  },
+  "metallic": 0,
+  "roughness": 0.942,
+  "colour": [
+   0.1844,
+   0.1869,
+   0.1863
+  ]
+ },
+ "cobble_sampietrini": {
+  "size": {
+   "albedo": 1088,
+   "surface": 832
+  }
+ },
+ "damask_crimson": {
+  "size": {
+   "albedo": 256,
+   "surface": 256
+  },
+  "metallic": 0,
+  "roughness": 0.564,
+  "colour": [
+   0.3001,
+   0.03,
+   0.0599
+  ]
+ },
+ "damask_gold": {
+  "size": {
+   "albedo": 512,
+   "surface": 384
+  },
+  "metallic": 0,
+  "roughness": 0.786,
+  "colour": [
+   0.45,
+   0.3006,
+   0.0998
+  ]
+ },
+ "damask_grey_green": {
+  "size": {
+   "albedo": 256,
+   "surface": 256
+  },
+  "metallic": 0,
+  "roughness": 0.627,
+  "colour": [
+   0.3765,
+   0.4261,
+   0.3716
+  ]
+ },
+ "dome_concrete": {
+  "size": {
+   "albedo": 1216,
+   "surface": 960
+  }
+ },
+ "felt_green": {
+  "size": {
+   "albedo": 256,
+   "surface": 256
+  },
+  "metallic": 0,
+  "roughness": 0.911,
+  "colour": [
+   0.02,
+   0.0712,
+   0.0378
+  ]
+ },
+ "foliage": {
+  "size": {
+   "albedo": 960,
+   "surface": 768
+  }
+ },
+ "gilt_bronze": {
+  "size": {
+   "albedo": 256,
+   "surface": 256
+  },
+  "metallic": 1,
+  "roughness": 0.287,
+  "colour": [
+   0.771,
+   0.5089,
+   0.1981
+  ]
+ },
+ "gilt_bronze_aged": {
+  "size": {
+   "albedo": 512,
+   "surface": 384
+  },
+  "metallic": 0.9,
+  "roughness": 0.447,
+  "colour": [
+   0.3683,
+   0.2624,
+   0.1067
+  ]
+ },
+ "gilt_wood": {
+  "size": {
+   "albedo": 512,
+   "surface": 384
+  },
+  "metallic": 1,
+  "roughness": 0.285,
+  "colour": [
+   0.7026,
+   0.4266,
+   0.1103
+  ]
+ },
+ "glass_leaded": {
+  "size": {
+   "albedo": 640,
+   "surface": 384
+  },
+  "metallic": 0,
+  "roughness": 0.153,
+  "colour": [
+   0.0796,
+   0.1081,
+   0.1443
+  ]
+ },
+ "granite_centre": {
+  "size": {
+   "albedo": 512,
+   "surface": 320
+  },
+  "metallic": 0,
+  "roughness": 0.265,
+  "colour": [
+   0.158,
+   0.123,
+   0.115
+  ]
+ },
+ "granite_floor": {
+  "size": {
+   "albedo": 512,
+   "surface": 320
+  },
+  "metallic": 0,
+  "roughness": 0.261,
+  "colour": [
+   0.141,
+   0.15,
+   0.162
+  ]
+ },
+ "granite_grey": {
+  "size": {
+   "albedo": 640,
+   "surface": 512
+  }
+ },
+ "granite_pink": {
+  "size": {
+   "albedo": 640,
+   "surface": 512
+  }
+ },
+ "grass": {
+  "size": {
+   "albedo": 1024,
+   "surface": 832
+  }
+ },
+ "iron_black": {
+  "size": {
+   "albedo": 512,
+   "surface": 384
+  }
+ },
+ "iron_dark": {
+  "size": {
+   "albedo": 512,
+   "surface": 384
+  },
+  "metallic": 1,
+  "roughness": 0.469,
+  "colour": [
+   0.0438,
+   0.0419,
+   0.0402
+  ]
+ },
+ "lamp_glow": {
+  "size": {
+   "albedo": 512,
+   "surface": 384
+  }
+ },
+ "lamp_lens": {
+  "size": {
+   "albedo": 256,
+   "surface": 256
+  },
+  "metallic": 0,
+  "roughness": 0.141,
+  "colour": [
+   0.7787,
+   0.7647,
+   0.7225
+  ]
+ },
+ "lead_sheet": {
+  "size": {
+   "albedo": 1216,
+   "surface": 960
+  }
+ },
+ "leaf_dry_gold": {
+  "size": {
+   "albedo": 256,
+   "surface": 256
+  },
+  "metallic": 0.4,
+  "roughness": 0.419,
+  "colour": [
+   0.3808,
+   0.2442,
+   0.0651
+  ]
+ },
+ "leaf_green": {
+  "size": {
+   "albedo": 512,
+   "surface": 320
+  },
+  "metallic": 0,
+  "roughness": 0.236,
+  "colour": [
+   0.0239,
+   0.0759,
+   0.0233
+  ]
+ },
+ "leather_dark": {
+  "size": {
+   "albedo": 256,
+   "surface": 256
+  },
+  "metallic": 0,
+  "roughness": 0.505,
+  "colour": [
+   0.052,
+   0.028,
+   0.018
+  ]
+ },
+ "linen_white": {
+  "size": {
+   "albedo": 512,
+   "surface": 384
+  },
+  "metallic": 0,
+  "roughness": 0.874,
+  "colour": [
+   0.72,
+   0.6952,
+   0.6347
+  ]
+ },
+ "marble_africano": {
+  "size": {
+   "albedo": 960,
+   "surface": 576
+  },
+  "metallic": 0,
+  "roughness": 0.211,
+  "colour": [
+   0.1261,
+   0.101,
+   0.0782
+  ]
+ },
+ "marble_africano_panel": {
+  "size": {
+   "albedo": 1088,
+   "surface": 640
+  },
+  "metallic": 0,
+  "roughness": 0.205,
+  "colour": [
+   0.1666,
+   0.1308,
+   0.1446
+  ]
+ },
+ "marble_bigio": {
+  "size": {
+   "albedo": 1216,
+   "surface": 1024
+  },
+  "metallic": 0,
+  "roughness": 0.371,
+  "colour": [
+   0.1082,
+   0.1083,
+   0.1121
+  ]
+ },
+ "marble_black": {
+  "size": {
+   "albedo": 960,
+   "surface": 576
+  },
+  "metallic": 0,
+  "roughness": 0.187,
+  "colour": [
+   0.0258,
+   0.0257,
+   0.0253
+  ]
+ },
+ "marble_breccia_dark": {
+  "size": {
+   "albedo": 512,
+   "surface": 512
+  },
+  "metallic": 0,
+  "roughness": 0.2,
+  "colour": [
+   0.0541,
+   0.0607,
+   0.081
+  ]
+ },
+ "marble_breccia_violet": {
+  "size": {
+   "albedo": 960,
+   "surface": 576
+  },
+  "metallic": 0,
+  "roughness": 0.218,
+  "colour": [
+   0.1499,
+   0.127,
+   0.141
+  ]
+ },
+ "marble_cornice": {
+  "size": {
+   "albedo": 1280,
+   "surface": 1024
+  },
+  "metallic": 0,
+  "roughness": 0.542,
+  "colour": [
+   0.548,
+   0.4879,
+   0.3739
+  ]
+ },
+ "marble_fior_pesco": {
+  "size": {
+   "albedo": 640,
+   "surface": 384
+  },
+  "metallic": 0,
+  "roughness": 0.181,
+  "colour": [
+   0.6206,
+   0.5502,
+   0.5086
+  ]
+ },
+ "marble_giallo": {
+  "size": {
+   "albedo": 1216,
+   "surface": 960
+  }
+ },
+ "marble_giallo_dark": {
+  "size": {
+   "albedo": 768,
+   "surface": 448
+  },
+  "metallic": 0,
+  "roughness": 0.336,
+  "colour": [
+   0.2402,
+   0.1518,
+   0.0919
+  ]
+ },
+ "marble_giallo_pale": {
+  "size": {
+   "albedo": 1280,
+   "surface": 768
+  },
+  "metallic": 0,
+  "roughness": 0.248,
+  "colour": [
+   0.6702,
+   0.5397,
+   0.3471
+  ]
+ },
+ "marble_giallo_rosa": {
+  "size": {
+   "albedo": 1152,
+   "surface": 704
+  },
+  "metallic": 0,
+  "roughness": 0.229,
+  "colour": [
+   0.514,
+   0.2228,
+   0.1071
+  ]
+ },
+ "marble_giallo_senese": {
+  "size": {
+   "albedo": 1152,
+   "surface": 704
+  },
+  "metallic": 0,
+  "roughness": 0.244,
+  "colour": [
+   0.5132,
+   0.2699,
+   0.0798
+  ]
+ },
+ "marble_giallo_shaft": {
+  "size": {
+   "albedo": 1280,
+   "surface": 768
+  },
+  "metallic": 0,
+  "roughness": 0.229,
+  "colour": [
+   0.6063,
+   0.4066,
+   0.2289
+  ]
+ },
+ "marble_green": {
+  "size": {
+   "albedo": 1088,
+   "surface": 896
+  }
+ },
+ "marble_green_grey": {
+  "size": {
+   "albedo": 1088,
+   "surface": 640
+  },
+  "metallic": 0,
+  "roughness": 0.332,
+  "colour": [
+   0.1662,
+   0.2116,
+   0.1809
+  ]
+ },
+ "marble_grey_veined": {
+  "size": {
+   "albedo": 1216,
+   "surface": 768
+  },
+  "metallic": 0,
+  "roughness": 0.302,
+  "colour": [
+   0.2709,
+   0.2995,
+   0.3353
+  ]
+ },
+ "marble_pavonazzetto": {
+  "size": {
+   "albedo": 1280,
+   "surface": 768
+  },
+  "metallic": 0,
+  "roughness": 0.167,
+  "colour": [
+   0.7159,
+   0.6863,
+   0.6239
+  ]
+ },
+ "marble_pavonazzetto_shaft": {
+  "size": {
+   "albedo": 1280,
+   "surface": 768
+  },
+  "metallic": 0,
+  "roughness": 0.233,
+  "colour": [
+   0.4996,
+   0.3713,
+   0.2521
+  ]
+ },
+ "marble_portasanta": {
+  "size": {
+   "albedo": 576,
+   "surface": 320
+  },
+  "metallic": 0,
+  "roughness": 0.201,
+  "colour": [
+   0.3893,
+   0.2654,
+   0.226
+  ]
+ },
+ "marble_rosso": {
+  "size": {
+   "albedo": 704,
+   "surface": 448
+  },
+  "metallic": 0,
+  "roughness": 0.218,
+  "colour": [
+   0.1499,
+   0.0404,
+   0.0279
+  ]
+ },
+ "marble_veined_blue": {
+  "size": {
+   "albedo": 1024,
+   "surface": 640
+  },
+  "metallic": 0,
+  "roughness": 0.198,
+  "colour": [
+   0.6759,
+   0.6319,
+   0.5304
+  ]
+ },
+ "marble_weathered": {
+  "size": {
+   "albedo": 1216,
+   "surface": 960
+  }
+ },
+ "marble_white": {
+  "size": {
+   "albedo": 1216,
+   "surface": 960
+  }
+ },
+ "moire_ochre": {
+  "size": {
+   "albedo": 640,
+   "surface": 512
+  },
+  "metallic": 0,
+  "roughness": 0.632,
+  "colour": [
+   0.5498,
+   0.3297,
+   0.1202
+  ]
+ },
+ "mosaic_semidome": {
+  "size": {
+   "albedo": 8192,
+   "surface": 4096
+  },
+  "metallic": 0.5,
+  "roughness": 0.349,
+  "colour": [
+   0.1822,
+   0.1298,
+   0.0514
+  ]
+ },
+ "ornament_egg_dart": {
+  "size": {
+   "albedo": 512,
+   "surface": 384
+  },
+  "metallic": 0,
+  "roughness": 0.508,
+  "colour": [
+   0.4831,
+   0.419,
+   0.33
+  ]
+ },
+ "ornament_leaf": {
+  "size": {
+   "albedo": 512,
+   "surface": 384
+  },
+  "metallic": 0,
+  "roughness": 0.5,
+  "colour": [
+   0.4829,
+   0.4191,
+   0.3299
+  ]
+ },
+ "paint_blue": {
+  "size": {
+   "albedo": 256,
+   "surface": 256
+  },
+  "metallic": 0,
+  "roughness": 0.308,
+  "colour": [
+   0.0119,
+   0.0582,
+   0.2384
+  ]
+ },
+ "paint_grey": {
+  "size": {
+   "albedo": 512,
+   "surface": 384
+  },
+  "metallic": 0,
+  "roughness": 0.368,
+  "colour": [
+   0.2583,
+   0.2705,
+   0.2788
+  ]
+ },
+ "paint_red": {
+  "size": {
+   "albedo": 256,
+   "surface": 256
+  },
+  "metallic": 0,
+  "roughness": 0.308,
+  "colour": [
+   0.3913,
+   0.0119,
+   0.0118
+  ]
+ },
+ "painted_wood": {
+  "size": {
+   "albedo": 640,
+   "surface": 512
+  }
+ },
+ "panel_wine": {
+  "size": {
+   "albedo": 384,
+   "surface": 384
+  },
+  "metallic": 0,
+  "roughness": 0.357,
+  "colour": [
+   0.1275,
+   0.011,
+   0.0203
+  ]
+ },
+ "paper_print": {
+  "size": {
+   "albedo": 256,
+   "surface": 256
+  },
+  "metallic": 0,
+  "roughness": 0.839,
+  "colour": [
+   0.7845,
+   0.7311,
+   0.5557
+  ]
+ },
+ "paving_portico": {
+  "size": {
+   "albedo": 1088,
+   "surface": 832
+  }
+ },
+ "petal_red": {
+  "size": {
+   "albedo": 256,
+   "surface": 256
+  },
+  "metallic": 0,
+  "roughness": 0.567,
+  "colour": [
+   0.3947,
+   0.017,
+   0.0294
+  ]
+ },
+ "petal_yellow": {
+  "size": {
+   "albedo": 256,
+   "surface": 256
+  },
+  "metallic": 0,
+  "roughness": 0.503,
+  "colour": [
+   0.7173,
+   0.5538,
+   0.056
+  ]
+ },
+ "plastic_black": {
+  "size": {
+   "albedo": 512,
+   "surface": 384
+  },
+  "metallic": 0,
+  "roughness": 0.543,
+  "colour": [
+   0.0234,
+   0.0234,
+   0.0241
+  ]
+ },
+ "plastic_green": {
+  "size": {
+   "albedo": 256,
+   "surface": 256
+  },
+  "metallic": 0,
+  "roughness": 0.348,
+  "colour": [
+   0.014,
+   0.0689,
+   0.0399
+  ]
+ },
+ "plastic_white": {
+  "size": {
+   "albedo": 512,
+   "surface": 384
+  },
+  "metallic": 0,
+  "roughness": 0.434,
+  "colour": [
+   0.8134,
+   0.7976,
+   0.7513
+  ]
+ },
+ "porphyry_plain": {
+  "size": {
+   "albedo": 704,
+   "surface": 448
+  },
+  "metallic": 0,
+  "roughness": 0.259,
+  "colour": [
+   0.1041,
+   0.0371,
+   0.043
+  ]
+ },
+ "porphyry_red": {
+  "size": {
+   "albedo": 768,
+   "surface": 576
+  }
+ },
+ "relief_garland": {
+  "size": {
+   "albedo": 1280,
+   "surface": 1024
+  }
+ },
+ "roof_tile": {
+  "size": {
+   "albedo": 1088,
+   "surface": 896
+  }
+ },
+ "rose_blue": {
+  "size": {
+   "albedo": 256,
+   "surface": 256
+  },
+  "metallic": 0,
+  "roughness": 0.637,
+  "colour": [
+   0.0929,
+   0.1423,
+   0.1976
+  ]
+ },
+ "statue_marble": {
+  "size": {
+   "albedo": 1216,
+   "surface": 960
+  },
+  "metallic": 0,
+  "roughness": 0.42,
+  "colour": [
+   0.7454,
+   0.7185,
+   0.6378
+  ]
+ },
+ "steel_brushed": {
+  "size": {
+   "albedo": 320,
+   "surface": 320
+  },
+  "metallic": 1,
+  "roughness": 0.315,
+  "colour": [
+   0.5,
+   0.5049,
+   0.5099
+  ]
+ },
+ "stucco_white": {
+  "size": {
+   "albedo": 1216,
+   "surface": 960
+  },
+  "metallic": 0,
+  "roughness": 0.764,
+  "colour": [
+   0.7072,
+   0.6638,
+   0.6081
+  ]
+ },
+ "terracotta_aged": {
+  "size": {
+   "albedo": 768,
+   "surface": 576
+  },
+  "metallic": 0,
+  "roughness": 0.833,
+  "colour": [
+   0.3701,
+   0.1851,
+   0.115
+  ]
+ },
+ "travertine": {
+  "size": {
+   "albedo": 960,
+   "surface": 768
+  },
+  "metallic": 0,
+  "roughness": 0.527,
+  "colour": [
+   0.598,
+   0.5,
+   0.3551
+  ]
+ },
+ "velvet_blue": {
+  "size": {
+   "albedo": 512,
+   "surface": 384
+  },
+  "metallic": 0,
+  "roughness": 0.825,
+  "colour": [
+   0.0125,
+   0.0185,
+   0.056
+  ]
+ },
+ "velvet_red": {
+  "size": {
+   "albedo": 512,
+   "surface": 384
+  },
+  "metallic": 0,
+  "roughness": 0.825,
+  "colour": [
+   0.1153,
+   0.0085,
+   0.013
+  ]
+ },
+ "water": {
+  "size": {
+   "albedo": 768,
+   "surface": 576
+  }
+ },
+ "wax": {
+  "size": {
+   "albedo": 256,
+   "surface": 256
+  },
+  "metallic": 0,
+  "roughness": 0.41,
+  "colour": [
+   0.778,
+   0.7211,
+   0.5168
+  ]
+ },
+ "wood_beam": {
+  "size": {
+   "albedo": 960,
+   "surface": 768
+  }
+ },
+ "wood_cherry": {
+  "size": {
+   "albedo": 768,
+   "surface": 448
+  },
+  "metallic": 0,
+  "roughness": 0.302,
+  "colour": [
+   0.1704,
+   0.0375,
+   0.0118
+  ]
+ },
+ "wood_choir": {
+  "size": {
+   "albedo": 768,
+   "surface": 448
+  },
+  "metallic": 0,
+  "roughness": 0.326,
+  "colour": [
+   0.2122,
+   0.0795,
+   0.032
+  ]
+ },
+ "wood_oak": {
+  "size": {
+   "albedo": 1024,
+   "surface": 640
+  },
+  "metallic": 0,
+  "roughness": 0.343,
+  "colour": [
+   0.2243,
+   0.118,
+   0.052
+  ]
+ },
+ "wood_polychrome": {
+  "size": {
+   "albedo": 384,
+   "surface": 384
+  },
+  "metallic": 0,
+  "roughness": 0.451,
+  "colour": [
+   0.4202,
+   0.29,
+   0.12
+  ]
+ },
+ "wood_walnut": {
+  "size": {
+   "albedo": 704,
+   "surface": 576
+  },
+  "metallic": 0,
+  "roughness": 0.356,
+  "colour": [
+   0.1072,
+   0.0445,
+   0.019
+  ]
+ }
+}

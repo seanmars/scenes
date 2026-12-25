@@ -1,0 +1,2489 @@
+[
+ {
+  "id": "plan_visiting_day_2022_09_15",
+  "azimuth": 180,
+  "kind": "structure",
+  "name": {
+   "it": "Pianta degli arredi mobili",
+   "en": "Plan of the movable furniture",
+   "zh": "可移動陳設平面配置"
+  },
+  "author": "",
+  "date": "15 September 2022 (south half), completed with 30 August 2021 (north half)",
+  "materials": [],
+  "shape": "Arrangement to build: normal visiting day outside Easter and Christmas time. The empty centre is closed by a ring of blue belts; visitors walk round it along the walls. Pews face the altar in one central block and one turned block on each side. Later photographs: 4 April 2024 shows the same brass posts and blue belt, with groups standing inside the ring; 14 October 2025 shows the same sanctuary.",
+  "size_m": {
+   "w": 43.4,
+   "h": null,
+   "d": 43.4
+  },
+  "position": "All coordinates in metres in model axes: x = west, y = south, origin = rotunda centre, z = 0 on the floor. turn_deg = rotation of a pew about z; a pew with turn_deg 0 runs along x and its sitter looks toward +y. Positive turn on the west side moves the outer end toward the apse (mirror on the east side).",
+  "size_basis": "measured from photo against the paving grid; camera solved by least squares on the paving grid (pitch 3.84 m) and the main order. Error: posts and central pews 0.2 m, side pews 0.5 m, wall items 0.4 m",
+  "inscription": "",
+  "images": [
+   "apse_barrier_1.jpg",
+   "apse_barrier_3.jpg",
+   "apse_barrier_2.jpg",
+   "apse_pews_4.jpg",
+   "apse_pews_5.jpg",
+   "apse_floor_plan_1.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Panteón_de_Agripa,_Roma,_Italia,_2022-09-15,_DD_26.jpg",
+   "https://commons.wikimedia.org/wiki/File:Intérieur_Panthéon_-_Rome_(IT62)_-_2021-08-30_-_18.jpg",
+   "https://commons.wikimedia.org/wiki/File:Pantheon_(Rome)_2020_08.jpg",
+   "https://commons.wikimedia.org/wiki/File:Pantheon_May_2022-7.jpg"
+  ],
+  "confidence": "medium",
+  "plan": {
+   "pews": [
+    {
+     "block": "central",
+     "row": 1,
+     "centre": [
+      -4.42,
+      7.0
+     ],
+     "length": 2.0,
+     "turn_deg": 0,
+     "back": "straight"
+    },
+    {
+     "block": "central",
+     "row": 1,
+     "centre": [
+      -2.38,
+      7.0
+     ],
+     "length": 2.0,
+     "turn_deg": 0,
+     "back": "straight"
+    },
+    {
+     "block": "central",
+     "row": 1,
+     "centre": [
+      2.38,
+      7.0
+     ],
+     "length": 2.0,
+     "turn_deg": 0,
+     "back": "straight"
+    },
+    {
+     "block": "central",
+     "row": 1,
+     "centre": [
+      4.42,
+      7.0
+     ],
+     "length": 2.0,
+     "turn_deg": 0,
+     "back": "straight"
+    },
+    {
+     "block": "central",
+     "row": 2,
+     "centre": [
+      -4.42,
+      8.2
+     ],
+     "length": 2.0,
+     "turn_deg": 0,
+     "back": "straight"
+    },
+    {
+     "block": "central",
+     "row": 2,
+     "centre": [
+      -2.38,
+      8.2
+     ],
+     "length": 2.0,
+     "turn_deg": 0,
+     "back": "straight"
+    },
+    {
+     "block": "central",
+     "row": 2,
+     "centre": [
+      2.38,
+      8.2
+     ],
+     "length": 2.0,
+     "turn_deg": 0,
+     "back": "straight"
+    },
+    {
+     "block": "central",
+     "row": 2,
+     "centre": [
+      4.42,
+      8.2
+     ],
+     "length": 2.0,
+     "turn_deg": 0,
+     "back": "straight"
+    },
+    {
+     "block": "central",
+     "row": 3,
+     "centre": [
+      -4.42,
+      9.4
+     ],
+     "length": 2.0,
+     "turn_deg": 0,
+     "back": "straight"
+    },
+    {
+     "block": "central",
+     "row": 3,
+     "centre": [
+      -2.38,
+      9.4
+     ],
+     "length": 2.0,
+     "turn_deg": 0,
+     "back": "straight"
+    },
+    {
+     "block": "central",
+     "row": 3,
+     "centre": [
+      2.38,
+      9.4
+     ],
+     "length": 2.0,
+     "turn_deg": 0,
+     "back": "straight"
+    },
+    {
+     "block": "central",
+     "row": 3,
+     "centre": [
+      4.42,
+      9.4
+     ],
+     "length": 2.0,
+     "turn_deg": 0,
+     "back": "straight"
+    },
+    {
+     "block": "central",
+     "row": 4,
+     "centre": [
+      -4.42,
+      10.6
+     ],
+     "length": 2.0,
+     "turn_deg": 0,
+     "back": "straight"
+    },
+    {
+     "block": "central",
+     "row": 4,
+     "centre": [
+      -2.38,
+      10.6
+     ],
+     "length": 2.0,
+     "turn_deg": 0,
+     "back": "straight"
+    },
+    {
+     "block": "central",
+     "row": 4,
+     "centre": [
+      2.38,
+      10.6
+     ],
+     "length": 2.0,
+     "turn_deg": 0,
+     "back": "straight"
+    },
+    {
+     "block": "central",
+     "row": 4,
+     "centre": [
+      4.42,
+      10.6
+     ],
+     "length": 2.0,
+     "turn_deg": 0,
+     "back": "straight"
+    },
+    {
+     "block": "side_west",
+     "row": 1,
+     "centre": [
+      7.62,
+      5.95
+     ],
+     "length": 2.0,
+     "turn_deg": 12,
+     "back": "curved, radius about 6 m, concave to the altar"
+    },
+    {
+     "block": "side_east",
+     "row": 1,
+     "centre": [
+      -7.62,
+      5.95
+     ],
+     "length": 2.0,
+     "turn_deg": -12,
+     "back": "curved, radius about 6 m, concave to the altar"
+    },
+    {
+     "block": "side_west",
+     "row": 1,
+     "centre": [
+      9.64,
+      6.38
+     ],
+     "length": 2.0,
+     "turn_deg": 12,
+     "back": "curved, radius about 6 m, concave to the altar"
+    },
+    {
+     "block": "side_east",
+     "row": 1,
+     "centre": [
+      -9.64,
+      6.38
+     ],
+     "length": 2.0,
+     "turn_deg": -12,
+     "back": "curved, radius about 6 m, concave to the altar"
+    },
+    {
+     "block": "side_west",
+     "row": 2,
+     "centre": [
+      7.62,
+      7.15
+     ],
+     "length": 2.0,
+     "turn_deg": 12,
+     "back": "curved, radius about 6 m, concave to the altar"
+    },
+    {
+     "block": "side_east",
+     "row": 2,
+     "centre": [
+      -7.62,
+      7.15
+     ],
+     "length": 2.0,
+     "turn_deg": -12,
+     "back": "curved, radius about 6 m, concave to the altar"
+    },
+    {
+     "block": "side_west",
+     "row": 2,
+     "centre": [
+      9.64,
+      7.58
+     ],
+     "length": 2.0,
+     "turn_deg": 12,
+     "back": "curved, radius about 6 m, concave to the altar"
+    },
+    {
+     "block": "side_east",
+     "row": 2,
+     "centre": [
+      -9.64,
+      7.58
+     ],
+     "length": 2.0,
+     "turn_deg": -12,
+     "back": "curved, radius about 6 m, concave to the altar"
+    },
+    {
+     "block": "side_west",
+     "row": 3,
+     "centre": [
+      7.58,
+      8.42
+     ],
+     "length": 2.0,
+     "turn_deg": 16,
+     "back": "curved, radius about 6 m, concave to the altar"
+    },
+    {
+     "block": "side_east",
+     "row": 3,
+     "centre": [
+      -7.58,
+      8.42
+     ],
+     "length": 2.0,
+     "turn_deg": -16,
+     "back": "curved, radius about 6 m, concave to the altar"
+    },
+    {
+     "block": "side_west",
+     "row": 3,
+     "centre": [
+      9.56,
+      8.99
+     ],
+     "length": 2.0,
+     "turn_deg": 16,
+     "back": "curved, radius about 6 m, concave to the altar"
+    },
+    {
+     "block": "side_east",
+     "row": 3,
+     "centre": [
+      -9.56,
+      8.99
+     ],
+     "length": 2.0,
+     "turn_deg": -16,
+     "back": "curved, radius about 6 m, concave to the altar"
+    },
+    {
+     "block": "side_west",
+     "row": 4,
+     "centre": [
+      7.5,
+      9.72
+     ],
+     "length": 2.0,
+     "turn_deg": 23,
+     "back": "curved, radius about 6 m, concave to the altar"
+    },
+    {
+     "block": "side_east",
+     "row": 4,
+     "centre": [
+      -7.5,
+      9.72
+     ],
+     "length": 2.0,
+     "turn_deg": -23,
+     "back": "curved, radius about 6 m, concave to the altar"
+    },
+    {
+     "block": "side_west",
+     "row": 4,
+     "centre": [
+      9.4,
+      10.53
+     ],
+     "length": 2.0,
+     "turn_deg": 23,
+     "back": "curved, radius about 6 m, concave to the altar"
+    },
+    {
+     "block": "side_east",
+     "row": 4,
+     "centre": [
+      -9.4,
+      10.53
+     ],
+     "length": 2.0,
+     "turn_deg": -23,
+     "back": "curved, radius about 6 m, concave to the altar"
+    },
+    {
+     "block": "side_west",
+     "row": 5,
+     "centre": [
+      7.44,
+      10.99
+     ],
+     "length": 2.0,
+     "turn_deg": 28,
+     "back": "curved, radius about 6 m, concave to the altar"
+    },
+    {
+     "block": "side_east",
+     "row": 5,
+     "centre": [
+      -7.44,
+      10.99
+     ],
+     "length": 2.0,
+     "turn_deg": -28,
+     "back": "curved, radius about 6 m, concave to the altar"
+    }
+   ],
+   "backless_benches": [
+    {
+     "centre": [
+      -7.75,
+      14.9
+     ],
+     "length": 1.35,
+     "turn_deg": 75
+    },
+    {
+     "centre": [
+      -6.4,
+      14.6
+     ],
+     "length": 1.35,
+     "turn_deg": 78
+    },
+    {
+     "centre": [
+      -9.1,
+      13.9
+     ],
+     "length": 1.35,
+     "turn_deg": 60
+    },
+    {
+     "centre": [
+      -10.1,
+      12.9
+     ],
+     "length": 1.35,
+     "turn_deg": 50
+    }
+   ],
+   "blue_belt_posts": {
+    "closed_loop": true,
+    "points": [
+     [
+      -8.1,
+      -6.0
+     ],
+     [
+      -7.8,
+      -3.6
+     ],
+     [
+      -7.3,
+      -1.5
+     ],
+     [
+      -5.6,
+      0.1
+     ],
+     [
+      -3.5,
+      1.5
+     ],
+     [
+      -1.1,
+      1.7
+     ],
+     [
+      1.4,
+      2.2
+     ],
+     [
+      4.1,
+      2.3
+     ],
+     [
+      6.3,
+      1.4
+     ],
+     [
+      8.3,
+      -0.3
+     ],
+     [
+      8.6,
+      -3.2
+     ],
+     [
+      8.7,
+      -5.9
+     ],
+     [
+      8.8,
+      -8.4
+     ],
+     [
+      8.6,
+      -10.8
+     ],
+     [
+      8.2,
+      -13.2
+     ],
+     [
+      6.3,
+      -15.0
+     ],
+     [
+      4.4,
+      -16.7
+     ],
+     [
+      2.2,
+      -18.0
+     ],
+     [
+      -0.2,
+      -18.8
+     ],
+     [
+      -2.4,
+      -17.7
+     ],
+     [
+      -4.6,
+      -16.3
+     ],
+     [
+      -6.7,
+      -14.8
+     ],
+     [
+      -8.4,
+      -12.9
+     ],
+     [
+      -8.6,
+      -10.5
+     ],
+     [
+      -8.4,
+      -8.2
+     ]
+    ]
+   },
+   "dark_rope_posts": {
+    "in_front_of_pews": [
+     [
+      -9.8,
+      4.9
+     ],
+     [
+      -6.9,
+      4.7
+     ],
+     [
+      -3.9,
+      5.7
+     ],
+     [
+      -1.0,
+      5.9
+     ],
+     [
+      1.0,
+      5.9
+     ],
+     [
+      3.9,
+      5.7
+     ],
+     [
+      6.9,
+      4.7
+     ],
+     [
+      9.8,
+      4.9
+     ]
+    ],
+    "gap_for_central_aisle": "between x = -1.0 and 1.0 the rope is hooked across",
+    "along_the_walls": [
+     [
+      17.39,
+      9.25
+     ],
+     [
+      18.27,
+      7.38
+     ],
+     [
+      18.94,
+      5.43
+     ],
+     [
+      18.84,
+      -5.76
+     ],
+     [
+      18.13,
+      -7.7
+     ],
+     [
+      17.39,
+      -9.25
+     ],
+     [
+      -5.76,
+      -18.84
+     ],
+     [
+      -7.38,
+      -18.27
+     ],
+     [
+      -8.94,
+      -17.55
+     ],
+     [
+      -18.94,
+      5.43
+     ],
+     [
+      -18.27,
+      7.38
+     ],
+     [
+      -17.39,
+      9.25
+     ]
+    ]
+   },
+   "bronze_altar": {
+    "centre": [
+     0.0,
+     15.1
+    ],
+    "z": 0.14
+   },
+   "ambo": {
+    "centre": [
+     -2.97,
+     14.1
+    ],
+    "z": 0.0,
+    "faces": "north"
+   },
+   "torch_candlesticks": [
+    {
+     "centre": [
+      -3.92,
+      13.6
+     ],
+     "z": 0.0
+    },
+    {
+     "centre": [
+      -3.57,
+      14.3
+     ],
+     "z": 0.14
+    }
+   ],
+   "paschal_column": {
+    "centre": [
+     -3.55,
+     18.2
+    ],
+    "z": 0.14
+   },
+   "icon_easel": {
+    "centre": [
+     3.3,
+     18.1
+    ],
+    "z": 0.14
+   },
+   "brazier": {
+    "centre": [
+     3.28,
+     17.6
+    ],
+    "z": 0.14
+   },
+   "iron_stands": [
+    [
+     -3.4,
+     19.4
+    ],
+    [
+     -3.1,
+     19.4
+    ],
+    [
+     -2.8,
+     19.4
+    ],
+    [
+     2.8,
+     19.4
+    ],
+    [
+     3.1,
+     19.4
+    ],
+    [
+     3.4,
+     19.4
+    ]
+   ],
+   "red_stools": [
+    [
+     -4.8,
+     18.4
+    ],
+    [
+     4.8,
+     18.4
+    ]
+   ],
+   "celebrant_dais": {
+    "centre": [
+     6.6,
+     16.7
+    ],
+    "turn_deg": -22.5
+   },
+   "damask_lectern": {
+    "centre": [
+     5.3,
+     15.8
+    ]
+   },
+   "organ_console": {
+    "centre": [
+     -7.0,
+     16.8
+    ],
+    "turn_deg": 22.5
+   },
+   "candelabra": [
+    [
+     -12.82,
+     17.01
+    ],
+    [
+     -17.01,
+     12.82
+    ]
+   ],
+   "offering_pillars": [
+    [
+     10.3,
+     5.3
+    ],
+    [
+     -10.3,
+     5.3
+    ]
+   ],
+   "audioguide_desk": {
+    "centre": [
+     -17.09,
+     -7.08
+    ],
+    "turn_deg": 292.5
+   },
+   "info_kiosks": [
+    [
+     -9.83,
+     -16.96
+    ],
+    [
+     -16.25,
+     -10.96
+    ],
+    [
+     10.67,
+     -16.44
+    ],
+    [
+     16.97,
+     -9.8
+    ]
+   ],
+   "notice_board": {
+    "centre": [
+     8.4,
+     -17.9
+    ],
+    "turn_deg": 20
+   },
+   "info_panels": [
+    [
+     5.7,
+     -20.0
+    ],
+    [
+     10.2,
+     -17.9
+    ],
+    [
+     -5.8,
+     -20.0
+    ]
+   ],
+   "door_booth": {
+    "centre": [
+     3.05,
+     -22.5
+    ]
+   },
+   "holy_water_stoups": [
+    [
+     -4.55,
+     -20.6
+    ],
+    [
+     4.55,
+     -20.6
+    ]
+   ],
+   "silence_signs": [
+    [
+     -10.7,
+     17.13
+    ],
+    [
+     15.25,
+     13.25
+    ],
+    [
+     16.48,
+     -11.33
+    ]
+   ],
+   "drain_holes": [
+    [
+     -0.08,
+     -3.76
+    ],
+    [
+     0.08,
+     -3.76
+    ],
+    [
+     -0.08,
+     -3.91
+    ],
+    [
+     0.08,
+     -3.91
+    ]
+   ],
+   "drain_plate": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ {
+  "id": "high_altar",
+  "azimuth": 180,
+  "kind": "altar",
+  "name": {
+   "it": "Altare maggiore",
+   "en": "High altar",
+   "zh": "主祭壇"
+  },
+  "author": "Alessandro Specchi",
+  "date": "begun 1715 under Clement XI, consecrated 1725 by Benedict XIII",
+  "materials": [
+   "marble_white (steps)",
+   "marble_giallo",
+   "rosy breccia",
+   "porphyry_red panels",
+   "marble_green (verde antico) mouldings",
+   "gilt bronze",
+   "gold damask cloth",
+   "white lace"
+  ],
+  "shape": "From bottom to top. (1) Three white-marble steps with a rounded nosing over a hollow, on three sides of the altar, straight in front, mitred at the corners, each 0.16 m high and 0.36 m deep; a dark red carpet covers the flight in the middle and shows as red strips at the ends of the treads. (2) Altar block: front in giallo antico and rosy breccia with inlaid panels of red porphyry, each edged by a thin verde antico moulding: a square panel at each end pilaster, a long panel at each side, and in the centre an oblong with half-round ends whose frame is a double band (giallo inside, verde antico outside). In the central oblong a gilt bronze cross with trefoil ends on a sunburst of pointed rays, 0.45 m across. (3) Mensa slab covered by a gold damask cloth with a white lace edge. From October 2019 to August 2023 a grey-blue silk antependium hangs in three swags held by blue tassels and hides the panels; on 31 July 2019 and 14 October 2025 the front is bare. Use the bare front. (4) Behind the mensa a gradine of two steps: a low rosy breccia step, then a riser of grey-green breccia between two rose and violet marble mouldings. There is no tabernacle and no statue. Three gilt altar cards stand on the lower step (large in the middle, small ones 1.0 m to each side).",
+  "size_m": {
+   "w": 3.9,
+   "h": 2.05,
+   "d": 1.6
+  },
+  "position": "Front of the block at y = 18.65, back of the gradine at y = 19.8, on axis. Foot on the top step at z = 0.61; mensa z = 1.73; top of the gradine z = 2.19. Steps: front edges y = 17.55, 17.95, 18.30, half widths 2.79, 2.35, 1.94, tops z = 0.30, 0.45, 0.61.",
+  "size_basis": "measured from photo against the free columns; camera solved by least squares on the paving grid (pitch 3.84 m) and the main order",
+  "inscription": "",
+  "images": [
+   "apse_high_altar_3.jpg",
+   "apse_high_altar_5.jpg",
+   "apse_high_altar_1.jpg",
+   "apse_high_altar_2.jpg",
+   "apse_high_altar_4.jpg",
+   "apse_context_1.jpg"
+  ],
+  "sources": [
+   "https://www.jstor.org/stable/879867 (Marder 1980, abstract at https://www.burlington.org.uk/archive/back-issues/198001)",
+   "http://www.borgato.be/MISCELLANEA/ROMA_COLONNA-A-PAN/html/pantheon-interno-i.html",
+   "https://commons.wikimedia.org/wiki/File:Pantheon_(Roman_Catholic_Church_of_St._Mary_&_the_Martyrs)_(48424239331).jpg",
+   "https://commons.wikimedia.org/wiki/File:Πάνθεον_Ρώμης_2025-10-14_0405.jpg"
+  ],
+  "confidence": "high",
+  "note": "Contradiction settled: many guides give only 'Clement XI 1700 to 1721'. Marder gives the building dates 1715 to 1725 from documents. No inscription was found on the altar front."
+ },
+ {
+  "id": "altar_candlesticks",
+  "azimuth": 180,
+  "kind": "lamp",
+  "name": {
+   "it": "Sei candelieri dell'altare maggiore",
+   "en": "Six candlesticks of the high altar",
+   "zh": "主祭壇六座燭台"
+  },
+  "author": "",
+  "date": "18th century",
+  "materials": [
+   "gilt bronze",
+   "silvered bronze",
+   "candle wax"
+  ],
+  "shape": "Six equal gilt and silvered bronze candlesticks. From bottom to top: four plain ball feet 0.10 m; a three-sided base with volutes at the edges and a smooth shield with a shell on each face; a short neck; a gadrooned urn 0.27 m wide with acanthus; a ring; a second smaller urn; a tapering three-sided shaft with bell-flower drops; a bowl and a wide flat drip pan 0.33 m across; a turned socket; a white candle 0.07 m thick and 0.52 m high. Gold on the raised parts, silver-grey in the hollows.",
+  "size_m": {
+   "w": 0.46,
+   "h": 1.43,
+   "d": 0.46
+  },
+  "position": "On the gradine, foot z = 2.29 on ball feet from z = 2.19, y = 19.45, axes at x = +-0.52, +-1.05, +-1.60. Top of the candles z = 4.24.",
+  "size_basis": "measured from photo; camera solved by least squares on the paving grid (pitch 3.84 m) and the main order",
+  "inscription": "",
+  "images": [
+   "apse_candlesticks_1.jpg",
+   "apse_candlesticks_2.jpg",
+   "apse_high_altar_1.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Main_altar_of_the_Pantheon_with_its_candlesticks,_Rome.jpg"
+  ],
+  "confidence": "high",
+  "count": 6
+ },
+ {
+  "id": "altar_crucifix",
+  "azimuth": 180,
+  "kind": "furniture",
+  "name": {
+   "it": "Croce d'altare",
+   "en": "Altar cross with crucifix",
+   "zh": "祭壇十字架"
+  },
+  "author": "",
+  "date": "18th century",
+  "materials": [
+   "gilt bronze"
+  ],
+  "shape": "Base of the same model as the candlesticks, but ending in an acanthus cup from which a flat brass cross rises. Latin cross with a raised border; at the three free ends cartouche terminals with scrolls and a shell. Under the top terminal an INRI scroll. A sheaf of straight rays of unequal length in each of the four corners of the crossing. Christ in gilt bronze: arms spread and slightly raised, head bent to his right shoulder with a small rayed halo, loincloth knotted at his left hip, knees bent to the side, feet crossed.",
+  "size_m": {
+   "w": 0.82,
+   "h": 2.56,
+   "d": 0.46
+  },
+  "position": "Centre of the row, x = 0, y = 19.45, foot z = 2.29, top z = 4.85. Cross 1.5 m high above the cup; arms at z = 4.45. The top stands in front of the lower frame of the icon niche.",
+  "size_basis": "measured from photo; camera solved by least squares on the paving grid (pitch 3.84 m) and the main order",
+  "inscription": "INRI",
+  "images": [
+   "apse_crucifix_1.jpg",
+   "apse_high_altar_1.jpg",
+   "apse_icon_3.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Main_altar_of_the_Pantheon_with_its_candlesticks,_Rome.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "altar_reliquaries",
+  "azimuth": 180,
+  "kind": "furniture",
+  "name": {
+   "it": "Reliquiari a ostensorio",
+   "en": "Monstrance reliquaries",
+   "zh": "聖髑匣"
+  },
+  "author": "",
+  "date": "18th to 19th century",
+  "materials": [
+   "silver",
+   "gilt wood",
+   "red velvet"
+  ],
+  "shape": "Row of six silver reliquaries and one gilt one in the middle: rectangular foot with scrolls and letters, a small urn as stem, an openwork leaf wreath round an oval glass 0.12 x 0.09 m with a red ground, a small Chi-Rho or cross on top. At Easter time four larger gilt wooden reliquaries stand on the low walls beside the altar on red cloths (May 2022).",
+  "size_m": {
+   "w": 0.22,
+   "h": 0.52,
+   "d": 0.12
+  },
+  "position": "On the lower step of the gradine, z = 1.81, one in front of each candlestick. SEASONAL: present 20 April 2022, 14 May 2022, 9 February 2024; absent 30 August 2021, 16 August 2023 and 14 October 2025. Leave out in the normal arrangement.",
+  "size_basis": "measured from photo against the candlesticks",
+  "inscription": "P.G.R. (per grazia ricevuta; on the feet of the silver reliquaries, first letter partly hidden)",
+  "images": [
+   "apse_reliquaries_1.jpg",
+   "apse_context_4.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Main_altar_of_the_Pantheon_with_its_candlesticks,_Rome.jpg"
+  ],
+  "confidence": "high",
+  "photo_date": "2024-02-09",
+  "include_in_scene": false
+ },
+ {
+  "id": "altar_plants",
+  "azimuth": 180,
+  "kind": "furniture",
+  "name": {
+   "it": "Piante d'altare",
+   "en": "Potted plants",
+   "zh": "祭壇盆栽"
+  },
+  "author": "",
+  "date": "",
+  "materials": [
+   "plant",
+   "plastic pot"
+  ],
+  "shape": "Peace lilies (Spathiphyllum) with dark green lanceolate leaves in plain green or white plastic pots 0.16 m wide.",
+  "size_m": {
+   "w": 0.5,
+   "h": 0.5,
+   "d": 0.5
+  },
+  "position": "Four on the lower step of the gradine at x = +-0.5 and +-1.5, y = 19.1, z = 1.81 (2020 to 2025). In October 2025 also two large ones on the first step at x = +-2.0 and two beside the easel at (4.0, 17.8).",
+  "size_basis": "measured from photo",
+  "inscription": "",
+  "images": [
+   "apse_high_altar_3.jpg",
+   "apse_context_1.jpg"
+  ],
+  "sources": [],
+  "confidence": "high",
+  "photo_date": "2021-08-30, 2023-08-16, 2025-10-14",
+  "count": 4
+ },
+ {
+  "id": "icon_madonna",
+  "azimuth": 180,
+  "kind": "painting",
+  "name": {
+   "it": "Madonna col Bambino (Odigitria), copia con coperta d'argento",
+   "en": "Virgin and Child (Hodegetria), copy under a silver cover",
+   "zh": "聖母抱子像(引路聖母)複製品與鍍金銀罩"
+  },
+  "author": "Copy: Geneviève Garnier, 1959. Original: Byzantine or Roman painter",
+  "date": "cover 17th to 18th century; copy 1959; original 7th century (609)",
+  "materials": [
+   "gilt silver",
+   "gilt wood",
+   "marble_giallo",
+   "dark breccia",
+   "tempera on panel"
+  ],
+  "shape": "No rays and no angels: the icon stands in a plain rectangular recess. From outside to inside: (1) flat frame of dark grey-violet breccia (africano type), 0.27 m wide, with a narrow raised border; (2) splayed reveal in polished yellow giallo, lit warm gold by hidden lamps at both sides and above; (3) gilt wooden frame with four parallel mouldings, 0.13 m wide; (4) embossed silver cover with large acanthus scrolls on a gilt ground, holed for the two faces, two hands, a foot, and a small Greek cross in the centre; above the Virgin's face a silver crown, above the Child's a gilt crown; at the bottom centre a small shield. In the holes: Virgin nearly frontal, narrow face, brown and ochre; the Child on her left arm (viewer's right).",
+  "size_m": {
+   "w": 1.62,
+   "h": 2.0,
+   "d": 0.35
+  },
+  "position": "On the apse wall, axis x = 0, wall at y = 26.2. Outer frame z = 6.2 to 8.2, recess 1.12 x 1.50 m, gilt frame 0.70 x 1.11 m, visible cover 0.45 x 0.83 m, centre z = 7.15. It is lit all day.",
+  "size_basis": "measured from photo; camera solved by least squares on the paving grid (pitch 3.84 m) and the main order; ratios from the frontal photographs",
+  "inscription": "",
+  "images": [
+   "apse_icon_1.jpg",
+   "apse_icon_2.jpg",
+   "apse_icon_3.jpg",
+   "apse_art_icon_madonna.jpg"
+  ],
+  "sources": [
+   "https://www.gbopera.it/2024/07/roma-pantheon-il-restauro-della-madonna-odigitria/",
+   "https://cultura.gov.it/comunicato/26571",
+   "https://commons.wikimedia.org/wiki/File:Rome_Pantheon_2020_P05.jpg",
+   "https://commons.wikimedia.org/wiki/File:Rome_Pantheon_2020_P06.jpg"
+  ],
+  "confidence": "high",
+  "note": "Contradictions settled: veraroma.com calls the copy 17th century and other guides place the original at the Lateran; the Ministry of Culture (2024) says the original has been in the winter chapel of the Pantheon since 1961 and that Garnier's copy of 1959 hangs over the altar. Rights: the small painted areas in the holes belong to the copy of 1959; the silver cover is old."
+ },
+ {
+  "id": "apse_wall",
+  "azimuth": 180,
+  "kind": "structure",
+  "name": {
+   "it": "Rivestimento dell'abside",
+   "en": "Wall decoration of the apse",
+   "zh": "半圓室牆面裝飾"
+  },
+  "author": "Alessandro Specchi (redecoration)",
+  "date": "1715 to 1725",
+  "materials": [
+   "marble_giallo",
+   "marble_pavonazzetto",
+   "marble_green",
+   "porphyry_red",
+   "marble_white"
+  ],
+  "shape": "Three bays between two flat fluted pavonazzetto pilasters with white Corinthian capitals and the corner pilasters. Each bay is ONE tall surface of patched giallo antico slabs in vertical strips, light rose to ochre, with a verde antico strip 0.17 m wide beside every pilaster and along the top. Between the capitals a giallo band with verde antico strips above and below and a small giallo moulding at the height of the necking. No figure panels. Then the white architrave, the red porphyry frieze pieced from upright slabs, and the white cornice with modillions. At the bottom, beside the altar, a low wall: dado of white pavonazzetto with vertical blue-grey veins to z = 1.05, a moulding, then yellow giallo with inset red porphyry rectangles 0.50 x 0.39 m edged by a thin green line (three on each side), giallo coping at z = 1.77. The choir stands on the platform behind this wall.",
+  "size_m": {
+   "w": 9.0,
+   "h": 10.6,
+   "d": 4.5
+  },
+  "position": "Low wall: front face y = 20.3, from the altar (x = +-1.98) to the free columns (x = +-4.4), z 0 to 1.77. Pilaster axes at x = +-2.1. See apse_wall_cladding and apse_free_columns in shell.json for the building shell.",
+  "size_basis": "measured from photo; camera solved by least squares on the paving grid (pitch 3.84 m) and the main order",
+  "inscription": "",
+  "images": [
+   "apse_wall_1.jpg",
+   "apse_wall_2.jpg",
+   "apse_wall_3.jpg",
+   "apse_context_1.jpg"
+  ],
+  "sources": [
+   "https://www.jstor.org/stable/879867 (Marder 1980, abstract at https://www.burlington.org.uk/archive/back-issues/198001)",
+   "https://commons.wikimedia.org/wiki/File:Altar_of_the_Pantheon,_Rome,_Italy.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semidome_mosaic",
+  "azimuth": 180,
+  "kind": "mosaic",
+  "name": {
+   "it": "Mosaico del catino absidale",
+   "en": "Mosaic of the semidome",
+   "zh": "半圓頂馬賽克"
+  },
+  "author": "design under Alessandro Specchi",
+  "date": "Clement XI, about 1715 to 1725",
+  "materials": [
+   "gold glass mosaic",
+   "blue glass mosaic",
+   "porphyry-red mosaic"
+  ],
+  "shape": "Gold tesserae imitating deep coffers with painted brown shadow lines and thin white and black fillets; fields blue. On the axis from the bottom: a cross (elevation 20 deg), an octagon with laurel wreath and eight-pointed star (49 deg), a small cross (72 deg), half an octagon with palms at the crown (87 deg). Beside the axis: large octagons with two palm branches tied by a ribbon and a star (elevation 19, azimuth +-31), crosses (49, +-34), octagons with laurel wreaths (46, +-70), octagons with palms (69, +-40), crosses (19, +-63) and small crosses (65, +-78). Long hexagons with acanthus scrolls between them; two plain blue hexagons near the crown. Each cross has an eight-pointed star in the middle and a lily in each arm. The star is the emblem of the Albani family. A dark red mosaic line runs along the arch and the cornice.",
+  "size_m": {
+   "w": 9.0,
+   "h": 4.5,
+   "d": 4.5
+  },
+  "position": "Quarter sphere above the cornice, z = 12.9 to 17.4. TEXTURE: apse_art_semidome_mosaic.jpg is an unwrapped map, 8192 x 4096, written by scripts/semidome_mosaic.py from the original photograph (8256 x 5504). u runs from azimuth -90 deg (left, east) to +90 deg (right, west) seen from the altar side; v runs linearly from elevation 0 deg at the bottom edge to 90 deg at the top edge (crown), both seen from the centre of the sphere on the axis of the apse. The mosaic fills elevation 16.5 to 80 deg; the rest is plain gold.",
+  "size_basis": "camera fit on the mosaic itself with the focal length of the photograph (100 mm): the coffers repeat every 60 deg of azimuth and stand on multiples of 30 deg, in three rows at elevation 30, 51 and 67 deg of the map (residual about 3 cm on the wall). The elevations and azimuths in shape come from an earlier fit",
+  "inscription": "",
+  "images": [
+   "apse_art_semidome_mosaic.jpg",
+   "apse_semidome_1.jpg",
+   "apse_semidome_2.jpg",
+   "apse_semidome_3.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Pantheon_gold_mosaic_ceiling.jpg",
+   "http://iviaggidiraffaella.blogspot.com/2018/05/il-pantheon-di-roma-la-chiesa-di-santa.html",
+   "http://www.borgato.be/MISCELLANEA/ROMA_COLONNA-A-PAN/html/pantheon-interno-i.html"
+  ],
+  "confidence": "high",
+  "note": "The lower left corner and the ends of the bottom edge are hidden by the cornice in the photograph; they show the same coffers one period (60 deg) nearer to the middle."
+ },
+ {
+  "id": "albani_stars",
+  "azimuth": 180,
+  "kind": "furniture",
+  "name": {
+   "it": "Monti e stelle Albani",
+   "en": "Mounts and stars of the Albani",
+   "zh": "阿爾巴尼家族山丘與星形徽飾"
+  },
+  "author": "",
+  "date": "Clement XI, about 1715 to 1725",
+  "materials": [
+   "marble_white",
+   "marble_weathered",
+   "bronze"
+  ],
+  "shape": "On each entablature block a grey plinth, three white round-topped mounts (two below, one above, each 0.33 m wide) and, on a thin rod, a dark bronze star with about 14 long pointed spikes.",
+  "size_m": {
+   "w": 0.85,
+   "h": 2.8,
+   "d": 0.55
+  },
+  "position": "Left x = -4.85 and right x = +4.85, y = 19.5, foot z = 12.9, star centre z = 15.6. Also described in shell.json (albani_emblems).",
+  "size_basis": "measured from photo",
+  "inscription": "",
+  "images": [
+   "apse_albani_star_1.jpg",
+   "apse_albani_star_2.jpg",
+   "apse_context_2.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Mass_in_Pantheon_Rome_2020.jpg"
+  ],
+  "confidence": "high",
+  "count": 2
+ },
+ {
+  "id": "choir_stalls",
+  "azimuth": 180,
+  "kind": "furniture",
+  "name": {
+   "it": "Coro ligneo",
+   "en": "Choir stalls",
+   "zh": "木造唱經席"
+  },
+  "author": "Luigi Poletti",
+  "date": "1840",
+  "materials": [
+   "walnut, brown sRGB about (92,48,28), semi-gloss"
+  ],
+  "shape": "One semicircular row of eleven stalls in polished walnut. Five equal stalls on each side: a tall back with two raised panels, one above the other, between slender fluted half-columns whose lower third is plain and convex; over each stall a round arch with a deep hood and a carved scallop shell in the half-dome; on the crown of every arch a pierced palmette on two rosettes. The central stall is wider and flat: a curved pediment with rosettes and scrolls and a palmette. Plain cornice at the ends. In front of the backs a continuous seat and a low desk front with square panels, half hidden by the wall beside the altar.",
+  "size_m": {
+   "w": 8.9,
+   "h": 2.35,
+   "d": 1.0
+  },
+  "position": "Follows the apse wall, back at radius 4.25 from (0, 21.7), arc from x = -4.45 to 4.45; platform at z = 1.75, seat z = 2.25, spring of the arches z = 3.75, crown of the arches z = 4.15, palmettes to z = 4.62 in the centre.",
+  "size_basis": "measured from photo; camera solved by least squares on the paving grid (pitch 3.84 m) and the main order; plan depth estimate",
+  "inscription": "",
+  "images": [
+   "apse_choir_2.jpg",
+   "apse_choir_1.jpg",
+   "apse_choir_3.jpg"
+  ],
+  "sources": [
+   "http://www.borgato.be/MISCELLANEA/ROMA_COLONNA-A-PAN/html/pantheon-interno-i.html",
+   "https://it.wikipedia.org/wiki/Pantheon_(Roma)",
+   "https://commons.wikimedia.org/wiki/File:Intérieur_Panthéon_-_Rome_(IT62)_-_2021-08-30_-_17.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "sanctuary_platform",
+  "azimuth": 180,
+  "kind": "structure",
+  "name": {
+   "it": "Pedana del presbiterio",
+   "en": "Sanctuary platform",
+   "zh": "聖所平台"
+  },
+  "author": "",
+  "date": "18th century steps, relaid 20th century (date not found)",
+  "materials": [
+   "marble_white",
+   "bardiglio grey marble"
+  ],
+  "shape": "One low step in white marble with a rounded nosing over a hollow. The two front corners are cut at 45 degrees (0.5 m). The top is paved in white and cream slabs; a band of dark grey bardiglio 0.25 m wide runs parallel to the edge, 0.45 m from it. A notch at the front left corner holds the ambo. No balustrade and no rail.",
+  "size_m": {
+   "w": 7.96,
+   "h": 0.14,
+   "d": 6.4
+  },
+  "position": "Front edge y = 13.9 from x = -3.45 to 3.45, cut corners to (+-3.98, 14.4), sides at x = +-3.98 back to the plinths of the free columns at y = 18.6; between the columns it goes on to the low wall at y = 20.3; top z = 0.14. It covers the disc panel at (0, 15.4).",
+  "size_basis": "measured from photo; camera solved by least squares on the paving grid (pitch 3.84 m) and the main order",
+  "inscription": "",
+  "images": [
+   "apse_sanctuary_steps_2.jpg",
+   "apse_sanctuary_steps_1.jpg",
+   "apse_bronze_altar_3.jpg",
+   "apse_context_1.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Rome_(Italy,_October_2019)_-_16_(50589771087).jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "bronze_altar",
+  "azimuth": 180,
+  "kind": "altar",
+  "name": {
+   "it": "Altare rivolto al popolo",
+   "en": "Altar facing the people",
+   "zh": "面向會眾祭壇"
+  },
+  "author": "Federico Severino (Brescia), cast by Cubro, Novate Milanese",
+  "date": "installed 8 December 2017, consecrated 13 May 2018",
+  "materials": [
+   "gilt bronze",
+   "gold damask cloth",
+   "candle wax",
+   "glass"
+  ],
+  "shape": "Gilt bronze body on an elliptical plan, sides leaning slightly inward toward the foot, with a flat top slab 0.10 m thick that projects 0.10 m and is covered by a gold damask cloth. Front: in the middle a column with a scroll winding round the shaft; on it the seated Lamb in high relief, its head projecting over the slab, holding the book with seven seals; small cubes with Alpha and Omega beside the head. Left and right a crowd of about sixteen martyrs in high relief, seated in two rows on a low bench, feet free, heads at two thirds of the height: at the far left a man with a lyre, an old man with a long beard, a woman with a child, a young man looking up; right of the column the Virgin, frontal, with a raised right hand and a dagger, then a man covering his face, a woman in a headscarf, a hooded woman, a youth with a dove. Above them thin palm branches and one flying angel on each side, in low relief. The back shows a garden with a peacock and the monogram of Christ with the relics. Dark brown in the hollows, rubbed gold on the figures.",
+  "size_m": {
+   "w": 2.1,
+   "h": 1.0,
+   "d": 1.1
+  },
+  "position": "Centre (0, 15.1) on the platform, z = 0.14 to 1.14, front to the north. Slab 2.05 m wide. Six fat cylinder holders in hammered gilt bronze (0.15 wide, 0.12 high) with white candles 0.35 m high under small glass chimneys: two at each end, two in front at x = +-0.45.",
+  "size_basis": "published (about 1 m high, 2 m wide); checked in photo; camera solved by least squares on the paving grid (pitch 3.84 m) and the main order; depth estimate",
+  "inscription": "QVI VICERIT FACIAM ILLVM COLVMNAM IN TEMPLO DEI MEI",
+  "images": [
+   "apse_bronze_altar_1.jpg",
+   "apse_bronze_altar_2.jpg",
+   "apse_bronze_altar_3.jpg",
+   "apse_sanctuary_steps_1.jpg",
+   "apse_context_3.jpg"
+  ],
+  "sources": [
+   "https://www.romasette.it/il-pantheon-ha-un-nuovo-altare-opera-dello-scultore-severino/",
+   "https://santamariaadmartyres.wordpress.com/2017/12/18/sepolture-reali/",
+   "https://www.accademiasantagiulia.it/notizie-eventi/installazione-dellaltare-di-federico-severino-allinterno-del-pantheon"
+  ],
+  "confidence": "high",
+  "note": "Rights: work of a living artist. The photographs are references only; no texture was cut from them. No free photograph of the back was found."
+ },
+ {
+  "id": "ambo",
+  "azimuth": 180,
+  "kind": "furniture",
+  "name": {
+   "it": "Ambone con la Resurrezione",
+   "en": "Ambo with the Resurrection",
+   "zh": "讀經台(耶穌復活浮雕)"
+  },
+  "author": "Federico Severino",
+  "date": "2009 (RomaSette)",
+  "materials": [
+   "patinated bronze, brown with gold highlights"
+  ],
+  "shape": "Upright bronze block with a rough surface; in side view a wedge: front face tall, top sloping down to the back as a reading desk. The front face has a shallow curve and a wide vertical channel. In high relief the risen Christ, bare to the waist with a loincloth, floats in the upper half, right hand raised with three fingers, head above the top edge with a wheel-shaped halo behind it. Below, one angel on each side sits on a short column with a square base. Ribbon-like folds fall in the channel. Low reliefs of palm trees; small cubes with letters at the upper corners. The side faces show sleeping soldiers and trees. Thin black microphone on the top; a white cable runs down the left edge.",
+  "size_m": {
+   "w": 0.62,
+   "h": 1.54,
+   "d": 0.85
+  },
+  "position": "Centre (-2.97, 14.1), on the rotunda floor (z = 0) in the notch of the platform, front face at y = 13.7, facing north.",
+  "size_basis": "measured from photo; camera solved by least squares on the paving grid (pitch 3.84 m) and the main order",
+  "inscription": "",
+  "images": [
+   "apse_ambo_1.jpg",
+   "apse_ambo_2.jpg",
+   "apse_ambo_3.jpg"
+  ],
+  "sources": [
+   "https://www.romasette.it/il-pantheon-ha-un-nuovo-altare-opera-dello-scultore-severino/",
+   "https://santamariaadmartyres.wordpress.com/2017/12/18/sepolture-reali/",
+   "https://commons.wikimedia.org/wiki/File:Pantheon_(Roman_Catholic_Church_of_St._Mary_&_the_Martyrs)_(48424258586).jpg"
+  ],
+  "confidence": "high",
+  "note": "Rights: work of a living artist, reference only."
+ },
+ {
+  "id": "torch_candlesticks",
+  "azimuth": 180,
+  "kind": "lamp",
+  "name": {
+   "it": "Due candelabri dorati dell'ambone",
+   "en": "Two gilt torch candlesticks at the ambo",
+   "zh": "讀經台旁鍍金燭台"
+  },
+  "author": "",
+  "date": "late 18th or early 19th century",
+  "materials": [
+   "gilt wood",
+   "iron",
+   "candle wax"
+  ],
+  "shape": "Neoclassical carved and gilt wood. From bottom to top: four lion paws; a square block; a fluted drum with leaf swags at the corners; a small ring; an urn with leaf points; a slim tapering shaft with a leaf collar; a small bowl and a flat iron drip pan 0.20 m wide; a white pillar candle 0.09 m thick.",
+  "size_m": {
+   "w": 0.3,
+   "h": 1.45,
+   "d": 0.3
+  },
+  "position": "(-3.92, 13.6) on the floor and (-3.57, 14.3) on the platform, left of the ambo. Candle 0.15 to 0.30 m more.",
+  "size_basis": "measured from photo; camera solved by least squares on the paving grid (pitch 3.84 m) and the main order",
+  "inscription": "",
+  "images": [
+   "apse_torch_candlesticks_1.jpg",
+   "apse_ambo_1.jpg",
+   "apse_ambo_3.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Rome_(Italy,_October_2019)_-_16_(50589771087).jpg"
+  ],
+  "confidence": "high",
+  "photo_date": "2019-10-07, 2020-03-07, 2022-05-14",
+  "count": 2
+ },
+ {
+  "id": "paschal_column",
+  "azimuth": 180,
+  "kind": "furniture",
+  "name": {
+   "it": "Colonna del cero pasquale",
+   "en": "Column for the paschal candle",
+   "zh": "復活蠟燭柱"
+  },
+  "author": "",
+  "date": "antique shaft (assumption)",
+  "materials": [
+   "grey veined marble (bigio)",
+   "marble_white",
+   "bronze"
+  ],
+  "shape": "Smooth monolithic shaft of grey-brown veined marble, slightly tapering, on a white marble Attic base with a square plinth. Instead of a capital a flat bronze pan with a short black socket. In Easter time a white candle about 1.7 m long stands in it and gold cloth is wound round the shaft (20 April and 14 May 2022).",
+  "size_m": {
+   "w": 0.4,
+   "h": 2.6,
+   "d": 0.4
+  },
+  "position": "Centre (-3.55, 18.2) on the platform, z = 0.14 to 2.74, in front of the left end of the low wall. Shaft diameter 0.24 m, base 0.30 m high. Normal day: no candle, no cloth.",
+  "size_basis": "measured from photo; camera solved by least squares on the paving grid (pitch 3.84 m) and the main order",
+  "inscription": "",
+  "images": [
+   "apse_paschal_column_1.jpg",
+   "apse_paschal_column_2.jpg",
+   "apse_sanctuary_steps_2.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Altar_of_the_Pantheon,_Rome,_Italy.jpg"
+  ],
+  "confidence": "high",
+  "photo_date": "2019-10-07 to 2025-10-14"
+ },
+ {
+  "id": "icon_easel",
+  "azimuth": 180,
+  "kind": "painting",
+  "name": {
+   "it": "Icona moderna su leggio",
+   "en": "Modern icon on a stand",
+   "zh": "立架上的現代聖母像"
+  },
+  "author": "not identified",
+  "date": "late 20th or 21st century",
+  "materials": [
+   "painted panel",
+   "damask",
+   "white silk"
+  ],
+  "shape": "Rectangular panel, black edge, thin silver border: free modern version of the Hodegetria in dark red, orange and black with a red halo. It leans on a dark wooden stand that is hidden under a hanging of grey-green damask with a white silk scarf over both sides (2021 to 2023); in October 2025 the hanging is red, gold and black.",
+  "size_m": {
+   "w": 0.52,
+   "h": 1.0,
+   "d": 0.45
+  },
+  "position": "Centre (3.3, 18.1) in front of the right free column, panel z = 1.12 to 2.11, turned about 10 degrees toward the centre. On some days only the empty marble-patterned back board is visible (2022-04-20).",
+  "size_basis": "measured from photo; camera solved by least squares on the paving grid (pitch 3.84 m) and the main order",
+  "inscription": "",
+  "images": [
+   "apse_icon_easel_1.jpg",
+   "apse_context_1.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Altar_of_the_Pantheon,_Rome,_Italy.jpg"
+  ],
+  "confidence": "high",
+  "photo_date": "2019-03 to 2025-10-14",
+  "note": "Rights: modern work, author unknown. No texture was cut; model it as a dark red panel with a simplified figure."
+ },
+ {
+  "id": "brazier",
+  "azimuth": 180,
+  "kind": "furniture",
+  "name": {
+   "it": "Braciere",
+   "en": "Incense brazier",
+   "zh": "香爐架"
+  },
+  "author": "",
+  "date": "",
+  "materials": [
+   "wrought iron, black",
+   "brass"
+  ],
+  "shape": "Wrought-iron tripod with S-shaped legs and scrolls, on it a flat brass bowl with a turned rim and two small handles.",
+  "size_m": {
+   "w": 0.45,
+   "h": 0.62,
+   "d": 0.45
+  },
+  "position": "(3.28, 17.6) in front of the easel, foot z = 0.14, rim z = 0.76.",
+  "size_basis": "measured from photo; camera solved by least squares on the paving grid (pitch 3.84 m) and the main order",
+  "inscription": "",
+  "images": [
+   "apse_brazier_1.jpg",
+   "apse_context_1.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Altar_of_the_Pantheon,_Rome,_Italy.jpg"
+  ],
+  "confidence": "high",
+  "photo_date": "2021-08-30, 2023-08-16, 2025-10-14"
+ },
+ {
+  "id": "iron_stands",
+  "azimuth": 180,
+  "kind": "lamp",
+  "name": {
+   "it": "Portaceri in ferro battuto",
+   "en": "Wrought-iron candle stands",
+   "zh": "鍛鐵燭架"
+  },
+  "author": "",
+  "date": "",
+  "materials": [
+   "wrought iron, black"
+  ],
+  "shape": "Black twisted iron rod with a small round pan on three curled feet. Without candles on ordinary days.",
+  "size_m": {
+   "w": 0.28,
+   "h": 1.05,
+   "d": 0.28
+  },
+  "position": "Three on each side in front of the low wall: x = -3.4, -3.1, -2.8 and 2.8, 3.1, 3.4, y = 19.4, z = 0.14.",
+  "size_basis": "measured from photo; camera solved by least squares on the paving grid (pitch 3.84 m) and the main order",
+  "inscription": "",
+  "images": [
+   "apse_iron_stands_1.jpg",
+   "apse_context_1.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Altar_of_the_Pantheon,_Rome,_Italy.jpg"
+  ],
+  "confidence": "high",
+  "photo_date": "2021-08-30, 2023-08-16, 2025-10-14",
+  "count": 6
+ },
+ {
+  "id": "celebrant_seat",
+  "azimuth": 160,
+  "kind": "furniture",
+  "name": {
+   "it": "Sede del celebrante",
+   "en": "Celebrant's seat and lectern",
+   "zh": "主禮座與輔助讀經架"
+  },
+  "author": "",
+  "date": "chairs 19th century",
+  "materials": [
+   "dark walnut",
+   "red damask",
+   "red carpet",
+   "grey-green damask"
+  ],
+  "shape": "In front of the podium of the aedicule 157.5: a brown wooden dais of two steps covered with dark red carpet. On it, on a small extra plinth, a high-backed wooden armchair in 17th-century style with turned legs, seat and back in red silk damask, two small finials. On each side a dark carved chair with a pierced shield-shaped back and solid splayed legs (sgabello); four to eight more of these chairs stand in line toward the chapel 135. In front, on the lower step, a tall box lectern covered with grey-green damask, sloping wooden top. In May 2022 the armchair was replaced by stools with red damask covers.",
+  "size_m": {
+   "w": 2.6,
+   "h": 0.36,
+   "d": 1.8
+  },
+  "position": "Dais centre (6.6, 16.7), turned to face the bronze altar. Armchair height 1.45 m, seat 0.50 m; sgabelli 0.95 x 0.40 m; lectern 0.45 x 1.20 x 0.45 m at (5.3, 15.8).",
+  "size_basis": "measured from photo against the podium of the aedicule (1.95 m); position 0.5 m",
+  "inscription": "",
+  "images": [
+   "apse_celebrant_seat_1.jpg",
+   "apse_celebrant_seat_2.jpg",
+   "apse_bronze_altar_3.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Rome_(Italy,_October_2019)_-_15_(50589653546).jpg",
+   "https://commons.wikimedia.org/wiki/File:Roma_-_Pantheon_-_2023-09-24_22-43-35_001.jpg"
+  ],
+  "confidence": "medium",
+  "photo_date": "2019-10-07, 2021-08-30, 2023-08-19"
+ },
+ {
+  "id": "red_stools",
+  "azimuth": 180,
+  "kind": "furniture",
+  "name": {
+   "it": "Sgabelli rossi",
+   "en": "Two red stools",
+   "zh": "紅色矮凳"
+  },
+  "author": "",
+  "date": "",
+  "materials": [
+   "dark wood",
+   "crimson velvet"
+  ],
+  "shape": "Dark wooden stool with four slightly splayed legs and a padded seat in crimson velvet.",
+  "size_m": {
+   "w": 0.4,
+   "h": 0.53,
+   "d": 0.3
+  },
+  "position": "(-4.8, 18.4) and (4.8, 18.4), in front of the bases of the free columns.",
+  "size_basis": "measured from photo; camera solved by least squares on the paving grid (pitch 3.84 m) and the main order",
+  "inscription": "",
+  "images": [
+   "apse_sanctuary_steps_2.jpg",
+   "apse_context_1.jpg"
+  ],
+  "sources": [],
+  "confidence": "high",
+  "photo_date": "2019-10-07 to 2025-10-14",
+  "count": 2
+ },
+ {
+  "id": "organ",
+  "azimuth": 202.5,
+  "kind": "furniture",
+  "name": {
+   "it": "Organo Tamburini",
+   "en": "Tamburini organ",
+   "zh": "坦布里尼管風琴"
+  },
+  "author": "Giovanni Tamburini, Crema",
+  "date": "1926, inaugurated 23 September 1926; restored 2003, 2013, 2019",
+  "materials": [
+   "polished cherry or walnut",
+   "grey painted wood (shutters)"
+  ],
+  "shape": "The pipes are not visible. They stand in a swell box in the room behind the aedicule 202.5; the back of the statue niche (St Rasius) is closed by grey vertical wooden shutters behind the statue. Visible is the electric console: a plain box in reddish-brown polished cherry or walnut, back panelled in upright boards, slatted music desk of dark wood on top, bench behind it. It stands on a wooden podium 0.12 m high with a light front edge. Beside it a slim music stand and a black microphone stand.",
+  "size_m": {
+   "w": 1.75,
+   "h": 1.35,
+   "d": 1.25
+  },
+  "position": "Centre (-7.0, 16.8), parallel to the aedicule 202.5, plain back toward the nave, player looks toward the congregation.",
+  "size_basis": "measured from photo; camera solved by least squares on the paving grid (pitch 3.84 m) and the main order",
+  "inscription": "",
+  "images": [
+   "apse_organ_1.jpg",
+   "apse_organ_2.jpg"
+  ],
+  "sources": [
+   "https://it.wikipedia.org/wiki/Pantheon_(Roma)",
+   "https://santamariaadmartyres.wordpress.com/category/basilica-2/",
+   "https://commons.wikimedia.org/wiki/File:Roma,_Pantheon_-_Organo_a_canne.jpg"
+  ],
+  "confidence": "high",
+  "photo_date": "2020-02-28, 2022-05-14",
+  "note": "Contradiction settled: Wikipedia says left of the apse, the basilica's blog and ACI Stampa say right. The photograph shows the shutters behind the statue at 202.5, left for a visitor who looks at the apse; 'right' is the view from the altar."
+ },
+ {
+  "id": "pews",
+  "azimuth": 180,
+  "kind": "furniture",
+  "name": {
+   "it": "Banchi",
+   "en": "Pews",
+   "zh": "教堂長椅"
+  },
+  "author": "",
+  "date": "20th century",
+  "materials": [
+   "stained wood, reddish brown, gloss"
+  ],
+  "shape": "Solid reddish-brown wood (stained beech or walnut, sRGB about (112,52,26)), glossy. Two end panels cut from a plank: S-curved outline, narrow at the seat, wide foot with a front toe that carries the kneeler; a small carved emblem (cross in a circle under a triangle) on some outer panels. Back: rounded top rail 0.12 m wide used as a book rest, under it one plain board; free gap between board and seat. Plain seat plank 0.36 m deep. Narrow kneeler plank 0.15 m wide close to the floor behind the back, for the next row. Benches of 2.0 m stand end to end in pairs. In the side blocks the backs and seats are curved in plan.",
+  "size_m": {
+   "w": 2.0,
+   "h": 0.88,
+   "d": 0.75
+  },
+  "position": "Central block: four rows of 2 + 2 benches, back feet at y = 6.65, 7.85, 9.05, 10.25, aisle 2.7 m wide on the axis (x = -1.35 to 1.35), outer ends at x = +-5.4. Side blocks: five rows, inner ends at x = +-6.7, turned toward the altar by 12 degrees (back row) to 28 degrees (front row). Exact list in plan_visiting_day_2022_09_15. Total 16 + 18.",
+  "size_basis": "measured from photo; camera solved by least squares on the paving grid (pitch 3.84 m) and the main order. The number of rows in the side blocks is read from partly hidden views",
+  "inscription": "",
+  "images": [
+   "apse_pews_1.jpg",
+   "apse_pews_2.jpg",
+   "apse_pews_5.jpg",
+   "apse_pews_4.jpg",
+   "apse_pews_3.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Pantheon_May_2022-7.jpg",
+   "https://commons.wikimedia.org/wiki/File:Pantheon_(Rome)_2020_08.jpg",
+   "https://commons.wikimedia.org/wiki/File:Erromako_panteoia,_ia_hutsik.jpg"
+  ],
+  "confidence": "medium",
+  "photo_date": "2020-03-07, 2021-08-30, 2022-04-20, 2022-05-14, 2023-08-19",
+  "count": 34
+ },
+ {
+  "id": "backless_benches",
+  "azimuth": 205,
+  "kind": "furniture",
+  "name": {
+   "it": "Panche senza spalliera",
+   "en": "Backless benches",
+   "zh": "無靠背長凳"
+  },
+  "author": "",
+  "date": "",
+  "materials": [
+   "stained wood"
+  ],
+  "shape": "Same wood as the pews: plank seat 0.32 m wide, two vase-shaped cut-out legs, a stretcher.",
+  "size_m": {
+   "w": 1.35,
+   "h": 0.45,
+   "d": 0.32
+  },
+  "position": "Four between the organ console and the chapel 225 (choir singers): (-7.75, 14.9), (-6.4, 14.6), (-9.1, 13.9), (-10.1, 12.9).",
+  "size_basis": "measured from photo; camera solved by least squares on the paving grid (pitch 3.84 m) and the main order; two positions, the other two estimated",
+  "inscription": "",
+  "images": [
+   "apse_organ_1.jpg",
+   "apse_candelabrum_2.jpg",
+   "apse_pews_1.jpg"
+  ],
+  "sources": [],
+  "confidence": "medium",
+  "photo_date": "2020-02-28, 2021-08-30, 2022-05-14",
+  "count": 4
+ },
+ {
+  "id": "belt_posts",
+  "azimuth": 0,
+  "kind": "furniture",
+  "name": {
+   "it": "Colonnine con nastro blu",
+   "en": "Brass posts with blue belt",
+   "zh": "黃銅伸縮圍欄柱(藍色織帶)"
+  },
+  "author": "",
+  "date": "",
+  "materials": [
+   "polished brass",
+   "dark blue polyester belt"
+  ],
+  "shape": "Straight round post in polished brass, 0.063 m thick, with a cylindrical head that holds the belt cassette, on a flat brass disc 0.34 m wide with a low dome. Dark blue woven belt 0.05 m high at 0.90 m, slightly sagging and twisted. A few posts are silver-coloured.",
+  "size_m": {
+   "w": 0.34,
+   "h": 0.97,
+   "d": 0.34
+  },
+  "position": "Closed ring round the empty centre, 25 posts, distance 2.0 to 2.7 m, list in the plan. The south side runs 4 m north of the pews and leaves a walkway.",
+  "size_basis": "measured from photo; camera solved by least squares on the paving grid (pitch 3.84 m) and the main order",
+  "inscription": "",
+  "images": [
+   "apse_barrier_1.jpg",
+   "apse_barrier_2.jpg",
+   "apse_barrier_3.jpg",
+   "apse_barrier_5.jpg",
+   "apse_barrier_6.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Panteón_de_Agripa,_Roma,_Italia,_2022-09-15,_DD_26.jpg",
+   "https://commons.wikimedia.org/wiki/File:Pantheon_Rome_04_2024_7140.jpg"
+  ],
+  "confidence": "high",
+  "photo_date": "2021-08-30, 2021-12-19, 2022-04-20, 2022-09-15, 2023-08-19, 2024-04-04",
+  "count": 25,
+  "note": "In 2013 and earlier the same area was closed by brass posts with blue cords; the belts appear in all photographs from 2020 to 2024."
+ },
+ {
+  "id": "rope_posts",
+  "azimuth": 0,
+  "kind": "furniture",
+  "name": {
+   "it": "Colonnine con cordone",
+   "en": "Dark posts with rope",
+   "zh": "深色圍欄柱與繩索"
+  },
+  "author": "",
+  "date": "",
+  "materials": [
+   "dark bronze",
+   "dark blue rope"
+  ],
+  "shape": "Thin dark bronze post 0.035 m thick with a ball finial on a square foot 0.28 m wide; dark blue or black twisted rope 0.03 m thick that hangs 0.35 m deep between hooks under the ball.",
+  "size_m": {
+   "w": 0.28,
+   "h": 1.02,
+   "d": 0.28
+  },
+  "position": "One line in front of the pews at y about 4.7 to 5.9; along the walls in front of the aedicules and royal tombs at radius 19.7, posts 2.0 to 2.4 m apart. List in the plan.",
+  "size_basis": "measured from photo; camera solved by least squares on the paving grid (pitch 3.84 m) and the main order; wall positions in part by analogy",
+  "inscription": "",
+  "images": [
+   "apse_barrier_3.jpg",
+   "apse_wall_rope_1.jpg",
+   "apse_barrier_2.jpg",
+   "apse_stoup_2.jpg"
+  ],
+  "sources": [],
+  "confidence": "medium",
+  "photo_date": "2020-03-07, 2021-08-30, 2022-04-20",
+  "count": 20
+ },
+ {
+  "id": "audioguide_desk",
+  "azimuth": 292.5,
+  "kind": "furniture",
+  "name": {
+   "it": "Banco audioguide",
+   "en": "Audio-guide desk",
+   "zh": "語音導覽櫃台"
+  },
+  "author": "",
+  "date": "",
+  "materials": [
+   "dark wood",
+   "wine-red panel",
+   "glass"
+  ],
+  "shape": "Counter in dark brown wood with two wine-red front panels; on the left panel in white 'BASILICA DI SANTA MARIA AD MARTYRES' and a small drawing of the building. Behind it a glazed brown shelf unit with rows of numbered pigeon-holes for the devices. Papers and a leaflet box on the counter.",
+  "size_m": {
+   "w": 3.4,
+   "h": 1.1,
+   "d": 1.0
+  },
+  "position": "In front of the podium of the aedicule 292.5 (St Agnes), centre (-17.1, -7.1), parallel to it. Shelf unit 3.0 x 2.0 x 0.4 m behind the counter.",
+  "size_basis": "measured from photo against the aedicule width 3.75 m",
+  "inscription": "BASILICA DI SANTA MARIA AD MARTYRES",
+  "images": [
+   "apse_audioguide_desk_1.jpg",
+   "apse_barrier_4.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Erromako_panteoia.jpg"
+  ],
+  "confidence": "high",
+  "photo_date": "2021-08-30, 2022-04-20"
+ },
+ {
+  "id": "info_kiosks",
+  "azimuth": 0,
+  "kind": "furniture",
+  "name": {
+   "it": "Totem multimediali",
+   "en": "Touch-screen kiosks",
+   "zh": "觸控導覽機"
+  },
+  "author": "",
+  "date": "",
+  "materials": [
+   "black steel",
+   "screen"
+  ],
+  "shape": "Slim black steel column on a square foot, tilted screen 0.40 x 0.30 m with a wine-red start page, a telephone handset on each side, a white notice clipped on top.",
+  "size_m": {
+   "w": 0.5,
+   "h": 1.65,
+   "d": 0.45
+  },
+  "position": "Azimuth 330 at radius 19.6 (measured), others near 304, 60 and 33 (read from photographs of the west and east walls).",
+  "size_basis": "measured from photo; camera solved by least squares on the paving grid (pitch 3.84 m) and the main order",
+  "inscription": "",
+  "images": [
+   "apse_info_kiosk_1.jpg",
+   "apse_wall_rope_1.jpg",
+   "apse_barrier_2.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Erromako_panteoia.jpg"
+  ],
+  "confidence": "medium",
+  "photo_date": "2021-08-30, 2022-04-20, 2023-08-19",
+  "count": 4
+ },
+ {
+  "id": "notice_board",
+  "azimuth": 25,
+  "kind": "furniture",
+  "name": {
+   "it": "Bacheca della basilica",
+   "en": "Notice board",
+   "zh": "公告欄"
+  },
+  "author": "",
+  "date": "",
+  "materials": [
+   "light oak",
+   "dark green felt",
+   "paper"
+  ],
+  "shape": "Free-standing board on wheels: light oak frame leaning slightly back, dark green felt field with white and one blue-yellow poster sheets, below it an oak panel and a dark base.",
+  "size_m": {
+   "w": 1.98,
+   "h": 2.01,
+   "d": 0.55
+  },
+  "position": "Centre (8.4, -17.9), in front of the aedicule 22.5, turned toward the centre.",
+  "size_basis": "measured from photo; camera solved by least squares on the paving grid (pitch 3.84 m) and the main order",
+  "inscription": "",
+  "images": [
+   "apse_notice_board_1.jpg",
+   "apse_barrier_2.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Intérieur_Panthéon_-_Rome_(IT62)_-_2021-08-30_-_18.jpg"
+  ],
+  "confidence": "high",
+  "photo_date": "2021-08-30, 2023-08-19"
+ },
+ {
+  "id": "info_panels",
+  "azimuth": 15,
+  "kind": "furniture",
+  "name": {
+   "it": "Pannelli informativi",
+   "en": "Information panels",
+   "zh": "解說牌"
+  },
+  "author": "",
+  "date": "",
+  "materials": [
+   "black steel",
+   "printed cream panel"
+  ],
+  "shape": "Black steel post on a rectangular foot with a cream panel 0.60 x 1.00 m in a thin black frame: drawing or photographs and text; a small second plate below.",
+  "size_m": {
+   "w": 0.65,
+   "h": 1.85,
+   "d": 0.4
+  },
+  "position": "(5.7, -20.0), (10.2, -17.9) and (-5.8, -20.0), beside the pilasters next to the entrance.",
+  "size_basis": "measured from photo; camera solved by least squares on the paving grid (pitch 3.84 m) and the main order",
+  "inscription": "",
+  "images": [
+   "apse_notice_board_1.jpg",
+   "apse_entrance_3.jpg"
+  ],
+  "sources": [],
+  "confidence": "high",
+  "photo_date": "2019-09-14, 2021-08-30",
+  "count": 3
+ },
+ {
+  "id": "silence_signs",
+  "azimuth": 212,
+  "kind": "furniture",
+  "name": {
+   "it": "Cartelli Basilica-Pantheon",
+   "en": "Silence signs",
+   "zh": "肅靜告示牌"
+  },
+  "author": "",
+  "date": "",
+  "materials": [
+   "paper",
+   "white steel tube"
+  ],
+  "shape": "White sheet 0.55 x 0.85 m with green text in a thin metal frame on two thin white tube legs.",
+  "size_m": {
+   "w": 0.55,
+   "h": 1.8,
+   "d": 0.35
+  },
+  "position": "Beside the pilasters at azimuth 212, 131 and 55.5, radius about 20.2.",
+  "size_basis": "measured from photo against the pilaster",
+  "inscription": "BASILICA\nSANTA MARIA AD MARTYRES\nLUOGO SACRO\nMANTENERE IL SILENZIO\nSACRED PLACE\nSILENCE PLEASE\nPANTHEON",
+  "images": [
+   "apse_loudspeaker_2.jpg",
+   "apse_candelabrum_2.jpg",
+   "apse_barrier_3.jpg"
+  ],
+  "sources": [],
+  "confidence": "high",
+  "photo_date": "2013 to 2022-04-20",
+  "count": 3
+ },
+ {
+  "id": "offering_pillars",
+  "azimuth": 150,
+  "kind": "furniture",
+  "name": {
+   "it": "Cassette delle offerte",
+   "en": "Offering boxes (probable)",
+   "zh": "奉獻箱(推定)"
+  },
+  "author": "",
+  "date": "",
+  "materials": [
+   "light brown wood"
+  ],
+  "shape": "Square pillar of light brown wood with a moulded cap and foot; probably a money box. The slot is not readable in the photographs.",
+  "size_m": {
+   "w": 0.3,
+   "h": 1.0,
+   "d": 0.3
+  },
+  "position": "(10.3, 5.3) and (-10.3, 5.3), at the rope line behind the outer end of the back pews (measured 9.6, 6.3 on the west side with 0.8 m error).",
+  "size_basis": "measured from photo; camera solved by least squares on the paving grid (pitch 3.84 m) and the main order; use is an assumption",
+  "inscription": "",
+  "images": [
+   "apse_pews_5.jpg",
+   "apse_barrier_3.jpg"
+  ],
+  "sources": [],
+  "confidence": "low",
+  "photo_date": "2021-08-30, 2022-04-20",
+  "count": 2
+ },
+ {
+  "id": "gilt_candelabra",
+  "azimuth": 225,
+  "kind": "lamp",
+  "name": {
+   "it": "Due candelabri dorati della cappella del Crocifisso",
+   "en": "Two gilt candelabra of the Crucifix chapel",
+   "zh": "十字架小堂鍍金大燭台"
+  },
+  "author": "",
+  "date": "late 18th century (ANSA)",
+  "materials": [
+   "gilt wood",
+   "iron"
+  ],
+  "shape": "Carved and gilt wood. From bottom to top: four large lion paws; a three- or four-sided bombé base with acanthus at the edges, a flower garland on each face and scrolls below; a flat plinth; a flared foot; a ring; then three fluted basket-shaped urns, each smaller, separated by leaf collars. From the collars spring three tiers of S-shaped arms with leaves, about eight, six and four arms, each with a small round pan and an iron spike; at the top a wide shell-edged bowl.",
+  "size_m": {
+   "w": 1.55,
+   "h": 3.9,
+   "d": 1.55
+  },
+  "position": "Between the free columns and the pilasters of the chapel 225: azimuth 217 and 233, radius 21.3 on the floor.",
+  "size_basis": "measured from photo against the exedra columns (10.6 m)",
+  "inscription": "",
+  "images": [
+   "apse_candelabrum_1.jpg",
+   "apse_candelabrum_2.jpg"
+  ],
+  "sources": [
+   "https://www.ansa.it/sito/notizie/cultura/arte/2024/01/09/restauri-al-pantheon-in-salvo-il-pavimento-di-marmi-policromi_1f4cad78-52f7-48e2-96b4-3ff3d5f83bc1.html",
+   "https://commons.wikimedia.org/wiki/File:Intérieur_Panthéon_-_Rome_(IT62)_-_2021-08-30_-_14.jpg"
+  ],
+  "confidence": "high",
+  "photo_date": "2020-02-28 to 2022-09-15",
+  "count": 2,
+  "note": "In January 2024 their restoration was announced; they may be absent in photographs of 2024 and 2025. They belong visually to the area 'crucifix chapel'; check for a double entry."
+ },
+ {
+  "id": "floodlights",
+  "azimuth": 0,
+  "kind": "lamp",
+  "name": {
+   "it": "Proiettori sul cornicione superiore",
+   "en": "Floodlights on the upper cornice",
+   "zh": "上層簷口投光燈"
+  },
+  "author": "",
+  "date": "",
+  "materials": [
+   "black metal"
+  ],
+  "shape": "Pair of small black LED floodlights side by side, pointed up at the coffers; they make the dome gold-yellow in winter evenings.",
+  "size_m": {
+   "w": 0.5,
+   "h": 0.3,
+   "d": 0.3
+  },
+  "position": "On the cornice under the dome, z = 22.0, radius 20.9: azimuth 228 and 132 (measured). Others probably at 45-degree steps; not confirmed.",
+  "size_basis": "measured from photo; camera solved by least squares on the paving grid (pitch 3.84 m) and the main order",
+  "inscription": "",
+  "images": [
+   "apse_floodlight_1.jpg",
+   "apse_barrier_5.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Pantheon_(3).jpg"
+  ],
+  "confidence": "medium",
+  "photo_date": "2021-12-19",
+  "count": 2
+ },
+ {
+  "id": "cornice_speaker",
+  "azimuth": 331,
+  "kind": "furniture",
+  "name": {
+   "it": "Diffusore e traliccio sul cornicione",
+   "en": "Black box and truss on the main cornice",
+   "zh": "主簷口黑色設備箱與桁架"
+  },
+  "author": "",
+  "date": "",
+  "materials": [
+   "black metal"
+  ],
+  "shape": "Black box, about 0.45 m wide, beside a horizontal black lattice truss: projector or loudspeaker.",
+  "size_m": {
+   "w": 1.9,
+   "h": 0.6,
+   "d": 0.5
+  },
+  "position": "On the main cornice, box at azimuth 332.8, truss to azimuth 329, z = 13.0 to 14.1.",
+  "size_basis": "measured from photo; camera solved by least squares on the paving grid (pitch 3.84 m) and the main order",
+  "inscription": "",
+  "images": [
+   "apse_loudspeaker_1.jpg",
+   "apse_barrier_2.jpg"
+  ],
+  "sources": [],
+  "confidence": "medium",
+  "photo_date": "2013-03-07, 2019-09-14, 2021-08-30"
+ },
+ {
+  "id": "column_loudspeakers",
+  "azimuth": 215,
+  "kind": "furniture",
+  "name": {
+   "it": "Diffusori a colonna",
+   "en": "Column loudspeakers",
+   "zh": "柱型揚聲器"
+  },
+  "author": "",
+  "date": "",
+  "materials": [
+   "light grey aluminium",
+   "dark steel"
+  ],
+  "shape": "Slim light-grey line loudspeaker on a thin dark steel pole fixed to the floor.",
+  "size_m": {
+   "w": 0.1,
+   "h": 0.95,
+   "d": 0.1
+  },
+  "position": "Beside the pilasters at azimuth 215.5 (measured), 144.5, 248, 112, 295 and 65; box z = 1.95 to 2.90 on a pole of 2.9 m.",
+  "size_basis": "measured from photo at 215.5; camera solved by least squares on the paving grid (pitch 3.84 m) and the main order; other positions read from photographs",
+  "inscription": "",
+  "images": [
+   "apse_loudspeaker_2.jpg",
+   "apse_barrier_1.jpg",
+   "apse_pews_5.jpg"
+  ],
+  "sources": [],
+  "confidence": "medium",
+  "photo_date": "2021-08-30, 2022-04-20, 2022-09-15",
+  "count": 6
+ },
+ {
+  "id": "via_crucis",
+  "azimuth": 0,
+  "kind": "relief",
+  "name": {
+   "it": "Via Crucis, 14 formelle",
+   "en": "Stations of the Cross, 14 plaques",
+   "zh": "苦路浮雕十四處"
+  },
+  "author": "Federico Severino",
+  "date": "2009 (RomaSette); inauguration of 14 November 2010 is given by exibart",
+  "materials": [
+   "patinated bronze"
+  ],
+  "shape": "Square bronze plaques with a raised flat rim, rough brown surface with gold highlights. Each shows a Latin cross in relief, upright or tilted, combined with a small scene. Station with the crown of thorns: tilted cross, ring of thorns with a face at the crossing, small figures at the left, an ox at the lower right.",
+  "size_m": {
+   "w": 0.8,
+   "h": 0.8,
+   "d": 0.1
+  },
+  "position": "On the large pilasters of the rotunda wall, centre z = 3.30 (2.90 to 3.70). Azimuths: 148, 122.3, 102.9, 77.1, 57.7, 32.1, 11.7, 348.3, 327.8, 302.3, 282.9, 257.1, 237.7, 212.6. Measured: 212.6, 148, 122.3, 102.9, 32.1, 11.7, 348.3, 327.8; the others by symmetry on the remaining pilasters.",
+  "size_basis": "measured from photo; camera solved by least squares on the paving grid (pitch 3.84 m) and the main order",
+  "inscription": "",
+  "images": [
+   "apse_via_crucis_1.jpg",
+   "apse_via_crucis_2.jpg",
+   "apse_via_crucis_3.jpg",
+   "apse_via_crucis_4.jpg",
+   "apse_candelabrum_2.jpg"
+  ],
+  "sources": [
+   "https://www.romasette.it/il-pantheon-ha-un-nuovo-altare-opera-dello-scultore-severino/",
+   "http://www.exibart.com/profilo/eventiV2.asp?idelemento=99670",
+   "https://commons.wikimedia.org/wiki/File:Bronze_relief_of_the_cross_with_the_crown_of_thorns,_Pantheon,_Rome.jpg"
+  ],
+  "confidence": "high",
+  "count": 14,
+  "azimuths": [
+   148,
+   122.3,
+   102.9,
+   77.1,
+   57.7,
+   32.1,
+   11.7,
+   348.3,
+   327.8,
+   302.3,
+   282.9,
+   257.1,
+   237.7,
+   212.6
+  ],
+  "note": "Fourteen pilasters flank the entrance and the six large exedrae; that is exactly the number of stations. The numbering probably starts at 148 (right of the apse) and ends at 212.6; this is an inference. Rights: living artist, reference only."
+ },
+ {
+  "id": "consecration_crosses",
+  "azimuth": 0,
+  "kind": "relief",
+  "name": {
+   "it": "Croci di consacrazione",
+   "en": "Consecration crosses",
+   "zh": "祝聖十字"
+  },
+  "author": "",
+  "date": "18th or 19th century",
+  "materials": [
+   "gilt wood or bronze"
+  ],
+  "shape": "Cross with flared split ends on a sunburst of eight bundles of straight rays, carved and gilt or bronzed: bright gold at 122 and 148, dull brown-grey elsewhere. Close photographs (east_pilaster_cross_1, west_a_ray_cross_1) show dusty cream-white painted wood; it only looks golden or brown from afar under warm light.",
+  "size_m": {
+   "w": 0.7,
+   "h": 0.72,
+   "d": 0.08
+  },
+  "position": "Under the plaques, centre z = 2.45, on the twelve pilasters of the six exedrae: 148, 122.3, 102.9, 77.1, 57.7, 32.1, 327.8, 302.3, 282.9, 257.1, 237.7, 212.6. In 2010 also on the two entrance pilasters; not there in 2021.",
+  "size_basis": "measured from photo; camera solved by least squares on the paving grid (pitch 3.84 m) and the main order",
+  "inscription": "",
+  "images": [
+   "east_pilaster_cross_1.jpg",
+   "west_a_ray_cross_1.jpg",
+   "apse_via_crucis_2.jpg",
+   "apse_via_crucis_3.jpg",
+   "apse_candelabrum_2.jpg",
+   "apse_entrance_2.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Intérieur_Panthéon_-_Rome_(IT62)_-_2021-08-30_-_2.jpg"
+  ],
+  "confidence": "high",
+  "count": 12
+ },
+ {
+  "id": "holy_water_stoup",
+  "azimuth": 347.5,
+  "kind": "furniture",
+  "name": {
+   "it": "Acquasantiera",
+   "en": "Holy-water stoup",
+   "zh": "聖水盆"
+  },
+  "author": "",
+  "date": "",
+  "materials": [
+   "marble_weathered"
+  ],
+  "shape": "White-grey marble: square stepped foot, baluster stem with a bulge below, shallow round basin with a moulded rim.",
+  "size_m": {
+   "w": 0.62,
+   "h": 1.03,
+   "d": 0.62
+  },
+  "position": "(-4.55, -20.6), in front of the pilaster left of the entrance as you come in (azimuth 347.5). A second one at (4.55, -20.6) is assumed; in the photographs it is hidden by people and the booth.",
+  "size_basis": "measured from photo; camera solved by least squares on the paving grid (pitch 3.84 m) and the main order",
+  "inscription": "",
+  "images": [
+   "apse_stoup_1.jpg",
+   "apse_stoup_2.jpg",
+   "apse_entrance_3.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Rome_Pantheon_interior_panorama.jpg"
+  ],
+  "confidence": "medium",
+  "count": 2
+ },
+ {
+  "id": "tablet_pius_ix",
+  "azimuth": 345,
+  "kind": "inscription",
+  "name": {
+   "it": "Lapide di Pio IX per il pavimento",
+   "en": "Tablet of Pius IX on the new floor",
+   "zh": "庇護九世地板重修紀念石碑"
+  },
+  "author": "",
+  "date": "27th year of Pius IX (1872 to 1873)",
+  "materials": [
+   "dark slate or nero antico"
+  ],
+  "shape": "Large dark, almost black stone tablet in a dark moulded frame, projecting about 0.10 m from the wall, on the yellow marble cladding above the dado. The letters are not readable in any photograph found.",
+  "size_m": {
+   "w": 1.9,
+   "h": 2.1,
+   "d": 0.1
+  },
+  "position": "East wall of the entrance passage (left as you come in), x = -4.0, y about -24.4 to -22.5, z = 2.65 to 4.75.",
+  "size_basis": "estimate from the station plaque beside it",
+  "inscription": "not found; do not invent a text",
+  "images": [
+   "apse_entrance_1.jpg",
+   "apse_entrance_3.jpg"
+  ],
+  "sources": [
+   "https://archive.org/details/ilpantheonricord00bara",
+   "https://commons.wikimedia.org/wiki/File:Intérieur_Panthéon_-_Rome_(IT62)_-_2021-08-30_-_19.jpg"
+  ],
+  "confidence": "medium",
+  "note": "Baracconi writes: 'L'impiantito attuale di ricchi marmi data dall'anno XXVII del pontificato di Pio IX, come attesta la grandiosa lapide nell'interno, a sinistra dell'entrata.' The dark tablet is the only large one there; the identification follows from the position."
+ },
+ {
+  "id": "passage_west_wall",
+  "azimuth": 12,
+  "kind": "structure",
+  "name": {
+   "it": "Parete ovest del vestibolo",
+   "en": "West wall of the entrance passage",
+   "zh": "入口通道西牆"
+  },
+  "author": "",
+  "date": "",
+  "materials": [
+   "marble_giallo",
+   "marble_green",
+   "grey plaster"
+  ],
+  "shape": "No tablet here. Tall orange giallo panel in a verde antico border; in its lower part the trace of a small round-topped niche or aedicule 1.0 m wide; below it a grey plastered rectangle of the same size as the tablet opposite.",
+  "size_m": {
+   "w": 3.6,
+   "h": 9.0,
+   "d": 0.05
+  },
+  "position": "x = +4.0, y = -26 to -22.3; grey field z = 1.95 to 4.6, arch trace z = 4.6 to 5.8.",
+  "size_basis": "estimate",
+  "inscription": "",
+  "images": [
+   "apse_entrance_2.jpg",
+   "apse_door_booth_1.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Pantheon_Entrance_(5986624969).jpg"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "arms_shields",
+  "azimuth": 0,
+  "kind": "painting",
+  "name": {
+   "it": "Stemmi ovali",
+   "en": "Oval coats of arms",
+   "zh": "橢圓形教宗與樞機徽章"
+  },
+  "author": "",
+  "date": "2013 to 2025 (Francis)",
+  "materials": [
+   "painted wood or metal"
+  ],
+  "shape": "Two convex white oval shields, painted. East side: arms of Pope Francis (blue field, golden sun with IHS, star and nard flower, mitre and crossed keys, motto ribbon). West side: arms of a cardinal or prelate (red hat with tassels), not identified.",
+  "size_m": {
+   "w": 0.55,
+   "h": 0.78,
+   "d": 0.05
+  },
+  "position": "On the passage faces of the two fluted corner pilasters, x = +-4.0, y = -21.9, centre z = 3.36.",
+  "size_basis": "measured from photo; camera solved by least squares on the paving grid (pitch 3.84 m) and the main order",
+  "inscription": "MISERANDO ATQVE ELIGENDO (standard motto of Pope Francis; not readable in the photograph)",
+  "images": [
+   "apse_arms_shield_1.jpg",
+   "apse_door_booth_1.jpg",
+   "apse_entrance_3.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Roma_-_Pantheon_-_2023-09-24_22-42-49_001.jpg"
+  ],
+  "confidence": "high",
+  "photo_date": "2018-10-29, 2021-08-30, 2023-08-19",
+  "count": 2
+ },
+ {
+  "id": "door_booth",
+  "azimuth": 8,
+  "kind": "furniture",
+  "name": {
+   "it": "Guardiola dei custodi",
+   "en": "Guards' booth",
+   "zh": "警衛亭"
+  },
+  "author": "",
+  "date": "",
+  "materials": [
+   "dark wood",
+   "glass"
+  ],
+  "shape": "Small cabin of dark brown wood with large glass panes above and light frosted panes below, two doors toward the rotunda, flat roof, a lamp on a thin bracket.",
+  "size_m": {
+   "w": 1.25,
+   "h": 2.26,
+   "d": 1.6
+  },
+  "position": "Centre (3.05, -22.5), inside the right door leaf (west side of the passage).",
+  "size_basis": "measured from photo; camera solved by least squares on the paving grid (pitch 3.84 m) and the main order; depth estimate",
+  "inscription": "",
+  "images": [
+   "apse_door_booth_1.jpg",
+   "apse_entrance_1.jpg",
+   "apse_notice_board_1.jpg"
+  ],
+  "sources": [],
+  "confidence": "high",
+  "photo_date": "2010-03-28, 2021-08-30",
+  "note": "A wooden wind screen (bussola) in the whole passage does not exist; the bronze doors stand open and nothing closes the opening."
+ },
+ {
+  "id": "floor_drains",
+  "azimuth": 0,
+  "kind": "structure",
+  "name": {
+   "it": "Fori di scolo",
+   "en": "Drain holes in the floor",
+   "zh": "地板排水孔"
+  },
+  "author": "",
+  "date": "",
+  "materials": [
+   "marble_pavonazzetto",
+   "brass"
+  ],
+  "shape": "Four oval holes, 0.065 x 0.045 m, their long axes pointing to the middle of the group, cut in the two pavonazzetto slabs on both sides of a joint. In the centre disc a brass plate 0.30 m long shaped like a leaf spindle with two oval holes.",
+  "size_m": {
+   "w": 0.16,
+   "h": 0.0,
+   "d": 0.16
+  },
+  "position": "Holes at (+-0.08, -3.76) and (+-0.08, -3.91): centre of the framed panel (0, -3.84). Plate at (0, 0), long axis along x. Published total 22; the other groups were not visible in any photograph and are probably at the centres of the framed panels (+-3.84, 0) and (0, 3.84).",
+  "size_basis": "measured from photo; camera solved by least squares on the paving grid (pitch 3.84 m) and the main order",
+  "inscription": "",
+  "images": [
+   "apse_drain_3.jpg",
+   "apse_drain_1.jpg",
+   "apse_drain_2.jpg",
+   "apse_floor_plan_1.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Pantheon,_Rome,_floor,_2013-03-07.jpg",
+   "https://it.wikipedia.org/wiki/Pantheon_(Roma)"
+  ],
+  "confidence": "high",
+  "note": "The model has five slots at four band crossings. The photographs show four holes in the middle of a framed panel instead."
+ },
+ {
+  "id": "floor_slabs",
+  "azimuth": 135,
+  "kind": "inscription",
+  "name": {
+   "it": "Lapidi e iscrizioni sul pavimento",
+   "en": "Inscribed slabs in the floor",
+   "zh": "地面銘文石板"
+  },
+  "author": "",
+  "date": "",
+  "materials": [
+   "marble"
+  ],
+  "shape": "The paving of the rotunda itself shows no tomb slabs. Three inscribed slabs lie in the floor of the chapel 135 (Madonna della Clemenza), one of them in Italian. A marble block with a 19th-century text marks the place of Raphael's remains at 247.5.",
+  "size_m": {
+   "w": null,
+   "h": null,
+   "d": null
+  },
+  "position": "Inside the chapel 135 and at the tomb of Raphael; belongs to those areas.",
+  "size_basis": "not measured",
+  "inscription": "",
+  "images": [],
+  "sources": [
+   "http://iviaggidiraffaella.blogspot.com/2018/05/il-pantheon-di-roma-la-chiesa-di-santa.html"
+  ],
+  "confidence": "low",
+  "note": "No free photograph found. The texts were not verified here."
+ },
+ {
+  "id": "not_present",
+  "azimuth": null,
+  "kind": "structure",
+  "name": {
+   "it": "Cose non presenti",
+   "en": "Things that are not there",
+   "zh": "現場不存在的物件"
+  },
+  "author": "",
+  "date": "",
+  "materials": [],
+  "shape": "Checked in the photographs of 2021 to 2025 and not found: balustrade, tabernacle on the high altar, hanging sanctuary lamps in the apse, glass panels, flags on the floor or in the apse, ticket desk inside the rotunda, busts in the entrance passage.",
+  "size_m": {
+   "w": null,
+   "h": null,
+   "d": null
+  },
+  "position": "",
+  "size_basis": "not applicable",
+  "inscription": "",
+  "images": [
+   "apse_context_1.jpg",
+   "apse_context_2.jpg",
+   "apse_barrier_1.jpg"
+  ],
+  "sources": [],
+  "confidence": "medium"
+ }
+]

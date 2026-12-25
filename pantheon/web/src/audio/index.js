@@ -175,7 +175,6 @@ export function createAudio(app, options = {}) {
     const count = Math.floor(hour) % 12 || 12;
     const strikes = timeScale > 0.6 ? Math.min(count, 3) : count;
     for (let k = 0; k < strikes; k += 1) playBell(context, graph.outdoors, { start: context.currentTime + 0.05 + k * 2.3, pitch: 311, gain: 0.075 });
-    playBell(context, graph.outdoors, { start: context.currentTime + 1.4, pitch: 233, gain: 0.03 });
   }
 
   function walk(info) {

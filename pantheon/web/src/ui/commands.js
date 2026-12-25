@@ -36,6 +36,12 @@ export function createCommands(app, notify) {
     notify(`${label}: ${value ? '開' : '關'}`);
   };
 
+  const showEra = (era) => {
+    if (!era || era === app.state.era) return;
+    app.set('era', era);
+    notify('切換到今日');
+  };
+
   const applyAll = (values = {}) => {
     for (const [path, value] of Object.entries(values)) app.set(path, value);
   };
@@ -46,10 +52,15 @@ export function createCommands(app, notify) {
     goView(index) {
       const view = VIEWS[index];
       if (!view) return;
+      showEra(view.era);
       notify(`${index + 1}  ${view.title}`);
       fly(view).catch(() => {});
     },
-    goHotspot: (id) => fly(aimAboveCard(HOTSPOTS.find((point) => point.id === id).view)).catch(() => {}),
+    goHotspot(id) {
+      const { view, era } = HOTSPOTS.find((point) => point.id === id);
+      showEra(era);
+      fly(aimAboveCard(view)).catch(() => {});
+    },
     toggleTime: () => app.set('playing', !app.state.playing),
     nextWeather() {
       const next = WEATHERS[(WEATHERS.findIndex(({ id }) => id === app.state.weather) + 1) % WEATHERS.length];

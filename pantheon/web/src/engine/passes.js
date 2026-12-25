@@ -1,4 +1,21 @@
-import { COMMON, SHADOW, GI, BRDF } from './glsl.js';
+import { COMMON, SHADOW, GI, BRDF, glslFloat } from './glsl.js';
+import { NEAR_LAMPS } from './lamps.js';
+import { COFFER_R, RECESS_R } from './view.js';
+import { APSE_HALF_WIDTH, OCULUS_R, ROTUNDA_R, Z_ARCH_SPRINGING, Z_EXEDRA_CEILING, Z_OCULUS_INNER, Z_OCULUS_RIM, Z_SPRINGING } from '../dims.json';
+
+const ROTUNDA = /* glsl */ `
+const float REFLECTED_PEAK = 12.0;
+const float WALL_R = ${glslFloat(ROTUNDA_R)};
+const float SPRINGING = ${glslFloat(Z_SPRINGING)};
+const float COFFER_R = ${glslFloat(COFFER_R)};
+const float RECESS_R = ${glslFloat(RECESS_R)};
+const float RIM_Y = ${glslFloat(Z_OCULUS_RIM)};
+const float BEAM_Y = ${glslFloat(Z_OCULUS_INNER + 0.6)};
+const float BEAM_R = ${glslFloat(OCULUS_R + 0.3)};
+const float CEILING = ${glslFloat(Z_EXEDRA_CEILING)};
+const float ARCH_TOP = ${glslFloat(Z_ARCH_SPRINGING + APSE_HALF_WIDTH)};
+const float ARCH_HALF_WIDTH = ${glslFloat(APSE_HALF_WIDTH + 0.4)};
+`;
 
 const RECONSTRUCT = /* glsl */ `
 uniform highp sampler2D uDepth;
@@ -113,35 +130,49 @@ uniform float uFlash;
 uniform vec3 uFlashDir;
 uniform float uShadowTaps;
 uniform float uOpened;
-${COMMON}${RECONSTRUCT}${SHADOW}${GI}${BRDF}
+uniform float uNearLamps;
+${COMMON}${RECONSTRUCT}${SHADOW}${GI}${BRDF}${NEAR_LAMPS}
 ${skyGlsl}
 
 vec3 multiBounce(float x, vec3 albedo) {
   vec3 a = 2.0404 * albedo - 0.3324, b = -4.7951 * albedo + 0.6417, c = 2.7552 * albedo + 0.6903;
   return max(vec3(x), ((x * a + b) * x + c) * x);
 }
+${ROTUNDA}
 vec3 rotundaHit(vec3 p, vec3 r) {
   vec2 o = p.xz, d = r.xz;
-  float a = max(dot(d, d), 1e-6), b = dot(o, d), c = dot(o, o) - 21.7 * 21.7;
+  float a = max(dot(d, d), 1e-6), b = dot(o, d), c = dot(o, o) - WALL_R * WALL_R;
   float t = (-b + sqrt(max(b * b - a * c, 0.0))) / a;
-  if (p.y + r.y * t > 21.7) {
-    vec3 q = p - vec3(0.0, 21.7, 0.0);
+  if (p.y + r.y * t > SPRINGING) {
+    vec3 q = p - vec3(0.0, SPRINGING, 0.0);
     float k = dot(q, r);
-    t = -k + sqrt(max(k * k - dot(q, q) + 21.7 * 21.7, 0.0));
+    t = -k + sqrt(max(k * k - dot(q, q) + WALL_R * WALL_R, 0.0));
   }
   if (r.y < 0.0) t = min(t, -p.y / r.y);
   return p + r * max(t, 0.0);
+}
+/** A chapel, the apse and the passage look into the rotunda only below the head of their opening. */
+float throughOpening(vec3 p, vec3 r) {
+  float c = dot(p.xz, p.xz) - WALL_R * WALL_R;
+  if (c < 2.0) return 1.0;
+  float a = max(dot(r.xz, r.xz), 1e-6), b = dot(p.xz, r.xz), root = b * b - a * c;
+  if (root < 0.0 || b > 0.0) return 0.0;
+  float head = abs(p.x) < ARCH_HALF_WIDTH ? ARCH_TOP : CEILING;
+  return smoothstep(head + 0.6, head - 0.6, p.y - r.y * (b + sqrt(root)) / a);
 }
 vec3 innerReflection(vec3 p, vec3 r, float rough) {
   vec3 hit = rotundaHit(p, r);
   float level = rough * (1.7 - 0.7 * rough) * uProbeLevels;
   vec3 captured = textureLod(uProbe, hit - uProbePosition, level).rgb;
-  float here = luma(irradianceInner(p, r)), there = luma(irradianceInner(uProbePosition, r));
-  return captured * clamp(here / max(there, 1e-5), 0.0, 1.35);
+  vec3 local = irradianceInner(p, r);
+  float there = luma(irradianceInner(uProbePosition, r));
+  vec3 seen = captured * clamp(luma(local) / max(there, 1e-5), 0.0, 1.35);
+  seen /= 1.0 + luma(seen) * PI / (REFLECTED_PEAK * max(luma(local), 1e-5));
+  return mix(local / PI, seen, throughOpening(p, r));
 }
 vec3 outerReflection(vec3 p, vec3 r, float rough) {
   vec3 local = irradianceOuter(p, r);
-  vec3 open = skyCube(r);
+  vec3 open = openField(r);
   vec3 soft = local / PI;
   if (r.y < 0.0 || rough > 0.65) return soft;
   float seen = saturate(luma(local) / max(luma(open), 1e-5));
@@ -174,6 +205,7 @@ void main() {
   int flags = int(g2.g * 255.0 + 0.5);
   if ((flags & 64) != 0) { outColor = vec4(albedo * uFlatLight, 1.0); return; }
   float inner = (flags & 128) != 0 ? 1.0 : 0.0;
+  bool leafy = (flags & 32) != 0;
   vec3 n = unpackNormal(g1.rgb);
   float rough = g1.a, metal = g2.r;
   vec3 p = worldAt(vUv, depth);
@@ -187,17 +219,20 @@ void main() {
   float visible = occlusion * mix(g0.a, 1.0, 0.35);
 
   vec3 color = vec3(0.0);
-  if (dot(n, uLightDir) > 0.0 && luma(uLightColor) > 0.0) {
+  if ((leafy || dot(n, uLightDir) > 0.0) && luma(uLightColor) > 0.0) {
     int taps = int(uShadowTaps);
     float shadow = shadowSoft(p, n, noise, taps / 2 + 2, taps);
-    if (shadow > 0.0) color += directLight(n, v, uLightDir, diffuse, f0, rough) * uLightColor * shadow * cloudShadow(p);
+    vec3 lit = leafy ? leafLight(n, v, uLightDir, diffuse) : directLight(n, v, uLightDir, diffuse, f0, rough);
+    if (shadow > 0.0) color += lit * uLightColor * shadow * cloudShadow(p);
   }
 
   vec3 e = irradiance(p, n, inner);
   if (inner < 0.5) e += uFlash * vec3(1.5, 1.7, 2.2) * saturate(dot(n, uFlashDir) * 0.7 + 0.3) * step(0.5, g0.a);
   if (inner > 0.5 && uOpened > 0.0) e += uOpened * (0.30 * skyCube(n) + 0.22 * skyCube(vec3(0.0, 1.0, 0.0))) * (0.6 + 0.4 * saturate(p.y / 30.0));
   color += e / PI * diffuse * multiBounce(visible, diffuse);
+  if (inner > 0.5 && uNearLamps > 0.0) color += uNearLamps * nearLamps(p, n, v, diffuse, f0, rough);
 
+  if (leafy) { outColor = vec4(color, 1.0); return; }
   vec3 r = reflect(-v, n);
   r = normalize(mix(r, n, rough * rough * 0.6));
   vec3 mirrored = inner > 0.5 ? innerReflection(p, r, rough) : outerReflection(p, r, rough);
@@ -231,9 +266,10 @@ uniform highp sampler3D uNoise3;
 ${COMMON}${RECONSTRUCT}${SHADOW}
 uniform vec3 uSkyLobe[6];
 float phase(float mu, float g) { float d = 1.0 + g * g - 2.0 * g * mu; return (1.0 - g * g) / (4.0 * PI * d * sqrt(d)); }
+${ROTUNDA}
 bool inRotunda(vec3 p) {
-  float r = length(p.xz);
-  return p.y < 44.8 && r < (p.y > 21.7 ? sqrt(max(23.4 * 23.4 - (p.y - 21.7) * (p.y - 21.7), 20.0)) : 26.0) ;
+  float r = length(p.xz), up = p.y - SPRINGING;
+  return p.y < RIM_Y && r < (up > 0.0 ? sqrt(max(COFFER_R * COFFER_R - up * up, 20.0)) : RECESS_R);
 }
 void main() {
   float depth = texture(uDepth, vUv).r;
@@ -248,9 +284,9 @@ void main() {
 
   if (uLightDir.y > 0.02 && uDust > 0.0) {
     vec2 slope = uLightDir.xz / uLightDir.y;
-    vec2 q0 = uEye.xz + slope * (43.6 - uEye.y);
+    vec2 q0 = uEye.xz + slope * (BEAM_Y - uEye.y);
     vec2 qd = ray.xz - slope * ray.y;
-    float a = dot(qd, qd), b = dot(q0, qd), c = dot(q0, q0) - 4.75 * 4.75;
+    float a = dot(qd, qd), b = dot(q0, qd), c = dot(q0, q0) - BEAM_R * BEAM_R;
     float disc = b * b - a * c;
     if (disc > 0.0 && a > 1e-7) {
       float root = sqrt(disc);

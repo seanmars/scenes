@@ -3,6 +3,7 @@ import {
   InstancedBufferAttribute, InstancedBufferGeometry, LinearFilter, Mesh, OneFactor, OneMinusSrcAlphaFactor, RGFormat, RedFormat, RepeatWrapping,
   ShaderMaterial, UnsignedByteType, Vector2, Vector3, Vector4, BackSide,
 } from 'three';
+import { DRUM_R, OCULUS_R, Z_OCULUS_INNER } from '../dims.json';
 
 const COUNTS = {
   low: { rain: 5000, splash: 700, snow: 6000, curtains: 2 },
@@ -12,9 +13,6 @@ const COUNTS = {
 };
 
 const TRAVEL_PERIOD = 216;
-const ROTUNDA_RADIUS = 27;
-const DOME_TOP = 43.5;
-const OCULUS_RADIUS = 4.46;
 
 const uniform = (value) => ({ value });
 const saturate = (x) => Math.min(Math.max(x, 0), 1);
@@ -92,7 +90,7 @@ uniform vec3 uVelocity;
 uniform float uTime;
 uniform float uInside;
 uniform float uPixel;
-const float OCULUS = ${OCULUS_RADIUS.toFixed(2)};
+const float OCULUS = ${OCULUS_R.toFixed(2)};
 
 float surfaceHeight(vec2 xz) {
   vec2 uv = (xz - uExposureBounds.xy) / uExposureBounds.zw;
@@ -489,7 +487,7 @@ export class Precipitation {
     this.updateLight(light, env);
     this.updateWind(dt, weather);
     const eye = uniforms.uCamera.value;
-    const inside = Math.hypot(eye.x, eye.z) < ROTUNDA_RADIUS && eye.y < DOME_TOP;
+    const inside = Math.hypot(eye.x, eye.z) < DRUM_R && eye.y < Z_OCULUS_INNER + 0.5;
     uniforms.uInside.value = inside ? 1 : 0;
     this.showInstances(this.rain, weather.rain ** 0.8);
     this.showInstances(this.splashes, weather.rain ** 0.7);

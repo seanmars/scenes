@@ -1,12 +1,19 @@
 import * as THREE from 'three';
 import { VIEWS } from '../content/index.js';
+import { GROUND_ALBEDO } from './glsl.js';
+import { insideRotunda } from './view.js';
+import { Z_SPRINGING } from '../dims.json';
 
 const SECTION_AXES = { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1] };
-const LAMP_GAIN = { dome: 0.45, altar: 0.55, facade: 0.17, portico: 0.75, street: 0.5 };
-const LAMP_TINT = { dome: [1, 0.96, 0.9], altar: [1, 0.95, 0.88], facade: [1, 0.97, 0.92], portico: [1, 0.95, 0.88], street: [1, 0.93, 0.82] };
-const GROUND_TINT = new THREE.Color(1, 0.92, 0.8);
+const LAMP_GAIN = { dome: 0.45, altar: 0.55, icon: 1, facade: 0.17, portico: 0.75, street: 0.5 };
+const LAMP_TINT = { dome: [1, 0.96, 0.9], altar: [1, 0.95, 0.88], icon: [1, 0.95, 0.88], facade: [1, 0.97, 0.92], portico: [1, 0.95, 0.88], street: [1, 0.93, 0.82] };
+export const ERA_ZONES = { today: ['piazza', 'furnishing'], antiquity: ['antiquity', 'forecourt', 'ancient'] };
+const GROUND = new THREE.Color(...GROUND_ALBEDO);
 const MOON_TINT = new THREE.Color(0.72, 0.92, 1.32);
 const WARM_UP = [[[0, 1.8, 10], [0, 12, -12]], [[0, 3, 74], [0, 13, 44]], [[-34, 26, 104], [0, 15, 14]]];
+const INDOOR_BIAS = 0.55;
+const CHAPELS_BY_DAY = 0.3;
+const FURNISHING_TOP = Z_SPRINGING + 3;
 const smooth = THREE.MathUtils.smoothstep;
 
 export class Director {
@@ -15,7 +22,7 @@ export class Director {
     this.env = { time: 0, sunDir: this.app.sunDir, moonDir: this.app.moonDir, moonPhase: 0, siderealAngle: 0, latitude: 0, weather: this.weather.values };
     this.eraLevel = 0;
     this.section = 60;
-    this.levels = { flood: 0, interior: 0, night: 0 };
+    this.levels = { flood: 0, interior: 0, chapels: 0, near: 0, night: 0 };
     this.lightDir = new THREE.Vector3(0, 1, 0);
     this.attract = true;
     this.fade = 0;
@@ -93,7 +100,7 @@ export class Director {
     if (position) this.controls.place(position, target, fov);
     this.eraLevel = this.app.state.era === 'antiquity' ? 56 : 0;
     this.section = this.app.state.section.on ? this.app.state.section.offset : 60;
-    this.levels.night = this.levels.flood = this.levels.interior = -1;
+    this.levels.night = -1;
     this.fade = 1;
     this.settle = 40;
     this.pipeline.reset = 2;
@@ -131,7 +138,7 @@ export class Director {
     uniforms.uLightDir.value.copy(this.lightDir);
     uniforms.uLightColor.value.copy(useSun ? sky.sunColor : moonLight);
     uniforms.uLightPass.value = sky.sunCloudTransmission;
-    uniforms.uBounce.value.copy(uniforms.uLightColor.value).multiply(GROUND_TINT).multiplyScalar(0.13 * sky.sunCloudTransmission * Math.max(this.lightDir.y, 0));
+    uniforms.uBounce.value.copy(uniforms.uLightColor.value).multiply(GROUND).multiplyScalar(sky.sunCloudTransmission * Math.max(this.lightDir.y, 0));
 
     const gloom = 0.35 * this.weather.values.cloudCover * smooth(this.weather.values.rain + this.weather.values.storm, 0.2, 1);
     const night = Math.min(1 - smooth(app.sunDir.y, -0.09, 0.05) + gloom * 0.5, 1);
@@ -139,8 +146,10 @@ export class Director {
     const auto = state.lights.auto ? night : 1;
     levels.night += (night - levels.night) * ease;
     levels.flood += (state.lights.flood * auto - levels.flood) * ease;
-    levels.interior += (state.lights.interior * (state.lights.auto ? Math.max(night, 0.0) : 1) - levels.interior) * ease;
     const ancient = state.era === 'antiquity';
+    levels.interior += (state.lights.interior * auto - levels.interior) * ease;
+    levels.chapels += (state.lights.interior * (ancient ? auto : Math.max(auto, CHAPELS_BY_DAY)) - levels.chapels) * ease;
+    levels.near += ((ancient ? 0 : 1) - levels.near) * ease;
 
     gi.clear();
     sky.lobes.forEach((lobe, k) => uniforms.uSkyLobe.value[k].copy(lobe));
@@ -153,7 +162,7 @@ export class Director {
     put('sky_nz', sky.lobes[5], flash * 0.5);
     const through = sky.sunCloudTransmission;
     for (const [direction, colour] of [[app.sunDir, sky.sunColor], [app.moonDir, moonLight]]) gi.addSun(direction, colour.r * through, colour.g * through, colour.b * through);
-    const lamps = { dome: levels.interior, altar: levels.interior, facade: levels.flood * (ancient ? 0.15 : 1), portico: levels.flood, street: levels.night * (ancient ? 0.2 : 1) };
+    const lamps = { dome: levels.interior, altar: levels.chapels, icon: levels.near, facade: levels.flood * (ancient ? 0.15 : 1), portico: levels.flood, street: ancient ? 0 : levels.night };
     for (const [name, level] of Object.entries(lamps)) {
       const gain = level * LAMP_GAIN[name];
       if (gain > 0) gi.add(`lamp_${name}`, ...LAMP_TINT[name].map((c) => c * gain));
@@ -168,8 +177,8 @@ export class Director {
     uniforms.uPuddle.value = weather.puddle;
     uniforms.uRain.value = weather.values.rain;
     uniforms.uSnow.value = weather.snowCover;
-    uniforms.uNightWindows.value = this.levels.night * nightLife(app.shown.hour);
     uniforms.uLampGlow.value = this.levels.night;
+    uniforms.uLensGlow.value = this.levels.chapels;
 
     const goal = state.era === 'antiquity' ? 56 : 0;
     this.eraLevel += Math.sign(goal - this.eraLevel) * Math.min(Math.abs(goal - this.eraLevel), dt * 17);
@@ -190,9 +199,9 @@ export class Director {
 
   #hiddenZones() {
     const { state } = this.app;
-    const hidden = [];
-    if (this.cutting || !state.layers.city || this.eraLevel > 0.5) hidden.push('city');
-    if (this.eraLevel < 0.5 || this.cutting) hidden.push('antiquity');
+    const dissolving = this.eraLevel > 0.5 && this.eraLevel < FURNISHING_TOP;
+    const hidden = this.eraLevel > 0.5 ? ERA_ZONES.today.filter((zone) => !(dissolving && zone === 'furnishing')) : [...ERA_ZONES.antiquity];
+    if (this.cutting || !state.layers.surroundings) hidden.push('landscape', 'grass', 'piazza', 'forecourt');
     return hidden.join(' ');
   }
 
@@ -222,7 +231,7 @@ export class Director {
 
     const wind = weather.values;
     const hidden = this.#hiddenZones();
-    this.fountain.setVisible(!hidden.includes('city'));
+    this.fountain.setVisible(!hidden.includes('piazza'));
     this.rain.update(dt, env, camera, { sunColor: uniforms.uLightColor.value.clone().multiplyScalar(sky.sunCloudTransmission), sunDir: this.lightDir, ambient: ambientOf(sky.lobes), exposureScale: 1 });
     this.#bindEffects(camera);
     this.birds.update(dt, env, camera);
@@ -233,7 +242,7 @@ export class Director {
       dt, snapExposure: this.settle > 0, lightDir: this.lightDir, hidden, open: this.cutting,
       opened: this.cutting ? 1 - smooth(this.section, 10, 55) : 0,
       flatLight: ambientOf(sky.lobes).addScalar(0.02).multiplyScalar(1.1),
-      flash: sky.flash, flashDir: sky.flashDir,
+      flash: sky.flash, flashDir: sky.flashDir, nearLamps: this.levels.near,
       dust: (0.0011 + 0.003 * wind.rain + 0.0012 * wind.fog) * state.volumetric,
       haze: (0.00006 + 0.0005 * wind.haze ** 2 + 0.0012 * wind.rain + 0.0009 * wind.snow) * state.volumetric,
       fog: 0.024 * wind.fog ** 1.6 * Math.max(state.volumetric, 0.3),
@@ -249,6 +258,7 @@ export class Director {
   exposureBias() {
     const { rain, snow, cloudCover } = this.weather.values;
     const day = 1 - this.levels.night;
+    if (insideRotunda(this.camera.position)) return -0.25 * this.levels.night + day * INDOOR_BIAS;
     return -0.25 * this.levels.night + day * (0.55 * snow + 0.12 * cloudCover - 0.1 * rain);
   }
 
@@ -304,9 +314,4 @@ function ambientOf(lobes) {
   const sum = new THREE.Color(0, 0, 0);
   for (const k of [0, 1, 2, 2, 4, 5]) sum.add(lobes[k]);
   return sum.multiplyScalar(1 / 6);
-}
-
-function nightLife(hour) {
-  const late = hour > 12 ? hour : hour + 24;
-  return 0.55 * (1 - smooth(late, 22.5, 26)) + 0.06;
 }

@@ -43,9 +43,8 @@ void main() {
 `;
 
 export class Fountain {
-  constructor({ jets = [] }, uniforms) {
+  constructor({ jets }, uniforms) {
     this.group = new THREE.Group();
-    if (jets.length === 0) return;
     const vertices = [];
     const index = [];
     for (let k = 0; k <= SEGMENTS; k++) vertices.push(-1, k / SEGMENTS, 0, 1, k / SEGMENTS, 0);

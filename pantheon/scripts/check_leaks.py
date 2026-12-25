@@ -29,7 +29,7 @@ def through_entrance(origin, direction):
     if direction.y >= 0:
         return False
     hit = origin + direction * ((-D.ROTUNDA_R - origin.y) / direction.y)
-    return abs(hit.x) < D.ENTRANCE_HALF_WIDTH + 0.2 and hit.z < D.Z_ARCH_SPRINGING + D.ENTRANCE_HALF_WIDTH
+    return abs(hit.x) < D.ENTRANCE_HALF_WIDTH + 0.2 and hit.z < D.Z_ENTRANCE_ARCH_SPRINGING + D.ENTRANCE_HALF_WIDTH
 
 
 def main():

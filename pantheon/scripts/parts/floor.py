@@ -1,51 +1,91 @@
 """Interior pavement at z = 0: rotunda, exedrae, apse and entrance passage.
 
 Slabs are separate faces with open joints above a dark bedding plane. Plan points are (x, y); templates face azimuth 0 (-Y).
+Panel (i, j) is centred on (i, j) * FLOOR_GRID_PITCH.
 """
 
 import math
 import random
 
+from mathutils import Vector
+from mathutils.geometry import tessellate_polygon
+
 import dims as D
 import kit
 
 COLLECTION = "Floor"
-JOINT = 0.004
+JOINT = 0.003
+QUARTER_JOINT = 0.0016
+CRACK_WIDTH = 0.006
+HAIRLINE = 0.0035
+Z_MORTAR = -0.005
 Z_BEDDING = -0.012
-Z_SLOT_BOTTOM = -0.007
-CLIP_R = 21.72
-RING_OUTER_R = 22.10
+CLIP_R = D.ROTUNDA_R + 0.02
+RING_OUTER_R = D.ROTUNDA_R + 0.40
 ARC_STEP_DEG = 0.5
 
+PITCH = D.FLOOR_GRID_PITCH
 PANEL_HALF = D.FLOOR_PANEL / 2
-BAND_HALF = (D.FLOOR_GRID_PITCH - D.FLOOR_PANEL) / 2
-DISC_R = 1.32
+BAND_HALF = (PITCH - D.FLOOR_PANEL) / 2
+FRAME_WIDTH = 0.43
 DISC_SEGMENTS = 96
-FRAME_WIDTH = 0.42
-CRACK_WIDTH = 0.005
-REPAIR_SHARE = 0.04
 
-PAVONAZZETTO, GIALLO = "marble_pavonazzetto", "marble_giallo"
-PORPHYRY, GRANITE = "porphyry_red", "granite_grey"
-WHITE, DARK = "marble_white", "void_dark"
+PAVONAZZETTO, WHITE = "marble_pavonazzetto", "marble_white"
+CREAM, MORTAR = "statue_marble", "marble_weathered"
+GIALLO, GIALLO_SENESE, GIALLO_ROSA = "marble_giallo", "marble_giallo_senese", "marble_giallo_rosa"
+PORPHYRY, ROSSO, STRIP_GRANITE = "porphyry_plain", "marble_rosso", "granite_grey"
+GRANITE, GRANITE_CENTRE = "granite_floor", "granite_centre"
+BRASS, DARK = "brass", "void_dark"
 
-SLOT_LENGTH, SLOT_WIDTH = 0.060, 0.022
-QUINCUNX = [(0.0, 0.0), (0.2, 0.2), (-0.2, 0.2), (-0.2, -0.2), (0.2, -0.2)]
-DISC_SLOTS = [(-0.16, 0.0), (0.16, 0.0)]
+REPAIRS = {
+    PORPHYRY: [(0.03, ROSSO)],
+    GIALLO_SENESE: [(0.14, GIALLO)],
+    GIALLO_ROSA: [(0.15, GIALLO_SENESE)],
+    GIALLO: [(0.14, GIALLO_SENESE)],
+    WHITE: [(0.30, CREAM)],
+}
+CRACKED_SHARE = 0.10
+PATCHED_SHARE = 0.05
 
+GIALLO_PANELS = {(0, 0): GIALLO, (-1, -3): GIALLO_ROSA, (-1, 1): GIALLO_ROSA, (0, -4): GIALLO_SENESE, (1, -3): GIALLO_SENESE, (0, -2): GIALLO_SENESE, (1, 1): GIALLO_SENESE}
+GIALLO_CHOICE = [GIALLO_SENESE, GIALLO_SENESE, GIALLO_ROSA, GIALLO]
+
+PALM = 0.215
+DISC_PALMS_DEFAULT = 10.60
+DISC_PALMS = {
+    (-3, 3): 10.75, (3, 3): 9.25,
+    (-4, 2): 10.62, (-2, 2): 10.33, (0, 2): 10.54, (2, 2): 10.88, (4, 2): 8.75,
+    (-5, 1): 10.89, (-3, 1): 9.54, (-1, 1): 10.58, (1, 1): 9.50, (3, 1): 8.88, (5, 1): 10.75,
+    (-4, 0): 10.71, (-2, 0): 10.50, (0, 0): 9.75, (2, 0): 10.67, (4, 0): 8.54,
+    (-5, -1): 9.88, (-3, -1): 10.33, (-1, -1): 9.92, (1, -1): 10.75, (3, -1): 9.54, (5, -1): 8.92,
+    (-4, -2): 10.67, (-2, -2): 10.00, (0, -2): 10.38, (2, -2): 10.46, (4, -2): 8.71,
+    (-3, -3): 9.54, (-1, -3): 10.58, (1, -3): 10.75, (3, -3): 10.71,
+    (-2, -4): 10.67, (0, -4): 10.54, (2, -4): 10.71, (-1, -5): 10.50, (1, -5): 10.79,
+}
+PLAIN_PANEL_R = 21.0
+LAST_PANEL = 5
+
+DRAIN_PANELS = {(0, -1), (0, 1), (1, 0), (-1, 0)}
+DRAIN_OFFSET = 0.082
+DRAIN_HOLE = (0.032, 0.021)
+PLATE_HOLE = (0.025, 0.0155)
+PLATE_HOLE_Y = 0.046
+PLATE_PROFILE = [(0.024, 0.0), (0.028, 0.018), (0.0275, 0.060), (0.0295, 0.077), (0.017, 0.080), (0.021, 0.098), (0.018, 0.112), (0.011, 0.115), (0.013, 0.126), (0.009, 0.138), (0.0, 0.152)]
+VEIN_WIDTH = 0.040
+
+EXEDRA_INLAY_D = (22.06, 22.84)
+EXEDRA_INLAY_STATIONS = [-4.90, -4.05, -2.66, -0.90, 0.90, 2.66, 4.05, 4.90]
 EXEDRA_THRESHOLD_D = 23.15
 EXEDRA_FLOOR_HALF_WIDTH = 5.40
 EXEDRA_FLOOR_BACK_D = 26.50
-EXEDRA_THRESHOLD_HALF_WIDTH = 4.90
 APSE_THRESHOLD_D = 22.20
 APSE_THRESHOLD_HALF_WIDTH = 4.80
-PASSAGE_THRESHOLD_D = 22.90
+PASSAGE_ROW_D = (23.27, 23.27 + D.FLOOR_PANEL)
+PASSAGE_DISC_R = 0.99
+PASSAGE_SIDE_X = 3.60
+PASSAGE_SIDE_FRAME = (0.365, 0.42)
 PASSAGE_FLOOR_HALF_WIDTH = 4.25
 DOOR_SILL_HALF_WIDTH = 3.30
-
-
-def aged(rng):
-    return WHITE if rng.random() < REPAIR_SHARE else PAVONAZZETTO
 
 
 def rect(x0, x1, y0, y1, gap=JOINT):
@@ -57,18 +97,46 @@ def arc(centre, r, start_deg, end_deg, segments):
     return kit.arc_points(centre[0], centre[1], r, start_deg, end_deg, segments)
 
 
+def oval(centre, radii, turn_deg, grow=0.0):
+    c, s = math.cos(math.radians(turn_deg)), math.sin(math.radians(turn_deg))
+    points = []
+    for k in range(16):
+        a = math.pi * k / 8
+        x, y = (radii[0] + grow) * math.cos(a), (radii[1] + grow) * math.sin(a)
+        points.append((centre[0] + c * x - s * y, centre[1] + s * x + c * y))
+    return points
+
+
+def edges(polygon):
+    return list(zip(polygon, polygon[1:] + polygon[:1]))
+
+
+def area(polygon):
+    return sum(p[0] * q[1] - q[0] * p[1] for p, q in edges(polygon)) / 2
+
+
+def between(p, q, t):
+    return p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t
+
+
 def clip_half_plane(polygon, normal, limit):
     """Part of a convex polygon where point . normal <= limit."""
     out = []
-    for p, q in zip(polygon, polygon[1:] + polygon[:1]):
+    for p, q in edges(polygon):
         dp = p[0] * normal[0] + p[1] * normal[1] - limit
         dq = q[0] * normal[0] + q[1] * normal[1] - limit
         if dp <= 0:
             out.append(p)
         if (dp < 0 < dq) or (dq < 0 < dp):
-            t = dp / (dp - dq)
-            out.append((p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t))
+            out.append(between(p, q, dp / (dp - dq)))
     return out
+
+
+def clip_corners(polygon, corners):
+    (x0, y0), (x1, y1) = corners[0], corners[2]
+    for normal, limit in (((-1, 0), -x0), ((1, 0), x1), ((0, -1), -y0), ((0, 1), y1)):
+        polygon = clip_half_plane(polygon, normal, limit)
+    return polygon
 
 
 def _chord_inside(p, q, r):
@@ -81,7 +149,7 @@ def _chord_inside(p, q, r):
     t0, t1 = max((-b - math.sqrt(root)) / a, 0.0), min((-b + math.sqrt(root)) / a, 1.0)
     if t1 - t0 < 1e-9:
         return None
-    return (p[0] + dx * t0, p[1] + dy * t0), (p[0] + dx * t1, p[1] + dy * t1)
+    return between(p, q, t0), between(p, q, t1)
 
 
 def _arc_between(p, q, r):
@@ -100,10 +168,10 @@ def clip_rotunda(polygon):
     """Part of a counter-clockwise convex polygon inside the rotunda clipping circle."""
     if all(math.hypot(*p) <= CLIP_R for p in polygon):
         return polygon
-    chords = [_chord_inside(p, q, CLIP_R) for p, q in zip(polygon, polygon[1:] + polygon[:1])]
+    chords = [_chord_inside(p, q, CLIP_R) for p, q in edges(polygon)]
     chords = [c for c in chords if c]
     out = []
-    for (start, end), (following, _) in zip(chords, chords[1:] + chords[:1]):
+    for (start, end), (following, _) in edges(chords):
         out += [start, end]
         if math.dist(end, following) > 1e-7:
             out += _arc_between(end, following, CLIP_R)
@@ -113,10 +181,6 @@ def clip_rotunda(polygon):
 def without_repeats(polygon):
     kept = [p for p, q in zip(polygon, polygon[-1:] + polygon[:-1]) if math.dist(p, q) > 2e-4]
     return kept if len(kept) >= 3 else []
-
-
-def area(polygon):
-    return sum(p[0] * q[1] - q[0] * p[1] for p, q in zip(polygon, polygon[1:] + polygon[:1])) / 2
 
 
 def inset(polygon, amount):
@@ -130,7 +194,28 @@ def inset(polygon, amount):
     return out
 
 
-def jagged_path(p, q, rng, step=0.09, amplitude=0.035):
+def contains(polygon, point, margin):
+    """Whether the point lies inside the polygon and at least margin away from its edges."""
+    x, y = point
+    inside = False
+    for p, q in edges(polygon):
+        if (p[1] > y) != (q[1] > y) and x < p[0] + (y - p[1]) / (q[1] - p[1]) * (q[0] - p[0]):
+            inside = not inside
+        dx, dy = q[0] - p[0], q[1] - p[1]
+        t = ((x - p[0]) * dx + (y - p[1]) * dy) / (dx * dx + dy * dy)
+        if math.dist(point, between(p, q, min(max(t, 0.0), 1.0))) < margin:
+            return False
+    return inside
+
+
+def smoothed(points):
+    """One round of corner cutting; the ends stay."""
+    cuts = [between(p, q, t) for p, q in zip(points, points[1:]) for t in (0.25, 0.75)]
+    return [points[0], *cuts[1:-1], points[-1]]
+
+
+def crack_path(p, q, rng, step=0.10, amplitude=0.035):
+    """Inner points of a wandering crack from p to q."""
     length = math.dist(p, q)
     count = max(3, round(length / step))
     nx, ny = -(q[1] - p[1]) / length, (q[0] - p[0]) / length
@@ -139,14 +224,72 @@ def jagged_path(p, q, rng, step=0.09, amplitude=0.035):
         t = k / count
         drift = 0.72 * drift + rng.uniform(-amplitude, amplitude)
         sway = drift * min(1.0, 4 * t, 4 * (1 - t))
-        path.append((p[0] + (q[0] - p[0]) * t + nx * sway, p[1] + (q[1] - p[1]) * t + ny * sway))
-    return path
+        x, y = between(p, q, t)
+        path.append((x + nx * sway, y + ny * sway))
+    return smoothed([p, *path, q])[1:-1]
 
 
-def crack(polygon, i, j, rng):
-    i, j = sorted((i, j))
-    path = jagged_path(polygon[i], polygon[j], rng)
+def split(polygon, i, j, path):
+    """Both sides of a path that runs from vertex i to vertex j."""
+    if i > j:
+        i, j, path = j, i, path[::-1]
     return [polygon[i:j + 1] + path[::-1], polygon[j:] + polygon[:i + 1] + path]
+
+
+def fracture(polygon, rng):
+    """Two parts of a polygon on both sides of a random crack, or None when no crack fits."""
+    whole = area(polygon)
+    for _ in range(40):
+        i, j = rng.sample(range(len(polygon)), 2)
+        path = crack_path(polygon[i], polygon[j], rng)
+        if len(path) < 4 or not all(contains(polygon, p, 0.02) for p in path[1:-1]):
+            continue
+        parts = split(polygon, i, j, path)
+        if min(area(part) for part in parts) > 0.12 * whole:
+            return parts
+    return None
+
+
+def shattered(outline, cracks, width, rng):
+    pieces = [outline]
+    for _ in range(cracks):
+        largest = max(pieces, key=area)
+        if parts := fracture(largest, rng):
+            pieces.remove(largest)
+            pieces += parts
+    return [inset(piece, width / 2) for piece in pieces]
+
+
+def broken_slab(outline, rng, start_t, opposite):
+    """Four-cornered slab with one crack from a long side to the opposite or the next side."""
+    first = 0 if math.dist(outline[0], outline[1]) >= math.dist(outline[1], outline[2]) else 1
+    last = first + (2 if opposite else 1)
+    end_t = min(max(1 - start_t + rng.uniform(-0.12, 0.12), 0.1), 0.9)
+    start, end = (between(outline[k % 4], outline[(k + 1) % 4], t) for k, t in ((first, start_t), (last, end_t)))
+    polygon = []
+    for k, corner in enumerate(outline):
+        polygon += [corner] + [start] * (k == first) + [end] * (k == last % 4)
+    parts = split(polygon, polygon.index(start), polygon.index(end), crack_path(start, end, rng))
+    return [inset(part, CRACK_WIDTH / 2) for part in parts]
+
+
+def corner_repair(outline, rng):
+    """Slab without one corner, and the rectangular patch that fills it."""
+    k = rng.randrange(4)
+    corner = outline[k]
+    a, b = (between(corner, side, min(rng.uniform(0.15, 0.45) / math.dist(corner, side), 0.6)) for side in (outline[k - 1], outline[(k + 1) % 4]))
+    middle = a[0] + b[0] - corner[0], a[1] + b[1] - corner[1]
+    return outline[:k] + [a, middle, b] + outline[k + 1:], inset([corner, b, middle, a], 0.8 * JOINT)
+
+
+def mirrored(grain, x=None, y=None):
+    """Book-matched placement: the same stone turned over about a joint at x or y."""
+    return lambda p: grain((p[0] if x is None else 2 * x - p[0], p[1] if y is None else 2 * y - p[1]))
+
+
+def quartered(grain, cx, cy):
+    """Four slabs opened like a book around (cx, cy)."""
+    return lambda p: grain((abs(p[0] - cx), abs(p[1] - cy)))
 
 
 class Paver:
@@ -155,34 +298,55 @@ class Paver:
         self.rng = random.Random(seed)
         self.clip = clip or (lambda polygon: polygon)
 
-    def slab(self, pieces, mat):
-        turn = self.rng.randrange(4)
-        du, dv = self.rng.uniform(0, 3), self.rng.uniform(0, 3)
-        c, s = [(1, 0), (0, 1), (-1, 0), (0, -1)][turn]
+    def grain(self, turn=None):
+        """Random placement of a slab in its stone: plan point to texture metres."""
+        turn = (self.rng.randrange(4) * 90 if turn is None else turn) + self.rng.uniform(-6, 6)
+        c, s = math.cos(math.radians(turn)), math.sin(math.radians(turn))
+        du, dv, scale = self.rng.uniform(0, 3), self.rng.uniform(0, 3), self.rng.uniform(0.75, 1.35)
+        return lambda p: (scale * (c * p[0] + s * p[1]) + du, scale * (c * p[1] - s * p[0]) + dv)
+
+    def stone(self, mat):
+        roll = self.rng.random()
+        for share, other in REPAIRS.get(mat, []):
+            if roll < share:
+                return other
+        return mat
+
+    def slab(self, pieces, mat, grain=None, z=0.0):
+        grain, size = grain or self.grain(), kit.SIZE_M[mat]
         for piece in pieces:
             clipped = without_repeats(self.clip(piece))
-            if not clipped or area(clipped) < 1e-5:
-                continue
-            uvs = [(c * x + s * y + du, c * y - s * x + dv) for x, y in clipped]
-            self.mb.face([(x, y, 0.0) for x, y in clipped], uvs, mat)
+            if clipped and area(clipped) > 1e-7:
+                uvs = [grain(point) for point in clipped]
+                du, dv = (math.floor(value / size) * size for value in uvs[0])
+                self.mb.face([(x, y, z) for x, y in clipped], [(u - du, v - dv) for u, v in uvs], mat)
 
-    def tile(self, x0, x1, y0, y1, mat):
-        self.slab([rect(x0, x1, y0, y1)], mat)
+    def tile(self, x0, x1, y0, y1, mat, grain=None):
+        """One worn slab: sound, cracked or with a patched corner."""
+        outline, stone, grain = rect(x0, x1, y0, y1), self.stone(mat), grain or self.grain()
+        roll = self.rng.random()
+        if roll > CRACKED_SHARE + PATCHED_SHARE or min(x1 - x0, y1 - y0) < 0.35 or self.clip(outline) != outline:
+            self.slab([outline], stone, grain)
+        elif roll < CRACKED_SHARE:
+            self.slab(broken_slab(outline, self.rng, self.rng.uniform(0.2, 0.8), self.rng.random() < 0.65), stone, grain)
+        else:
+            rest, patch = corner_repair(outline, self.rng)
+            self.slab([rest], stone, grain)
+            self.slab([patch], mat)
 
     def strip(self, x0, x1, y0, y1, mat, longest=2.0):
-        """Rectangle cut across its long side into slabs of irregular length. Without mat: pavonazzetto with a few white repairs."""
+        """Rectangle cut across its long side into slabs of irregular length."""
         along_x = x1 - x0 >= y1 - y0
         start, end = (x0, x1) if along_x else (y0, y1)
         for a, b in self.cuts(start, end, longest):
-            stone = mat or aged(self.rng)
-            self.tile(a, b, y0, y1, stone) if along_x else self.tile(x0, x1, a, b, stone)
+            self.tile(a, b, y0, y1, mat) if along_x else self.tile(x0, x1, a, b, mat)
 
     def cuts(self, start, end, longest):
         count = max(1, math.ceil((end - start) / longest - 1e-6))
         pitch = (end - start) / count
         inner = [start + pitch * (k + self.rng.uniform(-0.17, 0.17)) for k in range(1, count)]
-        edges = [start, *inner, end]
-        return list(zip(edges, edges[1:]))
+        stations = [start, *inner, end]
+        return list(zip(stations, stations[1:]))
 
     def wedge(self, centre, r0, r1, a0, a1, mat, step=4.0):
         g = JOINT / 2
@@ -197,54 +361,25 @@ class Paver:
         inner = arc(centre, inner_r, a0 + inner_trim, a1 - inner_trim, count)
         self.slab([[inner[k], outer[k], outer[k + 1], inner[k + 1]] for k in range(count)], mat)
 
-    def pierced(self, outline, slots, mat):
-        turn = self.rng.choice([(1, 0, 0), (0, 1, 0)])
-        offset = (self.rng.uniform(0, 3), self.rng.uniform(0, 3))
-        self.mb.polygon(_level(outline, 0), mat, holes=[_level(s, 0) for s in slots], x_dir=turn, uv_offset=offset)
-        for slot in slots:
-            self.mb.polygon(_level(slot, Z_SLOT_BOTTOM), DARK)
-            for p, q in zip(slot, slot[1:] + slot[:1]):
-                length = math.dist(p, q)
-                rim = [(*p, 0.0), (*q, 0.0), (*q, Z_SLOT_BOTTOM), (*p, Z_SLOT_BOTTOM)]
-                self.mb.face(rim, [(0, 0), (length, 0), (length, Z_SLOT_BOTTOM), (0, Z_SLOT_BOTTOM)], mat)
+    def pierced(self, outline, holes, radii, mat, grain, worn):
+        """Slab with oval drain holes (centre, turn): a worn rim, a short shaft and a dark bottom."""
+        rims = [oval(centre, radii, turn, worn) for centre, turn in holes]
+        loops = [outline, *rims]
+        flat = [p for loop in loops for p in loop]
+        triangles = [[flat[i] for i in ids] for ids in tessellate_polygon([[Vector((*p, 0)) for p in loop] for loop in loops])]
+        self.slab([t if area(t) > 0 else t[::-1] for t in triangles], mat, grain)
+        for (centre, turn), rim in zip(holes, rims):
+            hole = oval(centre, radii, turn)
+            low, floor = -0.5 * worn, Z_BEDDING + 0.001
+            for (p, q), (rp, rq) in zip(edges(hole), edges(rim)):
+                self.mb.face([(*rp, 0), (*rq, 0), (*q, low), (*p, low)], [grain(v) for v in (rp, rq, q, p)], mat)
+                run = math.dist(p, q)
+                self.mb.face([(*p, low), (*q, low), (*q, floor), (*p, floor)], [(0, 0), (run, 0), (run, floor), (0, floor)], DARK)
+            self.mb.polygon(level(hole, floor), DARK)
 
 
-def _level(points, z):
+def level(points, z):
     return [(x, y, z) for x, y in points]
-
-
-def slot_outline(cx, cy, along_x):
-    r, reach = SLOT_WIDTH / 2, (SLOT_LENGTH - SLOT_WIDTH) / 2
-    right = arc((reach, 0), r, -90, 90, 6)
-    left = arc((-reach, 0), r, 90, 270, 6)
-    points = right + left
-    return [(cx + x, cy + y) if along_x else (cx - y, cy + x) for x, y in points]
-
-
-def disc_pieces(cx, cy, rng):
-    outline = arc((cx, cy), DISC_R, 0, 360, DISC_SEGMENTS)[:-1]
-    if rng.random() < 0.2:
-        return [inset(outline, JOINT / 2)]
-    start = rng.randrange(DISC_SEGMENTS)
-    first, second = crack(outline, start, (start + rng.randint(36, 60)) % DISC_SEGMENTS, rng)
-    pieces = [first, second]
-    if rng.random() < 0.65:
-        larger = max(pieces, key=area)
-        pieces.remove(larger)
-        on_arc = [k for k, p in enumerate(larger) if abs(math.dist(p, (cx, cy)) - DISC_R) < 1e-6]
-        on_crack = [k for k in range(len(larger)) if k not in on_arc]
-        i = on_crack[len(on_crack) // 2 + rng.randint(-1, 1)]
-        ordered = sorted(on_arc, key=lambda k: abs(math.dist(larger[k], larger[i])))
-        j = min(ordered[: len(on_arc) * 3 // 4], key=lambda k: abs(_angle_to_chord(larger, i, k, on_crack) - 90))
-        pieces += crack(larger, i, j, rng)
-    return [inset(piece, CRACK_WIDTH / 2) for piece in pieces]
-
-
-def _angle_to_chord(polygon, i, k, on_crack):
-    a, b = polygon[on_crack[0]], polygon[on_crack[-1]]
-    chord = math.atan2(b[1] - a[1], b[0] - a[0])
-    ray = math.atan2(polygon[k][1] - polygon[i][1], polygon[k][0] - polygon[i][0])
-    return math.degrees(abs((ray - chord + math.pi) % (2 * math.pi) - math.pi))
 
 
 def square_point(angle_deg, half):
@@ -253,76 +388,165 @@ def square_point(angle_deg, half):
     return c * scale, s * scale
 
 
-def spandrel(paver, cx, cy, quadrant):
-    """One corner of the giallo square around a disc, as quads between the arc and the square edge."""
-    g, count = JOINT / 2, DISC_SEGMENTS // 4
-    base = quadrant * 90.0
-    trim = math.degrees(g / DISC_R)
-    angles = [base + trim + (90 - 2 * trim) * k / count for k in range(count + 1)]
-    inner = arc((cx, cy), DISC_R + g, angles[0], angles[-1], count)
-    outer = [square_point(a, PANEL_HALF - g) for a in angles]
-    outer = [(cx + x, cy + y) for x, y in outer]
-    paver.slab([[inner[k], outer[k], outer[k + 1], inner[k + 1]] for k in range(count)], GIALLO)
+def surround_slabs(rng, r):
+    """Cuts of the giallo square around a disc: two full strips with the sides between them."""
+    h, low, high = PANEL_HALF, -r * rng.uniform(0.55, 0.85), r * rng.uniform(0.55, 0.85)
+    slabs = [(-h, 0, low, high), (0, h, low, high)]
+    for v0, v1 in ((-h, low), (high, h)):
+        stations = [-h, *sorted(rng.uniform(-0.75, 0.75) * h for _ in range(rng.choice([0, 1, 1, 2]))), h]
+        slabs += [(u0, u1, v0, v1) for u0, u1 in zip(stations, stations[1:])]
+    return [(v0, v1, u0, u1) for u0, u1, v0, v1 in slabs] if rng.random() < 0.5 else slabs
 
 
-def disc_panel(paver, cx, cy, mat, central):
-    for quadrant in range(4):
-        spandrel(paver, cx, cy, quadrant)
-    outline = arc((cx, cy), DISC_R - JOINT / 2, 0, 360, DISC_SEGMENTS)[:-1]
-    if central:
-        paver.pierced(outline, [slot_outline(x, y, False) for x, y in DISC_SLOTS], mat)
-    elif math.hypot(cx, cy) + DISC_R < CLIP_R:
-        paver.slab(disc_pieces(cx, cy, paver.rng), mat)
+def surround(paver, cx, cy, r, giallo):
+    h, step = PANEL_HALF, 360 / DISC_SEGMENTS
+    angles = [k * step for k in range(DISC_SEGMENTS + 1)]
+    inner = arc((cx, cy), r + JOINT / 2, 0, 360, DISC_SEGMENTS)
+    outer = [(cx + x, cy + y) for x, y in (square_point(a, h) for a in angles)]
+    wedges = [[inner[k], outer[k], outer[k + 1], inner[k + 1]] for k in range(DISC_SEGMENTS)]
+    if giallo == GIALLO_ROSA or paver.rng.random() < 0.25:
+        grain = quartered(paver.grain(45 if giallo == GIALLO_ROSA else None), cx, cy)
+        slabs = [(x, x + h, y, y + h, giallo, grain) for x in (-h, 0) for y in (-h, 0)]
     else:
-        paver.slab([outline], mat)
+        turn = paver.rng.choice([0, 90])
+        slabs = [(*cut, paver.stone(giallo), paver.grain(turn)) for cut in surround_slabs(paver.rng, r)]
+    for x0, x1, y0, y1, mat, grain in slabs:
+        corners = rect(cx + x0, cx + x1, cy + y0, cy + y1)
+        paver.slab([clip_corners(wedge, corners) for wedge in wedges], mat, grain)
 
 
-def framed_panel(paver, cx, cy):
-    h, inner = PANEL_HALF, PANEL_HALF - FRAME_WIDTH
-    longest = paver.rng.choice([1.4, 2.7, 2.7])
-    paver.strip(cx - h, cx + inner, cy - h, cy - inner, PORPHYRY, longest)
-    paver.strip(cx + inner, cx + h, cy - h, cy + inner, PORPHYRY, longest)
-    paver.strip(cx - inner, cx + h, cy + inner, cy + h, PORPHYRY, longest)
-    paver.strip(cx - h, cx - inner, cy - inner, cy + h, PORPHYRY, longest)
-    layout = paver.rng.choice(["quarters", "halves", "halves", "whole"])
+def disc(paver, cx, cy, r, mat):
+    outline = arc((cx, cy), r - JOINT / 2, 0, 360, DISC_SEGMENTS)[:-1]
+    cracks, width = (paver.rng.randint(5, 11), HAIRLINE) if mat == PORPHYRY else (paver.rng.choice([0, 2, 3, 4]), CRACK_WIDTH)
+    paver.slab(shattered(outline, cracks, width, paver.rng), mat)
+    if mat == PORPHYRY:
+        paver.slab([outline], MORTAR, z=Z_MORTAR)
+
+
+def vein_line(offset, r):
+    """Edge of the reddish vein in one quarter of the centre disc, from the joint to the rim."""
+    points, y = [], QUARTER_JOINT / 2
+    while True:
+        x = 0.29 + 0.30 * y + 0.20 * y * y + offset
+        if math.hypot(x, y) >= r:
+            scale = r / math.hypot(x, y)
+            return [*points, (x * scale, y * scale)]
+        points.append((x, y))
+        y += 0.05
+
+
+def rim_between(p, q, r):
+    a, b = (math.degrees(math.atan2(v[1], v[0])) for v in (p, q))
+    return arc((0, 0), r, a, b, max(1, round((b - a) * DISC_SEGMENTS / 360)))[1:-1]
+
+
+def centre_disc(paver, r):
+    """Four book-matched quarters with a reddish vein in each, around the brass drain plate."""
+    g, r = QUARTER_JOINT / 2, r - JOINT / 2
+    left, right = vein_line(-VEIN_WIDTH / 2, r), vein_line(VEIN_WIDTH / 2, r)
+    side, top = (math.sqrt(r * r - g * g), g), (g, math.sqrt(r * r - g * g))
+    plate = [(x + 0.0015, max(y, g)) for x, y in PLATE_PROFILE[:-1]] + [(g, PLATE_PROFILE[-1][1] + 0.0015)]
+    inner = [plate[0], *left, *rim_between(left[-1], top, r), top, *plate[:0:-1]]
+    vein = [*right, *rim_between(right[-1], left[-1], r), *left[::-1]]
+    outer = [right[0], side, *rim_between(side, right[-1], r), *right[:0:-1]]
+    for mat, piece in ((GRANITE_CENTRE, inner), (PORPHYRY, vein), (GRANITE_CENTRE, outer)):
+        grain = quartered(paver.grain(0), 0, 0)
+        for sx, sy in ((1, 1), (-1, 1), (-1, -1), (1, -1)):
+            points = [(sx * x, sy * y) for x, y in piece]
+            paver.slab([points if sx * sy > 0 else points[::-1]], mat, grain)
+    half = PLATE_PROFILE[:-1]
+    outline = half + [PLATE_PROFILE[-1]] + [(-x, y) for x, y in half[::-1]]
+    outline += [(-x, -y) for x, y in half[1:]] + [(0.0, -PLATE_PROFILE[-1][1])] + [(x, -y) for x, y in half[:0:-1]]
+    paver.pierced(outline, [((0, PLATE_HOLE_Y), 90), ((0, -PLATE_HOLE_Y), 90)], PLATE_HOLE, BRASS, paver.grain(), 0.002)
+
+
+def frame(paver, x0, x1, y0, y1, width_x, width_y):
+    """Porphyry border; either the rails or the stiles run through the corners."""
+    longest = paver.rng.choice([1.05, 1.6, 3.0])
+    trim_x, trim_y = (0, width_y) if paver.rng.random() < 0.5 else (width_x, 0)
+    for a, b in ((y0, y0 + width_y), (y1 - width_y, y1)):
+        paver.strip(x0 + trim_x, x1 - trim_x, a, b, PORPHYRY, longest)
+    for a, b in ((x0, x0 + width_x), (x1 - width_x, x1)):
+        paver.strip(a, b, y0 + trim_y, y1 - trim_y, PORPHYRY, longest)
+
+
+def field(paver, x0, x1, y0, y1):
+    """Pavonazzetto inside a frame: whole, in book-matched halves or in three slabs."""
+    layout = paver.rng.choice(["whole", "halves", "halves", "halves", "thirds"])
     if layout == "whole":
-        paver.tile(cx - inner, cx + inner, cy - inner, cy + inner, PAVONAZZETTO)
-        return
-    split = paver.rng.uniform(-0.12, 0.12)
-    for y0, y1 in [(cy - inner, cy + split), (cy + split, cy + inner)]:
-        paver.strip(cx - inner, cx + inner, y0, y1, PAVONAZZETTO, 1.2 if layout == "quarters" else 3.0)
+        paver.tile(x0, x1, y0, y1, PAVONAZZETTO)
+    elif layout == "halves":
+        joint, grain = (y0 + y1) / 2 + paver.rng.uniform(-0.03, 0.03), paver.grain()
+        paver.tile(x0, x1, y0, joint, PAVONAZZETTO, grain)
+        paver.tile(x0, x1, joint, y1, PAVONAZZETTO, mirrored(grain, y=joint))
+    else:
+        joint = y0 + (y1 - y0) * paver.rng.uniform(0.35, 0.65)
+        paver.tile(x0, x1, y0, joint, PAVONAZZETTO)
+        paver.strip(x0, x1, joint, y1, PAVONAZZETTO, 1.3)
+
+
+def drained_field(paver, cx, cy, half):
+    """Two cracked book-matched slabs with four oval holes that point to the middle of the group."""
+    grain = paver.grain()
+    for sy in (-1, 1):
+        y0, y1 = sorted((cy, cy + sy * half))
+        t = paver.rng.uniform(0.12, 0.26)
+        parts = broken_slab(rect(cx - half, cx + half, y0, y1), paver.rng, t if sy > 0 else 1 - t, True)
+        holes = [((cx + sx * DRAIN_OFFSET, cy + sy * DRAIN_OFFSET), 45 * sx * sy) for sx in (-1, 1)]
+        for part in parts:
+            inside = [h for h in holes if contains(part, h[0], 0.05)]
+            placement = grain if sy < 0 else mirrored(grain, y=cy)
+            paver.pierced(part, inside, DRAIN_HOLE, PAVONAZZETTO, placement, 0.007) if inside else paver.slab([part], PAVONAZZETTO, placement)
 
 
 def panel(paver, i, j):
-    cx, cy = i * D.FLOOR_GRID_PITCH, j * D.FLOOR_GRID_PITCH
-    if (i + j) % 2:
-        framed_panel(paver, cx, cy)
+    cx, cy, h, q = i * PITCH, j * PITCH, PANEL_HALF, PANEL_HALF - FRAME_WIDTH
+    if max(abs(i), abs(j)) > LAST_PANEL:
+        paver.tile(cx - h, cx + h, cy - h, cy + h, PAVONAZZETTO)
         return
-    disc_panel(paver, cx, cy, GRANITE if ((i + j) // 2) % 2 else PORPHYRY, i == j == 0)
-
-
-def crossing(paver, i, j):
-    cx, cy = (i + 0.5) * D.FLOOR_GRID_PITCH, (j + 0.5) * D.FLOOR_GRID_PITCH
-    b = BAND_HALF
-    if i in (-1, 0) and j in (-1, 0):
-        slots = [slot_outline(cx + x, cy + y, (i + j) % 2 == 0) for x, y in QUINCUNX]
-        paver.pierced(rect(cx - b, cx + b, cy - b, cy + b), slots, PAVONAZZETTO)
+    if (i + j) % 2:
+        frame(paver, cx - h, cx + h, cy - h, cy + h, FRAME_WIDTH, FRAME_WIDTH)
+        drained_field(paver, cx, cy, q) if (i, j) in DRAIN_PANELS else field(paver, cx - q, cx + q, cy - q, cy + q)
+        return
+    giallo = GIALLO_PANELS.get((i, j)) or paver.rng.choice(GIALLO_CHOICE)
+    if math.hypot(cx, cy) > PLAIN_PANEL_R:
+        for y0, y1 in ((cy - h, cy), (cy, cy + h)):
+            paver.strip(cx - h, cx + h, y0, y1, giallo, 1.6)
+        return
+    r = DISC_PALMS.get((i, j), DISC_PALMS_DEFAULT) * PALM / 2
+    surround(paver, cx, cy, r, giallo)
+    if i == j == 0:
+        centre_disc(paver, r)
     else:
-        paver.strip(cx - b, cx + b, cy - b, cy + b, None, paver.rng.choice([0.8, 1.6, 1.6, 1.6]))
+        disc(paver, cx, cy, r, GRANITE if ((i - j) // 2) % 2 else PORPHYRY)
 
 
-def bands(paver, i, j):
-    p, b, h = D.FLOOR_GRID_PITCH, BAND_HALF, PANEL_HALF
-    lengths = [1.1, 1.7, 1.7, 3.1]
-    cx, cy = i * p, (j + 0.5) * p
-    paver.strip(cx - h, cx + h, cy - b, cy + b, None, paver.rng.choice(lengths))
-    cx, cy = (i + 0.5) * p, j * p
-    paver.strip(cx - b, cx + b, cy - h, cy + h, None, paver.rng.choice(lengths))
+def long_band(paver, i, reach):
+    """Band parallel to the main axis; its slabs run through the crossings."""
+    x = (i + 0.5) * PITCH
+    stations = [-reach * PITCH]
+    for j in range(-reach, reach + 1):
+        stations += [j * PITCH + paver.rng.uniform(-0.55, 0.55), j * PITCH + PANEL_HALF]
+        if paver.rng.random() < 0.25:
+            stations.insert(-2, j * PITCH - PANEL_HALF)
+    for y0, y1 in zip(stations, stations[1:]):
+        if y1 > y0:
+            paver.tile(x - BAND_HALF, x + BAND_HALF, y0, y1, PAVONAZZETTO)
+
+
+def cross_band(paver, i, j):
+    x0, x1, y = i * PITCH - PANEL_HALF, i * PITCH + PANEL_HALF, (j + 0.5) * PITCH
+    if paver.rng.random() > 0.65:
+        paver.strip(x0, x1, y - BAND_HALF, y + BAND_HALF, PAVONAZZETTO, paver.rng.choice([1.5, 1.05]))
+        return
+    joint, grain = i * PITCH + paver.rng.uniform(-0.05, 0.05), paver.grain(paver.rng.choice([0, 180]))
+    paver.tile(x0, joint, y - BAND_HALF, y + BAND_HALF, PAVONAZZETTO, grain)
+    paver.tile(joint, x1, y - BAND_HALF, y + BAND_HALF, PAVONAZZETTO, mirrored(grain, x=joint))
 
 
 def openings():
-    half = math.degrees(math.asin(EXEDRA_THRESHOLD_HALF_WIDTH / CLIP_R))
-    exedrae = [(a, half) for a in D.EXEDRA_TRAPEZOID_AZIMUTHS + D.EXEDRA_SEMICIRCULAR_AZIMUTHS]
+    exedra = math.degrees(math.asin(EXEDRA_INLAY_STATIONS[-1] / CLIP_R))
+    exedrae = [(a, exedra) for a in D.EXEDRA_TRAPEZOID_AZIMUTHS + D.EXEDRA_SEMICIRCULAR_AZIMUTHS]
     apse = (D.APSE_AZIMUTH, math.degrees(math.asin(APSE_THRESHOLD_HALF_WIDTH / CLIP_R)))
     entrance = (D.ENTRANCE_AZIMUTH, math.degrees(math.asin(PASSAGE_FLOOR_HALF_WIDTH / CLIP_R)))
     return sorted([*exedrae, apse, entrance])
@@ -338,12 +562,12 @@ def border_ring(paver):
 
 def rotunda():
     paver = Paver("FloorRotunda", 118, clip_rotunda)
-    reach = math.ceil(CLIP_R / D.FLOOR_GRID_PITCH)
+    reach = math.ceil(CLIP_R / PITCH)
     for i in range(-reach, reach + 1):
+        long_band(paver, i, reach)
         for j in range(-reach, reach + 1):
             panel(paver, i, j)
-            bands(paver, i, j)
-            crossing(paver, i, j)
+            cross_band(paver, i, j)
     paver.clip = lambda polygon: polygon
     border_ring(paver)
     paver.mb.to_object(COLLECTION)
@@ -362,35 +586,23 @@ def threshold(paver, half_width, depth, mat, longest):
         paver.slab(quads, mat)
 
 
-def giallo_field(paver, half_width, d0, d1, border, field, gap, columns, rows):
-    """Giallo rectangles in a pavonazzetto lattice between y = -d0 and y = -d1."""
-    y_front, y_back = -d0, -d1
-    paver.strip(-half_width, half_width, y_front - border, y_front, PAVONAZZETTO, 1.9)
-    used = rows * field[1] + (rows - 1) * gap
-    top = y_front - border
-    paver.strip(-half_width, half_width, y_back, top - used, PAVONAZZETTO, 1.9)
-    span = columns * field[0] + (columns - 1) * gap
-    left = -span / 2
-    paver.strip(-half_width, left, top - used, top, PAVONAZZETTO, 1.9)
-    paver.strip(-left, half_width, top - used, top, PAVONAZZETTO, 1.9)
-    for c in range(columns):
-        x0 = left + c * (field[0] + gap)
-        for r in range(rows):
-            y1 = top - r * (field[1] + gap)
-            paver.tile(x0, x0 + field[0], y1 - field[1], y1, GIALLO)
-            if r < rows - 1:
-                paver.tile(x0, x0 + field[0], y1 - field[1] - gap, y1 - field[1], PAVONAZZETTO)
-        if c < columns - 1:
-            paver.strip(x0 + field[0], x0 + field[0] + gap, top - used, top, PAVONAZZETTO, 1.9)
+def colonnade_threshold(paver):
+    """White marble with a grey granite inlay between the column plinths."""
+    front, back = EXEDRA_INLAY_D
+    half = EXEDRA_INLAY_STATIONS[-1]
+    threshold(paver, half, front, WHITE, 1.9)
+    for k, (x0, x1) in enumerate(zip(EXEDRA_INLAY_STATIONS, EXEDRA_INLAY_STATIONS[1:])):
+        paver.tile(x0, x1, -back, -front, GRANITE if k % 2 else WHITE)
+    paver.strip(-half, half, -EXEDRA_THRESHOLD_D, -back, WHITE, 1.9)
 
 
-def concentric_field(paver, centre_d, radius, front_d):
-    """Half-disc floor: pavonazzetto core, giallo ring, pavonazzetto border, cut by the threshold."""
+def concentric_field(paver, centre_d, radius, front_d, middle_mat):
+    """Half-disc floor: pavonazzetto core, a ring of another stone, pavonazzetto border, cut by the threshold."""
     centre = (0.0, -centre_d)
     limit = -front_d - JOINT / 2
     paver.clip = lambda polygon: clip_half_plane(polygon, (0, 1), limit)
     core, middle = radius * 0.46, radius * 0.84
-    for count, r0, r1, mat in [(3, 0.0, core, PAVONAZZETTO), (7, core, middle, GIALLO), (11, middle, radius + 0.35, PAVONAZZETTO)]:
+    for count, r0, r1, mat in [(3, 0.0, core, PAVONAZZETTO), (7, core, middle, middle_mat), (11, middle, radius + 0.35, PAVONAZZETTO)]:
         for k in range(count):
             paver.wedge(centre, r0, r1, 180 + 180 * k / count, 180 + 180 * (k + 1) / count, mat)
     paver.clip = lambda polygon: polygon
@@ -398,12 +610,13 @@ def concentric_field(paver, centre_d, radius, front_d):
 
 def exedrae():
     paver = Paver("FloorExedraTrapezoid", 45)
-    threshold(paver, EXEDRA_THRESHOLD_HALF_WIDTH, EXEDRA_THRESHOLD_D, WHITE, 1.9)
-    giallo_field(paver, EXEDRA_FLOOR_HALF_WIDTH, EXEDRA_THRESHOLD_D, EXEDRA_FLOOR_BACK_D, 0.42, (1.50, 1.62), 0.30, 5, 1)
+    colonnade_threshold(paver)
+    for d0, d1 in paver.cuts(EXEDRA_THRESHOLD_D, EXEDRA_FLOOR_BACK_D, 1.15):
+        paver.strip(-EXEDRA_FLOOR_HALF_WIDTH, EXEDRA_FLOOR_HALF_WIDTH, -d1, -d0, WHITE, 1.9)
     _place_around(paver, D.EXEDRA_TRAPEZOID_AZIMUTHS)
     paver = Paver("FloorExedraSemicircle", 90)
-    threshold(paver, EXEDRA_THRESHOLD_HALF_WIDTH, EXEDRA_THRESHOLD_D, WHITE, 1.9)
-    concentric_field(paver, D.EXEDRA_SEMICIRCLE_CENTRE_R, D.EXEDRA_SEMICIRCLE_R, EXEDRA_THRESHOLD_D)
+    colonnade_threshold(paver)
+    concentric_field(paver, D.EXEDRA_SEMICIRCLE_CENTRE_R, D.EXEDRA_SEMICIRCLE_R, EXEDRA_THRESHOLD_D, STRIP_GRANITE)
     _place_around(paver, D.EXEDRA_SEMICIRCULAR_AZIMUTHS)
 
 
@@ -416,15 +629,27 @@ def _place_around(paver, azimuths):
 def apse():
     paver = Paver("FloorApse", 180)
     threshold(paver, APSE_THRESHOLD_HALF_WIDTH, APSE_THRESHOLD_D, WHITE, 1.7)
-    concentric_field(paver, D.APSE_CENTRE_R, D.APSE_R, APSE_THRESHOLD_D)
+    concentric_field(paver, D.APSE_CENTRE_R, D.APSE_R, APSE_THRESHOLD_D, GIALLO)
     _place_around(paver, [D.APSE_AZIMUTH])
 
 
 def passage():
+    """One row of three panels between two plain strips, then the door sill."""
     paver = Paver("FloorPassage", 7)
+    half, side, h = PASSAGE_FLOOR_HALF_WIDTH, PASSAGE_SIDE_X, PANEL_HALF
+    front, back = PASSAGE_ROW_D
     door_back, door_front = -D.DOOR_WALL_Y[1], -D.DOOR_WALL_Y[0]
-    threshold(paver, PASSAGE_FLOOR_HALF_WIDTH, PASSAGE_THRESHOLD_D, PAVONAZZETTO, 1.75)
-    giallo_field(paver, PASSAGE_FLOOR_HALF_WIDTH, PASSAGE_THRESHOLD_D, door_back, 0.50, (2.05, 1.40), 0.30, 3, 2)
+    threshold(paver, half, front, PAVONAZZETTO, 1.75)
+    wx, wy = PASSAGE_SIDE_FRAME
+    for x0, x1 in ((-side, -h), (h, side)):
+        frame(paver, x0, x1, -back, -front, wx, wy)
+        paver.tile(x0 + wx, x1 - wx, wy - back, -front - wy, PAVONAZZETTO)
+    for x0, x1 in ((-half, -side), (side, half)):
+        paver.strip(x0, x1, -back, -front, PAVONAZZETTO, 1.6)
+    cy = -(front + back) / 2
+    surround(paver, 0.0, cy, PASSAGE_DISC_R, GIALLO_SENESE)
+    disc(paver, 0.0, cy, PASSAGE_DISC_R, GRANITE)
+    paver.strip(-half, half, -door_back, -back, PAVONAZZETTO, 1.75)
     paver.strip(-DOOR_SILL_HALF_WIDTH, DOOR_SILL_HALF_WIDTH, -door_front, -door_back, WHITE, 2.3)
     paver.mb.to_object(COLLECTION)
 
@@ -432,10 +657,10 @@ def passage():
 def bedding():
     mb = kit.MeshBuilder("FloorBedding")
     outer_r, cut = 27.05, 26.0
-    disc = clip_half_plane(arc((0, 0), outer_r, 0, 360, 180)[:-1], (0, -1), cut)
-    mb.polygon(_level(disc, Z_BEDDING), DARK, x_dir=(1, 0, 0))
+    disc_outline = clip_half_plane(arc((0, 0), outer_r, 0, 360, 180)[:-1], (0, -1), cut)
+    mb.polygon(level(disc_outline, Z_BEDDING), DARK, x_dir=(1, 0, 0))
     corridor = rect(-PASSAGE_FLOOR_HALF_WIDTH, PASSAGE_FLOOR_HALF_WIDTH, D.DOOR_WALL_Y[0], -cut, 0)
-    mb.polygon(_level(corridor, Z_BEDDING), DARK, x_dir=(1, 0, 0))
+    mb.polygon(level(corridor, Z_BEDDING), DARK, x_dir=(1, 0, 0))
     mb.to_object(COLLECTION)
 
 

@@ -1,11 +1,9 @@
-"""Lower storey of the rotunda interior, z 0 to 12.90: piers, exedrae, apse, aedicules and main entablature.
+"""Lower storey of the rotunda interior, z 0 to 13.05: piers, aedicules, apse and main entablature.
 
-Bay templates stand on the +Y side of the plan, x to the viewer's right, and are turned to their azimuth.
-Wall coordinates: s to the viewer's right, z up, d toward the viewer. Rectangles are (s0, s1, z0, z1).
+The exedrae are built by interior_exedrae.
 """
 
 import math
-import random
 
 import numpy as np
 from mathutils import Vector
@@ -13,631 +11,595 @@ from mathutils import Vector
 import dims as D
 import kit
 import orders
+import semidome_mosaic
+from parts import interior_exedrae
+from parts.cladding import (
+    COLLECTION,
+    EGG_ROW,
+    FLUSH_D,
+    GIALLO,
+    GREEN,
+    LEAF_ROW,
+    PAVONAZZETTO,
+    PORPHYRY,
+    WEATHERED,
+    WHITE,
+    Cladding,
+    Ellipse,
+    PlanPath,
+    base_profile,
+    cap_profile,
+    carved_cornice,
+    concave,
+    cumulative,
+    divisions,
+    flat,
+    inset,
+    moulded_block,
+    on_circle,
+    place_bays,
+    put,
+    right_of,
+    shifted,
+    world,
+)
+from parts.rotunda_walls import (
+    AFRICANO,
+    APSE_FACE_X,
+    BIGIO,
+    DADO_BASE,
+    DADO_CAP,
+    FACE_D,
+    FACE_R,
+    FRAME_LIP,
+    FRIEZE_Z,
+    GIALLO_SHAFT,
+    GRANITE,
+    LARGE,
+    OPENINGS,
+    PASSAGE_FACE_X,
+    PAVONAZZETTO_SHAFT,
+    PILASTER_D,
+    PILASTER_FLUTES,
+    PILASTER_OVERLAP,
+    PILASTER_W,
+    SMALL,
+    SMALL_ATTIC,
+    SMALL_COURSES,
+    SMALL_REUSED,
+    Z_CAPITAL_TOP,
+    Z_DADO,
+    Z_GROUND,
+    Z_REGISTER,
+    Z_SMALL_ORDER,
+    Z_STRING,
+    Z_TOP,
+    R,
+    architrave,
+    bead,
+    chamber_box,
+    dado,
+    flat_entablature,
+    large_column,
+    niche_frame,
+    opening_corner,
+    oval_bowl,
+    patched_field,
+    string_moulding,
+)
 
-COLLECTION = "InteriorLower"
-GIALLO, PAVONAZZETTO = "marble_giallo", "marble_pavonazzetto"
-PORPHYRY, GREEN = "porphyry_red", "marble_green"
-WHITE, GRANITE = "marble_white", "granite_grey"
-MOSAIC, ORNAMENT = "mosaic_apse", "ornament_cornice"
-ORNAMENT_ASPECT = 2.863
+__all__ = ["FACE_D", "Cladding", "PlanPath", "bead", "concave", "cumulative", "divisions", "flat", "inset", "moulded_block", "on_circle", "put", "world"]
 
-R = D.ROTUNDA_R
-Z_CAPITAL_TOP = D.Z_INNER_CORNICE_BOTTOM
-Z_TOP = D.Z_INNER_CORNICE_TOP
+BRONZE = "bronze_patina"
+MOSAIC = "mosaic_semidome"
+PILASTER_EMBED = 0.22
 
-GAP = 0.004
-SLAB_D = 0.024
-FIELD_D = 0.014
-MOULDING_WIDTH = 0.036
-LONGEST_SLAB = 2.2
+PIER_PANELS = ((2.18, 3.04, GIALLO), (3.18, 5.11, AFRICANO), (5.25, 6.11, GIALLO))
+PIER_PANEL_ARC, PIER_PANEL_WIDTH = D.BUST_NICHE_ARC, 1.07
+PIER_SLAB_ARCS = (0.34, 1.20, 2.10)
+PIER_DISC_ARC = 2.01
+OVAL_FRAME = 0.14
 
-PILASTER_W, PILASTER_D, PILASTER_ZONE = 0.98, 0.15, 1.24
-APSE_PILASTER_W, APSE_PILASTER_D, APSE_PILASTER_ZONE = 0.72, 0.12, 0.92
-
-Z_DADO = 1.20
-Z_STRING_LOW = (5.90, 6.50)
-Z_STRING_HIGH = (9.05, 9.28)
-Z_CAPITAL_REGISTER = (9.32, 10.56)
-
-FACE_D = 0.15
-FRIEZE_Z = 0.74
-CORNICE_Z = 1.34
-MODILLION_BACK_OUT, MODILLION_SOFFIT_Z = 0.17, 1.90
-MODILLION_SIZE = (0.22, 0.22, 0.42)
-MODILLION_SPACING = 0.52
-CORNICE_OUT = 0.90
-LEDGE_BACK = -0.17
-
-EXEDRA_BEAM_BACK_R = 22.90
-NICHE_DISCS = {1: GREEN, 3: PORPHYRY, 5: GREEN}
-APSE_BLOCK_HALF = 0.50
-
-AEDICULE_COLUMN_H, AEDICULE_COLUMN_D = 5.00, 0.52
-AEDICULE_COLUMN_X, AEDICULE_COLUMN_Y = 1.32, -0.85
-AEDICULE_HALF, AEDICULE_DEPTH = 1.54, 1.07
+AEDICULE_AZIMUTHS = D.AEDICULE_TRIANGULAR_AZIMUTHS + D.AEDICULE_SEGMENTAL_AZIMUTHS
+AEDICULE_COLUMN_Y = -0.90
+AEDICULE_BLOCK = 0.186
+AEDICULE_COLUMN_H = Z_SMALL_ORDER - Z_DADO - AEDICULE_BLOCK - 0.001
+AEDICULE_HALF, AEDICULE_DEPTH = 1.682, 1.095
 AEDICULE_CORNICE_OUT = D.AEDICULE_PROJECTION - AEDICULE_DEPTH
-AEDICULE_PLATE_Y = -0.10
-Z_PODIUM = 1.25
-Z_AEDICULE_ARCHITRAVE = Z_PODIUM + AEDICULE_COLUMN_H
-AEDICULE_COURSES = (0.27, 0.23, 0.29)
-Z_PEDIMENT = Z_AEDICULE_ARCHITRAVE + sum(AEDICULE_COURSES)
-PEDIMENT_RISE = 0.88
-RAKING_H = 0.27
-AEDICULE_SHAFTS = {
-    22.5: GIALLO, 337.5: GIALLO, 157.5: PORPHYRY, 202.5: PORPHYRY,
-    67.5: PORPHYRY, 292.5: PORPHYRY, 112.5: GRANITE, 247.5: GRANITE,
-}
-
-
-class Surface:
-    def __init__(self, point, step):
-        self.point, self.step = point, step
-
-    def at(self, d):
-        return lambda s, z: self.point(s, z, d)
-
-    def columns(self, length):
-        return max(1, math.ceil(abs(length) / self.step - 1e-6))
-
-    def path(self, s0, s1):
-        return [self.point(s, 0, 0).to_2d() for s in np.linspace(s0, s1, self.columns(s1 - s0) + 1)]
-
-
-def concave(r, centre_y=0.0, step=0.6):
-    def point(s, z, d):
-        t = s / r
-        return Vector(((r - d) * math.sin(t), centre_y + (r - d) * math.cos(t), z))
-
-    return Surface(point, step)
-
-
-def flat(origin, right, up=(0, 0, 1)):
-    o, x, u = Vector(origin), Vector(right).normalized(), Vector(up).normalized()
-    toward_viewer = x.cross(u)
-    return Surface(lambda s, z, d: o + x * s + u * z + toward_viewer * d, 1e9)
-
-
-def ceiling(origin, right=(1, 0, 0)):
-    x = Vector(right).normalized()
-    return flat(origin, x, (x.y, -x.x, 0))
-
-
-def on_circle(r, angle_deg, centre_y=0.0):
-    t = math.radians(angle_deg)
-    return Vector((r * math.sin(t), centre_y + r * math.cos(t)))
-
-
-def inset(rect, amount):
-    s0, s1, z0, z1 = rect
-    return s0 + amount, s1 - amount, z0 + amount, z1 - amount
-
-
-def shifted(profile, out=0.0, up=0.0):
-    return [(o + out, u + up) for o, u in profile]
-
-
-def cumulative(points):
-    total, out = 0.0, [0.0]
-    for p, q in zip(points, points[1:]):
-        total += math.dist(p, q)
-        out.append(total)
-    return out
-
-
-def divisions(s0, s1, count):
-    edges = np.linspace(s0, s1, count + 1)
-    return list(zip(edges, edges[1:]))
-
-
-def right_of(direction):
-    return Vector((direction.y, -direction.x))
-
-
-class PlanPath:
-    """Horizontal polyline whose visible side is to the right of the walking direction."""
-
-    def __init__(self, points, closed=False):
-        self.points = [Vector(p) for p in points]
-        self.closed = closed
-        loop = self.points + self.points[:1] if closed else self.points
-        self.edges = [(q - p).normalized() for p, q in zip(loop, loop[1:])]
-        self.lengths = cumulative(loop)
-        self.stations = len(loop)
-
-    def around(self, station):
-        last = len(self.edges) - 1
-        if self.closed:
-            return self.edges[(station - 1) % (last + 1)], self.edges[station % (last + 1)]
-        return self.edges[max(station - 1, 0)], self.edges[min(station, last)]
-
-    def ring(self, station, profile):
-        before, after = (right_of(e) for e in self.around(station))
-        mitre = (before + after) / (1 + before.dot(after))
-        base = self.points[station % len(self.points)]
-        return [base + mitre * out for out, _ in profile]
-
-    def turn(self, station):
-        before, after = self.around(station)
-        return math.degrees(math.atan2(before.x * after.y - before.y * after.x, before.dot(after)))
-
-    def is_corner(self, station):
-        return abs(self.turn(station)) > 20.0
-
-    def runs(self):
-        corners = [k for k in range(1, self.stations - 1) if self.is_corner(k)]
-        stops = [0, *corners, self.stations - 1]
-        return list(zip(stops, stops[1:]))
-
-    def run_coordinates(self, first, last, rings):
-        """Distance along the run for every ring point, corrected at mitred corners so that textures do not shear."""
-        columns = []
-        for k in range(first, last + 1):
-            base = self.points[k % len(self.points)]
-            edge = self.edges[first] if k == first else self.edges[last - 1]
-            corner = k in (first, last) and self.is_corner(k)
-            columns.append([self.lengths[k] + ((p - base).dot(edge) if corner else 0.0) for p in rings[k]])
-        return np.array(columns).T
-
-    def along(self, first, last, distance):
-        for k in range(first, last):
-            if distance <= self.lengths[k + 1] + 1e-9:
-                return self.points[k] + self.edges[k] * (distance - self.lengths[k]), right_of(self.edges[k])
-        raise ValueError("distance beyond the run")
-
-
-class Cladding:
-    """MeshBuilder with marble incrustation tools. Every slab receives its own UV offset."""
-
-    def __init__(self, name):
-        self.mb = kit.MeshBuilder(name)
-        self.rng = random.Random(name)
-
-    def uv_shift(self):
-        return self.rng.uniform(0, 3), self.rng.uniform(0, 3)
-
-    def field(self, surface, rect, d, mat):
-        s0, s1, z0, z1 = rect
-        du, dv = self.uv_shift()
-        ss = np.linspace(s0, s1, surface.columns(s1 - s0) + 1)
-        self.mb.grid([[surface.point(s, z, d) for s in ss] for z in (z0, z1)], ss + du, [z0 + dv, z1 + dv], mat)
-
-    def frame(self, surface, rect, profile, mat):
-        """Mitred frame. Profile: (inset from the rectangle, depth d), from the outer edge inward."""
-        for side in range(4):
-            du, dv = self.uv_shift()
-            rows, us = [], []
-            for amount, d in profile:
-                s0, s1, z0, z1 = inset(rect, amount)
-                corners = [(s0, z0), (s1, z0), (s1, z1), (s0, z1)]
-                (sa, za), (sb, zb) = corners[side], corners[(side + 1) % 4]
-                count = surface.columns(rect[1] - rect[0]) if side % 2 == 0 else 1
-                steps = np.linspace(0, 1, count + 1)
-                rows.append([surface.point(sa + (sb - sa) * t, za + (zb - za) * t, d) for t in steps])
-                us.append(du + amount + steps * math.dist((sa, za), (sb, zb)))
-            self.mb.grid(rows, np.array(us), np.array(cumulative(profile)) + dv, mat)
-
-    def slab(self, surface, rect, mat, base=0.0, d=SLAB_D):
-        self.frame(surface, rect, [(GAP, base), (GAP + 0.006, base + d)], mat)
-        self.field(surface, inset(rect, GAP + 0.006), base + d, mat)
-
-    def panel(self, surface, rect, field, border, width=0.09, base=0.0, moulding=WHITE):
-        self.frame(surface, rect, [(GAP, base), (GAP + 0.006, base + SLAB_D), (width, base + SLAB_D)], border)
-        bead = [(0, SLAB_D), (0, 0.040), (0.012, 0.047), (0.026, 0.040), (MOULDING_WIDTH, FIELD_D)]
-        self.frame(surface, rect, shifted(bead, width, base), moulding)
-        self.jointed_field(surface, inset(rect, width + MOULDING_WIDTH), base, field)
-
-    def jointed_field(self, surface, rect, base, mat):
-        """Field cut into slabs no longer than LONGEST_SLAB, with bevelled open joints between them."""
-        s0, s1, z0, z1 = rect
-        columns, rows = (max(1, math.ceil((b - a) / LONGEST_SLAB)) for a, b in ((s0, s1), (z0, z1)))
-        if columns * rows == 1:
-            self.field(surface, rect, base + FIELD_D, mat)
-            return
-        for a, b in divisions(s0, s1, columns):
-            for low, high in divisions(z0, z1, rows):
-                self.frame(surface, (a, b, low, high), [(0.0015, base), (0.0045, base + FIELD_D)], mat)
-                self.field(surface, inset((a, b, low, high), 0.0045), base + FIELD_D, mat)
-
-    def roundel(self, surface, centre, radii, mat, base=FIELD_D, segments=40):
-        sc, zc = centre
-        angles = np.linspace(-math.pi / 2, 1.5 * math.pi, segments + 1)
-        du, dv = self.uv_shift()
-
-        def ellipse(shrink, d):
-            rs, rz = (max(r - shrink, 0.0) for r in radii)
-            return [(sc + rs * math.cos(a), zc + rz * math.sin(a), d) for a in angles]
-
-        ring = [(0, 0), (0, 0.030), (0.015, 0.042), (0.045, 0.042), (0.060, 0.022)]
-        rows = [[surface.point(*p) for p in ellipse(shrink, base + d)] for shrink, d in ring]
-        self.mb.grid(rows, (angles - angles[0]) * sum(radii) / 2, cumulative(ring), WHITE)
-        inner = [r - 0.060 for r in radii]
-        discs = []
-        for share in (0.0, 0.5, 1.0):
-            discs.append([(sc + inner[0] * (1 - share) * math.cos(a), zc + inner[1] * (1 - share) * math.sin(a)) for a in angles])
-        points = [[surface.point(s, z, base + 0.022) for s, z in row] for row in discs]
-        plan = np.array(discs)
-        self.mb.grid(points, plan[:, :, 0] + du, plan[:, :, 1] + dv, mat)
-
-    def course(self, profile, path, z, mat, cap=False, trim=None):
-        """Horizontal moulding: an (out, up) profile, listed bottom to top, along a PlanPath with mitred corners."""
-        rings = [path.ring(k, profile) for k in range(path.stations)]
-        if trim:
-            rings[0], rings[-1] = [trim(p) for p in rings[0]], [trim(p) for p in rings[-1]]
-        du, dv = self.uv_shift()
-        ups = [u + z for _, u in profile]
-        for first, last in path.runs():
-            points = [[(*rings[k][j], ups[j]) for k in range(first, last + 1)] for j in range(len(profile))]
-            us, vs = path.run_coordinates(first, last, rings) + du, np.array(cumulative(profile)) + dv
-            if mat == ORNAMENT:
-                us, vs = self.ornament_uv(us - du, profile)
-            self.mb.grid(points, us, vs, mat)
-        if cap:
-            self.mb.polygon([(*p, u) for p, u in zip(rings[0], ups)], mat)
-            self.mb.polygon([(*p, u) for p, u in zip(rings[-1], ups)], mat, flip=True)
-
-    @staticmethod
-    def ornament_uv(us, profile):
-        height, size = cumulative(profile)[-1], kit.SIZE_M[ORNAMENT]
-        return us * size / (height * ORNAMENT_ASPECT), np.array(cumulative(profile)) * size / height
-
-    def niche(self, surface, sc, half_width, z0, z1, depth, field=PAVONAZZETTO, border=GREEN):
-        width = 0.18
-        rect = (sc - half_width - width, sc + half_width + width, z0 - width, z1 + width)
-        architrave = [(0, 0), (0, 0.070), (0.030, 0.076), (0.044, 0.056), (0.100, 0.052), (0.104, 0.040), (width, 0.036)]
-        self.frame(surface, rect, architrave, WHITE)
-        self.frame(surface, rect, [(width, 0.036), (width, -depth)], WHITE)
-        opening = inset(rect, width)
-        self.field(surface, opening, -depth, GREEN)
-        self.panel(surface, opening, field, border, 0.12, base=-depth)
-
-
-def niche_hole(sc, half_width, z0, z1):
-    return kit.Rect(sc - half_width - 0.09, sc + half_width + 0.09, z0 - 0.09, z1 + 0.09)
-
-
-def socle_profile():
-    return [(0, 0)] + orders.base_moulding_profile(0.30, 0.07)
-
-
-def cap_profile(height, projection):
-    h, p = height, projection
-    points = [(0, 0)] + orders.cyma_reversa((0.1 * p, 0.05 * h), (0.75 * p, 0.60 * h), 6)
-    return points + [(p, 0.60 * h), (p, 0.96 * h), (0.94 * p, h), (0, h)]
-
-
-def string_profile():
-    height = Z_STRING_HIGH[1] - Z_STRING_HIGH[0]
-    return [(0, 0), (0.03, 0), (0.03, 0.06)] + orders.cyma_reversa((0.03, 0.06), (0.08, 0.15), 6) + [(0.10, 0.15), (0.10, height), (0, height)]
-
-
-def ornamented_cornice(height, projection):
-    """Cornice in three pieces, from the wall plane back to it: bed fillet, carved ornament strip, corona with cyma."""
-    h, p = height, projection
-    ornament = [(0.05 * p, 0.03 * h), (0.30 * p, 0.42 * h)]
-    crown = [ornament[-1], (0.36 * p, 0.42 * h), (0.36 * p, 0.46 * h), (0.80 * p, 0.46 * h), (0.80 * p, 0.45 * h), (0.84 * p, 0.45 * h)]
-    crown += [(0.84 * p, 0.68 * h), (0.87 * p, 0.70 * h), (0.87 * p, 0.73 * h)]
-    crown += [*orders.cyma_recta((0.87 * p, 0.73 * h), (0.985 * p, 0.94 * h), 6), (p, 0.94 * h), (p, h), (0, h)]
-    return [([(0, 0), (0.05 * p, 0), ornament[0]], WHITE), (ornament, ORNAMENT), (crown, WHITE)]
-
-
-def world(azimuth, plan):
-    t = math.radians(azimuth - 180)
-    return Vector((plan[0] * math.cos(t) - plan[1] * math.sin(t), plan[0] * math.sin(t) + plan[1] * math.cos(t)))
-
-
-def put(mesh, azimuth, plan, z=0.0, front=(0, -1)):
-    """Places a template whose front is -Y so that it looks along the plan direction front of the bay at azimuth."""
-    x, y = world(azimuth, plan)
-    turn = math.radians(azimuth - 180) + math.atan2(front[1], front[0]) + math.pi / 2
-    return kit.place(mesh, COLLECTION, (x, y, z), turn, name=f"{mesh.name}_{azimuth:05.1f}")
-
-
-def place_bays(cladding, azimuths):
-    mesh = cladding.mb.to_mesh()
-    for azimuth in azimuths:
-        put(mesh, azimuth, (0, 0))
-
-
-def large_pilaster():
-    return orders.pilaster_mesh(D.INNER_COLUMN_H, PILASTER_W, PILASTER_D, GIALLO, WHITE)
-
-
-def dado(c, surface, s0, s1, path=None):
-    path = path or PlanPath(surface.path(s0, s1))
-    c.course(socle_profile(), path, 0, WHITE, cap=True)
-    c.course(cap_profile(0.16, 0.08), path, Z_DADO - 0.16, WHITE, cap=True)
-    dado_slabs(c, surface, s0, s1)
-
-
-def dado_slabs(c, surface, s0, s1):
-    for a, b in divisions(s0, s1, max(1, round((s1 - s0) / 1.5))):
-        c.panel(surface, (a, b, 0.31, Z_DADO - 0.16), WHITE, WHITE, 0.10)
-
-
-def capital_register(c, surface, s0, s1, pitch=0.64):
-    count = max(1, round((s1 - s0) / pitch))
-    count += 1 - count % 2
-    for k, (a, b) in enumerate(divisions(s0, s1, count)):
-        rank = abs(k - count // 2)
-        if rank % 2:
-            c.slab(surface, (a, b, *Z_CAPITAL_REGISTER), GIALLO)
-        else:
-            c.panel(surface, (a, b, *Z_CAPITAL_REGISTER), GREEN if rank % 4 else PORPHYRY, PAVONAZZETTO, 0.05)
-
-
-def roundel_panel(c, surface, rect, disc, radius, shift=(0.0, 0.0)):
-    c.panel(surface, rect, GIALLO, GREEN, 0.10)
-    centre = ((rect[0] + rect[1]) / 2 + shift[0], (rect[2] + rect[3]) / 2 + shift[1])
-    c.roundel(surface, centre, (radius, radius), disc)
-
-
-def pier_strip(c, wall, s0, s1):
-    dado(c, wall, s0, s1)
-    c.panel(wall, (s0, s1, 1.22, 2.46), GIALLO, GREEN, 0.09)
-    c.panel(wall, (s0, s1, 2.48, 4.98), PAVONAZZETTO, GIALLO, 0.13)
-    visible_centre = (max(abs(s0), abs(s1)) + 1.80) / 2 * math.copysign(1, s0)
-    c.roundel(wall, (visible_centre, 3.73), (0.25, 0.38), PORPHYRY)
-    c.panel(wall, (s0, s1, 5.00, 6.24), GIALLO, GREEN, 0.09)
-
-
-def pier(name, left, right, azimuth):
-    c, wall = Cladding(name), concave(R)
-    c.mb.wall(wall.at(0), left, right, 0, Z_TOP, GREEN, holes=[kit.Rect(-0.86, 0.86, 1.40, 5.48)], dx=wall.step)
-    inner_left, inner_right = left + PILASTER_ZONE, right - PILASTER_ZONE
-    c.slab(wall, (left, inner_left, 0, Z_CAPITAL_TOP), GIALLO)
-    c.slab(wall, (inner_right, right, 0, Z_CAPITAL_TOP), GIALLO)
-    pier_strip(c, wall, inner_left, -1.60)
-    pier_strip(c, wall, 1.60, inner_right)
-    for side, s0, s1 in [(-1, inner_left, -1.12), (1, 1.12, inner_right)]:
-        c.panel(wall, (s0, s1, 6.26, 7.20), PAVONAZZETTO, GIALLO, 0.10)
-        roundel_panel(c, wall, (s0, s1, 7.22, 9.03), PORPHYRY, 0.46, shift=(side * 0.20, 0.10))
-    c.panel(wall, (-1.12, 1.12, 7.22, 9.03), PAVONAZZETTO, GREEN, 0.10)
-    c.course(string_profile(), PlanPath(wall.path(inner_left, inner_right)), Z_STRING_HIGH[0], WHITE, cap=True)
-    capital_register(c, wall, inner_left, inner_right)
-    place_bays(c, [azimuth])
-    for s in (left + PILASTER_ZONE / 2, right - PILASTER_ZONE / 2):
-        put(large_pilaster(), azimuth, wall.point(s, 0, 0).to_2d(), front=-wall.point(s, 0, 0).to_2d())
-
-
-def piers():
-    def edge(half_width):
-        return math.degrees(math.asin(half_width / R))
-
-    exedrae = D.EXEDRA_TRAPEZOID_AZIMUTHS + D.EXEDRA_SEMICIRCULAR_AZIMUTHS
-    openings = [(a, D.EXEDRA_HALF_ANGLE) for a in exedrae]
-    openings += [(D.APSE_AZIMUTH, edge(D.APSE_HALF_WIDTH)), (D.ENTRANCE_AZIMUTH, edge(D.ENTRANCE_HALF_WIDTH))]
-    openings.sort()
-    for (a, half_a), (b, half_b) in zip(openings, openings[1:] + [(360.0 + openings[0][0], openings[0][1])]):
-        centre = (a + b) / 2
-        start, end = a + half_a, b - half_b
-        pier(f"Pier_{centre:05.1f}", math.radians(centre - end) * R, math.radians(centre - start) * R, centre)
-
-
-def exedra_niche(c, surface, sc):
-    c.niche(surface, sc, 0.75, 1.44, 4.62, 0.50)
-    path = PlanPath(surface.path(sc - 0.90, sc + 0.90))
-    c.course([(0, 0)] + orders.cornice_profile(0.20, 0.20)[1:], path, 4.82, WHITE, cap=True)
-    c.panel(surface, (sc - 0.96, sc + 0.96, 5.06, 5.88), PAVONAZZETTO, GIALLO, 0.10)
-
-
-def exedra_bay(c, surface, s0, s1, disc):
-    if disc:
-        exedra_niche(c, surface, (s0 + s1) / 2)
-        roundel_panel(c, surface, (s0, s1, 6.52, 9.03), disc, 0.62)
-    else:
-        c.panel(surface, (s0, s1, 1.22, 2.10), PAVONAZZETTO, GIALLO, 0.10)
-        c.panel(surface, (s0, s1, 2.12, 5.04), GIALLO, GREEN, 0.10)
-        c.panel(surface, (s0, s1, 5.06, 5.88), PAVONAZZETTO, GIALLO, 0.10)
-        c.panel(surface, (s0, s1, 6.52, 9.03), PAVONAZZETTO, GIALLO, 0.14)
-
-
-def back_wall_edges(limit, niche_s):
-    """Bay limits of a back wall with three niches: narrow bay, niche, wide bay, niche, wide bay, niche, narrow bay."""
-    return [-limit, -niche_s - 0.96, -niche_s + 0.96, -0.96, 0.96, niche_s - 0.96, niche_s + 0.96, limit]
-
-
-def exedra_registers(c, surface, edges, discs):
-    for k, (s0, s1) in enumerate(zip(edges, edges[1:])):
-        exedra_bay(c, surface, s0, s1, discs.get(k))
-    dado_slabs(c, surface, edges[0], edges[-1])
-    capital_register(c, surface, edges[0], edges[-1])
-
-
-def exedra_strings(c, path):
-    c.course(socle_profile(), path, 0, WHITE, cap=True)
-    c.course(cap_profile(0.16, 0.08), path, Z_DADO - 0.16, WHITE, cap=True)
-    small_entablature(c, path)
-    c.course(string_profile(), path, Z_STRING_HIGH[0], WHITE, cap=True)
-
-
-def small_entablature(c, path):
-    z0, z1 = Z_STRING_LOW
-    architrave_h, cornice_h = 0.30, z1 - z0 - 0.30
-    c.course([(0, 0), *shifted(orders.architrave_profile(architrave_h), 0.03), (0, architrave_h)], path, z0, WHITE, cap=True)
-    for profile, mat in ornamented_cornice(cornice_h, 0.24):
-        c.course(profile, path, z0 + architrave_h, mat, cap=mat == WHITE)
-
-
-def exedra_crown(c, loop):
-    """Upper entablature round the inside of the exedra and along the back of the column beam, then the ceiling."""
-    offset, z = 0.04, Z_CAPITAL_TOP
-    path = PlanPath(loop, closed=True)
-    c.course(shifted([(-0.04, 0), *orders.architrave_profile(0.55), (0, 0.55)], offset), path, z, WHITE)
-    c.course([(offset, 0.55), (offset, 1.20)], path, z, PORPHYRY)
-    c.course(shifted(orders.cornice_profile(0.60, 0.42), offset, 1.20), path, z, WHITE)
-    c.mb.polygon([(*p, D.Z_EXEDRA_CEILING) for p in loop], WHITE, x_dir=(1, 0, 0))
-
-
-def exedra_beam_soffit(c):
-    half, z = D.EXEDRA_HALF_ANGLE, Z_CAPITAL_TOP + 0.005
-    angles = np.linspace(-half, half, 17)
-    radii = [EXEDRA_BEAM_BACK_R + 0.02, R - 0.06]
-    points = [[(*on_circle(r, a), z) for a in angles] for r in radii]
-    c.mb.grid(points, np.radians(angles) * R, [0, radii[0] - radii[1]], WHITE)
-    for angle, reach in [(-8.0, 0.78), (0.0, 0.92), (8.0, 0.78)]:
-        origin = on_circle(22.25, angle)
-        surface = ceiling((*origin, z), (origin.y, -origin.x, 0))
-        c.panel(surface, (-reach, reach, -0.38, 0.38), PORPHYRY, WHITE, 0.10)
-
-
-def beam_back():
-    count = 14
-    return [on_circle(EXEDRA_BEAM_BACK_R, D.EXEDRA_HALF_ANGLE * (1 - 2 * k / count)) for k in range(count + 1)]
-
-
-def exedra_columns(azimuths, shaft):
-    column = orders.column_mesh(D.INNER_COLUMN_H, D.INNER_COLUMN_D, shaft, WHITE, flutes=24)
-    for azimuth in azimuths:
+AEDICULE_PLATE_Y, AEDICULE_PLATE_HALF = -0.10, 1.74
+AEDICULE_FRAME = 0.27
+AEDICULE_BEAM = 0.40
+PODIUM_HALF, PODIUM_DEPTH = 1.95, 1.36
+PEDIMENT_RISE = {False: 0.92, True: 0.99}
+PEDIMENT_TIP = 0.03
+RAKING_H = 0.34
+TYMPANUM_BACK = 0.09
+NICHE_BACKS = {67.5: "brick_roman", 157.5: WEATHERED, 202.5: WEATHERED}
+GRANITE_AEDICULES = {67.5: SMALL_ATTIC, 292.5: SMALL_REUSED}
+RAPHAEL_AZIMUTH = 247.5
+RAPHAEL_WINDOW = (-1.10, 1.10, 0.59, 1.50)
+RAPHAEL_VAULT = (-1.12, 1.12, 0.06, 1.52)
+RAPHAEL_VAULT_BACK_Y = 0.55
+
+CORNICE_Z = 1.561
+MODILLION_SIZE = (0.185, 0.207, 0.390)
+MODILLION_SPACING = 0.59
+MODILLION_BACK_OUT, MODILLION_SOFFIT_Z = 0.360, CORNICE_Z + 0.704
+SOFFIT_OUT = (MODILLION_BACK_OUT, 0.777)
+SOFFIT_COFFER = (0.440, 0.700)
+COFFER_STEPS = [(0, 0), (0.012, 0.022), (0.030, 0.026), (0.034, 0.065)]
+CORNICE_OUT = 0.937
+LEDGE_BACK = -0.17
+APSE_BLOCK_HALF = D.APSE_FLANK_COLUMN_X - APSE_FACE_X
+ARCHITRAVE_JOINTS = (40.4, 49.7, 85.3, 94.6, 140.3, 148.2, 211.6, 219.9, 229.1, 265.5, 274.7, 310.3, 319.5)
+
+APSE_PILASTER_W, APSE_PILASTER_S = 1.05, 2.18
+SEMIDOME_Y, SEMIDOME_R = 22.55, 4.60
+SEMIDOME_DEPTH = D.APSE_CENTRE_R + D.APSE_R - SEMIDOME_Y
+APSE_STONES = 5 * (GIALLO,) + 2 * (PAVONAZZETTO_SHAFT,) + (GIALLO_SHAFT,)
+RED_LINE = 0.12
+
+
+def corner_pilasters():
+    for opening in OPENINGS:
+        turn = math.radians(opening.lean + opening.splay)
         for side in (-1, 1):
-            put(column, azimuth, on_circle(D.EXEDRA_COLUMN_R, side * D.EXEDRA_COLUMN_OFFSET_ANGLE))
+            mesh = orders.corner_pilaster_mesh(
+                D.INNER_COLUMN_H,
+                PILASTER_W,
+                PILASTER_D,
+                PILASTER_EMBED,
+                opening.shaft,
+                WEATHERED,
+                PILASTER_FLUTES,
+                LARGE,
+                lean=opening.lean,
+                mirror=side > 0,
+            )
+            for azimuth in opening.azimuths:
+                put(mesh, azimuth, (-side * opening.corner.x, opening.corner.y), front=(-side * math.sin(turn), -math.cos(turn)))
 
 
-def trapezoid_exedra():
-    c, half = Cladding("ExedraTrapezoid"), D.EXEDRA_HALF_ANGLE
-    back_r, clad_r = D.EXEDRA_TRAPEZOID_BACK_R, R + PILASTER_ZONE + 0.03
-    back = concave(back_r)
-    edge = math.radians(half) * back_r
-    niche_s = 3.26
-    holes = [niche_hole(s, 0.75, 1.44, 4.62) for s in (-niche_s, 0, niche_s)]
-    c.mb.wall(back.at(0), -edge, edge, 0, D.Z_EXEDRA_CEILING, GREEN, holes=holes, dx=back.step)
-    exedra_registers(c, back, back_wall_edges(edge - 0.02, niche_s), NICHE_DISCS)
+def pier_panels(c, wall, side, oval):
+    centre = side * PIER_PANEL_ARC
+    s0, s1 = centre - PIER_PANEL_WIDTH / 2, centre + PIER_PANEL_WIDTH / 2
+    for z0, z1, mat in PIER_PANELS:
+        if oval and mat == AFRICANO:
+            oval_niche(c, wall, centre, (s0, s1, z0, z1))
+        else:
+            c.edged(wall, (s0, s1, z0, z1), mat, matched=True)
+
+
+def oval_hole(centre):
+    a, b = (size / 2 + 0.05 for size in D.BUST_NICHE_SIZE)
+    return Ellipse(centre, D.Z_BUST_NICHE, a, b)
+
+
+def oval_niche(c, wall, centre, rect):
+    """Bust niche: an oval bowl behind a moulded frame, set into the africano panel."""
+    c.fillet(wall, rect)
+    c.wall(wall, *inset(rect, 0.055), AFRICANO, holes=[oval_hole(centre)], d=FLUSH_D)
+    w = OVAL_FRAME
+    frame = [(w, 0), (w, 0.030), (0.85 * w, 0.050), (0.62 * w, 0.060), (0.50 * w, 0.056), (0.45 * w, 0.044)]
+    frame += [(0.18 * w, 0.040), (0.15 * w, 0.050), (0.04 * w, 0.050), (0, 0.036)]
+    oval_bowl(c, wall, (centre, D.Z_BUST_NICHE), D.BUST_NICHE_SIZE, frame, D.BUST_NICHE_DEPTH, WHITE)
+    bust_console(c, wall, centre)
+
+
+def bust_console(c, wall, centre):
+    """Small volute bracket on the lower edge of an oval frame with a two-step foot for the bust."""
+    z = D.Z_BUST_NICHE - D.BUST_NICHE_SIZE[1] / 2
+    origin = wall.point(centre, 0, 0).to_2d()
+    face = flat((*origin, 0), (*-right_of(-origin.normalized()), 0))
+    console_step(c, face, 0.13, z - 0.005, z + 0.035, -0.22, 0.10)
+    console_step(c, face, 0.10, z + 0.035, z + 0.085, -0.20, 0.06)
+    upper, lower = kit.arc_points(0.062, z - 0.050, 0.045, 90, -60, 9), kit.arc_points(0.052, z - 0.168, 0.030, 50, -120, 8)
+    outline = [(0, z - 0.005), *upper, *lower, (0, z - 0.196)]
+    half, groove = 0.085, 0.008
+    section = [(1.0, 0), (0.80, 0), (0.72, groove), (0.30, groove), (0.22, 0), (-0.22, 0), (-0.30, groove), (-0.72, groove), (-0.80, 0), (-1.0, 0)]
+    rows = [[face.point(x * half, up, max(d - sink, 0)) for x, sink in section] for d, up in outline]
+    c.mb.grid(rows, [(1 - x) * half for x, _ in section], cumulative(outline), WHITE)
+    for s, flip in ((-half, True), (half, False)):
+        c.mb.polygon([face.point(s, up, d) for d, up in outline], WHITE, flip=flip)
+        for (d, up), r in (((0.062, z - 0.050), 0.045), ((0.052, z - 0.168), 0.030)):
+            volute_eye(c, face, math.copysign(half, s), up, d, r)
+
+
+def volute_eye(c, face, s, z, d, radius):
+    """Raised boss on the cheek of a scroll."""
+    angles, out = np.linspace(0, 2 * math.pi, 13), math.copysign(1, s)
+    rings = [(0.78, 0.0), (0.70, 0.006), (0.42, 0.006), (0.34, 0.002), (0.26, 0.009), (0.0, 0.012)]
+    rows = [[face.point(s + out * lift, z + radius * r * math.sin(a), d + radius * r * math.cos(a)) for a in angles] for r, lift in rings]
+    c.mb.grid(rows, angles * radius, [(1 - r) * radius for r, _ in rings], WHITE, flip=out > 0)
+
+
+def console_step(c, face, half, z0, z1, d0, d1):
+    c.field(face, (-half, half, z0, z1), d1, WHITE)
+    c.mb.polygon([face.point(s, z1, d) for s, d in ((-half, d1), (half, d1), (half, d0), (-half, d0))], WHITE)
+    c.mb.polygon([face.point(s, z0, d) for s, d in ((-half, d0), (half, d0), (half, d1), (-half, d1))], WHITE)
+    for s, flip in ((-half, False), (half, True)):
+        c.mb.polygon([face.point(s, z, d) for z, d in ((z0, d0), (z0, d1), (z1, d1), (z1, d0))], WHITE, flip=flip)
+
+
+def roundel_register(c, wall, s0, s1):
+    c.wall(wall, s0, s1, Z_REGISTER - 0.02, Z_STRING[0] + 0.02, GREEN)
+    for centre in (-PIER_DISC_ARC, PIER_DISC_ARC):
+        c.edged(wall, (centre - 0.78, centre + 0.78, 7.45, 8.90), GIALLO, width=0.05)
+        c.disc(wall, (centre, 8.175), 0.60, AFRICANO)
+    c.edged(wall, (-1.09, 1.09, 7.45, 8.90), GIALLO, width=0.05, matched=True)
+
+
+def opening_at(azimuth):
+    return next(o for o in OPENINGS for a in o.azimuths if abs((a - azimuth + 180) % 360 - 180) < 1e-6)
+
+
+def pier_limits(azimuth):
+    """Arcs of the wall between the two corner pilasters; the left end lies toward the larger azimuth."""
+    covered = PILASTER_W - PILASTER_OVERLAP
+    left, right = (math.radians(22.5 - opening_at(azimuth + turn).half_angle) * R - covered for turn in (22.5, -22.5))
+    return -left, right
+
+
+def pier(azimuth):
+    c, wall = Cladding(f"Pier_{azimuth:05.1f}"), concave(R)
+    s0, s1 = pier_limits(azimuth)
+    oval, inner = azimuth in D.BUST_NICHE_AZIMUTHS, AEDICULE_HALF - 0.05
+    for side, a, b in ((-1, s0, -inner), (1, inner, s1)):
+        dado(c, wall, a, b)
+        holes = [oval_hole(side * PIER_PANEL_ARC)] if oval else []
+        c.wall(wall, a, b, Z_GROUND - 0.01, Z_SMALL_ORDER + 0.01, GREEN, holes=holes)
+        pier_panels(c, wall, side, oval)
+        c.courses(flat_entablature(), PlanPath(wall.path(a, b)), Z_SMALL_ORDER)
+    roundel_register(c, wall, s0, s1)
+    string_moulding(c, PlanPath(wall.path(s0, s1)))
+    edges = [s0, *(-s for s in reversed(PIER_SLAB_ARCS)), *PIER_SLAB_ARCS, s1]
+    c.tiles(wall, edges, Z_STRING[1], Z_CAPITAL_TOP + 0.02, [AFRICANO, GIALLO])
+    place_bays(c, [azimuth])
+
+
+class Pediment:
+    """Upper outline of an aedicule: height at distance x of a line that lies u above the lower edge of the raking cornice."""
+
+    def __init__(self, segmental):
+        self.segmental = segmental
+        self.reach = AEDICULE_HALF + AEDICULE_CORNICE_OUT
+        rise = PEDIMENT_RISE[segmental] - PEDIMENT_TIP
+        self.crown = Z_REGISTER + PEDIMENT_RISE[segmental]
+        self.slope = rise / self.reach
+        self.radius = (self.reach**2 + rise**2) / (2 * rise)
+
+    def height(self, x, u):
+        drop = RAKING_H - u
+        if self.segmental:
+            return self.crown - self.radius + math.sqrt((self.radius - drop) ** 2 - x * x)
+        return self.crown - abs(x) * self.slope - drop * math.hypot(1, self.slope)
+
+    def stations(self, reach, u):
+        if not self.segmental:
+            return [-reach, 0.0, reach]
+        r = self.radius - RAKING_H + u
+        end = math.asin(reach / r)
+        return [r * math.sin(t) for t in np.linspace(-end, end, 33)]
+
+    def reach_at(self, z, u):
+        """Half width of the pediment at height z, measured on the line u."""
+        if self.segmental:
+            return math.sqrt((self.radius - RAKING_H + u) ** 2 - (z - self.crown + self.radius) ** 2)
+        return (self.height(0, u) - z) / self.slope
+
+
+def raking_cornice(c, pediment):
+    leaf, *middle, (crown, _) = carved_cornice(RAKING_H, AEDICULE_CORNICE_OUT)
+    soffit = [(-TYMPANUM_BACK, 0), leaf[0][0]]
+    for profile, mat in [(soffit, WEATHERED), leaf, *middle, (crown[:-1], WEATHERED)]:
+        points, us = [], []
+        for out, up in profile:
+            reach, y = AEDICULE_HALF + out, -AEDICULE_DEPTH - out
+            front = [(x, y, pediment.height(x, up)) for x in pediment.stations(reach, up)]
+            row = [(-reach, 0, front[0][2]), *front, (reach, 0, front[-1][2])]
+            along = np.array(cumulative(row))
+            points.append(row)
+            us.append(along - along[-1] / 2)
+        us, vs = np.array(us), np.array(cumulative(profile))
+        if mat in (EGG_ROW, LEAF_ROW):
+            us, vs = c.ornament_uv(us, profile, mat)
+        c.mb.grid(points, us, vs, mat)
+    edge = points[-1][1:-1]
+    c.mb.grid([edge, [(x, 0, z) for x, _, z in edge]], us[-1][1:-1], [0, -edge[0][1]], WEATHERED)
+
+
+def tympanum(c, pediment):
+    y, foot, lap = TYMPANUM_BACK - AEDICULE_DEPTH - 0.02, Z_REGISTER - 0.02, 0.03
+    half = pediment.reach_at(foot, lap)
+    top = [(x, y, pediment.height(x, lap)) for x in reversed(pediment.stations(half, lap)[1:-1])]
+    c.mb.polygon([(-half, y, foot), (half, y, foot), *top], GREEN, x_dir=(1, 0, 0), uv_offset=c.uv_shift())
+
+
+def aedicule_entablature(c):
+    w, p = AEDICULE_HALF, AEDICULE_DEPTH
+    path = PlanPath([(-w, 0), (-w, -p), (w, -p), (w, 0)])
+    architrave_h, frieze_h, cornice_h = SMALL_COURSES
+    frieze_top = architrave_h + frieze_h
+    c.course([*orders.architrave_profile(architrave_h), (0, architrave_h)], path, Z_SMALL_ORDER, WHITE)
+    c.course([(0, architrave_h), (0, frieze_top)], path, Z_SMALL_ORDER, GREEN)
+    c.courses(carved_cornice(cornice_h, AEDICULE_CORNICE_OUT, frieze_top, back=-TYMPANUM_BACK), path, Z_SMALL_ORDER)
+    aedicule_soffit(c)
+
+
+def aedicule_soffit(c):
+    """The architrave spans from column to column; behind it the ceiling lies a full architrave higher."""
+    w, z, high = AEDICULE_HALF, Z_SMALL_ORDER, Z_SMALL_ORDER + SMALL_COURSES[0]
+    x, y0, y1 = w - AEDICULE_BEAM, AEDICULE_BEAM - AEDICULE_DEPTH, AEDICULE_PLATE_Y
+    for a0, a1, b0, b1 in ((-w, w, -AEDICULE_DEPTH, y0), (-w, -x, y0, 0), (x, w, y0, 0)):
+        c.mb.polygon([(a0, b1, z), (a1, b1, z), (a1, b0, z), (a0, b0, z)], WHITE, x_dir=(1, 0, 0), uv_offset=c.uv_shift())
+    corners = [(-x, y1), (x, y1), (x, y0), (-x, y0)]
+    fasciae = [(-0.01, 0.003), (0.004, 0.003), *shifted(orders.architrave_profile(SMALL_COURSES[0])[1:], out=0.004)]
+    c.course(fasciae, PlanPath(corners, closed=True), z, WHITE)
+    c.mb.polygon([(*corner, high) for corner in corners], WHITE, x_dir=(1, 0, 0))
+
+
+def aedicule_podium(open_front):
+    c = Cladding("AediculePodiumRaphael" if open_front else "AediculePodium")
+    w, p, top = PODIUM_HALF, PODIUM_DEPTH, Z_DADO
+    path = PlanPath([(-w, 0), (-w, -p), (w, -p), (w, 0)])
+    c.course(base_profile(DADO_BASE[0], 0.15), path, 0, WHITE)
+    c.course(cap_profile(DADO_CAP[0], 0.13), path, top - DADO_CAP[0], WHITE)
+    z0, z1 = DADO_BASE[0] - 0.02, top - DADO_CAP[0] + 0.02
+    front = flat((0, -p, 0), (1, 0, 0))
+    if open_front:
+        raphael_window(c, front, z0, z1)
+    else:
+        for a, b in divisions(-w, w, 4):
+            c.tile(front, (a, b, z0, z1), PAVONAZZETTO, 0.004)
     for side in (-1, 1):
-        front, corner = on_circle(R, side * half), on_circle(back_r, side * half)
-        outward = (corner - front).normalized()
-        surface = flat((*front, 0), (*(outward * -side), 0))
-        reach = [0, back_r - R] if side < 0 else [R - back_r, 0]
-        c.mb.wall(surface.at(0), *reach, 0, D.Z_EXEDRA_CEILING, GREEN, dx=10)
-        near, far = clad_r - R, back_r - R - 0.02
-        edges = [near, (near + far) / 2, far]
-        edges = edges if side < 0 else [-s for s in reversed(edges)]
-        exedra_registers(c, surface, edges, {})
-        zone = (0, near) if side < 0 else (-near, 0)
-        c.slab(surface, (*zone, 0, Z_CAPITAL_TOP), GIALLO)
-    wall = [on_circle(clad_r, -half), *(p for p in back.path(-edge, edge)), on_circle(clad_r, half)]
-    exedra_strings(c, PlanPath(wall))
-    loop = [*back.path(-edge, edge), *beam_back()]
-    exedra_crown(c, loop)
-    exedra_beam_soffit(c)
-    for x in (-3.4, -1.7, 0, 1.7, 3.4):
-        c.panel(ceiling((x, 24.35 - 0.02 * x * x, D.Z_EXEDRA_CEILING)), (-0.72, 0.72, -0.72, 0.72), GIALLO, WHITE, 0.14)
-    place_bays(c, D.EXEDRA_TRAPEZOID_AZIMUTHS)
-    exedra_columns(D.EXEDRA_TRAPEZOID_AZIMUTHS, GIALLO)
+        face = flat((side * w, -p if side > 0 else 0, 0), (0, side, 0))
+        c.tile(face, (0, p, z0, z1), PAVONAZZETTO, 0.004)
+    c.mb.polygon([(-w, -p, top), (w, -p, top), (w, 0, top), (-w, 0, top)], WHITE, x_dir=(1, 0, 0))
+    podium_blocks(c)
+    return c.mb.to_mesh()
+
+
+def raphael_window(c, front, z0, z1):
+    """Opening of the tomb of Raphael in the podium; the tomb itself belongs to the fittings."""
+    window, thickness = kit.Rect(*RAPHAEL_WINDOW), 0.05
+    c.wall(front, -PODIUM_HALF, PODIUM_HALF, z0, z1, PAVONAZZETTO, holes=[window], d=0.004)
+    c.mb.reveal(window, front.at(0.004), front.at(-thickness), thickness + 0.004, PAVONAZZETTO)
+    x0, x1, low, high = RAPHAEL_VAULT
+    chamber_box(c, x0, x1, thickness - PODIUM_DEPTH, RAPHAEL_VAULT_BACK_Y, low, high, BIGIO)
+
+
+def podium_blocks(c):
+    """Green blocks under columns and responds, joined by the sill of the niche."""
+    top, half, front = Z_DADO, 0.325, AEDICULE_COLUMN_Y + 0.12
     for side in (-1, 1):
-        plan = on_circle(R + PILASTER_ZONE / 2 + 0.01, side * half)
-        for azimuth in D.EXEDRA_TRAPEZOID_AZIMUTHS:
-            put(large_pilaster(), azimuth, plan, front=(-side * plan.y, side * plan.x))
+        x = side * D.AEDICULE_COLUMN_X
+        c.mb.box(x - half, x + half, AEDICULE_COLUMN_Y - half, 0, top, top + AEDICULE_BLOCK, GREEN, skip="zY")
+    x, back, height = D.AEDICULE_COLUMN_X - half, AEDICULE_PLATE_Y - 0.05, AEDICULE_BLOCK - 0.02
+    path, sill = PlanPath([(-x, front), (x, front)]), top + height
+    c.course([(0.035, 0), (0.045, 0.020), (0.040, 0.040), (0, 0.044)], path, top, PAVONAZZETTO)
+    c.course([(0, 0.044), (0, height - 0.050)], path, top, GREEN)
+    c.course([(0, height - 0.050), (0.030, height - 0.040), (0.045, height - 0.022), (0.045, height), (0, height)], path, top, GIALLO)
+    c.mb.polygon([(-x, front, sill), (x, front, sill), (x, back, sill), (-x, back, sill)], WHITE, x_dir=(1, 0, 0))
+    niche_floor = D.Z_AEDICULE_NICHE[0]
+    c.mb.polygon([(x, back, niche_floor), (-x, back, niche_floor), (-x, back, sill), (x, back, sill)], WHITE)
 
 
-def semicircle_exedra():
-    c = Cladding("ExedraSemicircle")
-    r, centre_y = D.EXEDRA_SEMICIRCLE_R, D.EXEDRA_SEMICIRCLE_CENTRE_R
-    back = concave(r, centre_y, 0.3)
-    front = on_circle(R, D.EXEDRA_HALF_ANGLE)
-    limit_angle = math.acos((front.y + PILASTER_ZONE + 0.02 - centre_y) / r)
-    limit, quarter = limit_angle * r, math.pi / 2 * r
-    niche_s = 3.70
-    holes = [niche_hole(s, 0.75, 1.44, 4.62) for s in (-niche_s, 0, niche_s)]
-    c.mb.wall(back.at(0), -limit, limit, 0, D.Z_EXEDRA_CEILING, GREEN, holes=holes, dx=back.step)
-    exedra_registers(c, back, back_wall_edges(limit - 0.02, niche_s), NICHE_DISCS)
+def aedicule_niche(c, depth, back):
+    half, (z0, z1) = D.AEDICULE_NICHE_HALF_WIDTH, D.Z_AEDICULE_NICHE
+    y0, y1 = AEDICULE_PLATE_Y - FRAME_LIP, AEDICULE_PLATE_Y + depth
+    chamber_box(c, -half, half, y0, y1, z0, z1, back, skip="back")
+    rear, lap = flat((0, y1, 0), (1, 0, 0)), 0.02
+    for low, high in divisions(z0 - lap, z1 + lap, 3):
+        for a, b in divisions(-half - lap, half + lap, 2):
+            c.tile(rear, (a, b, low, high), back)
+
+
+def aedicule_wall(c, depth, back):
+    plate = flat((0, AEDICULE_PLATE_Y, 0), (1, 0, 0))
+    w, half, (z0, z1) = AEDICULE_PLATE_HALF, D.AEDICULE_NICHE_HALF_WIDTH, D.Z_AEDICULE_NICHE
+    hole = kit.Rect(-half - 0.05, half + 0.05, z0 - 0.05, z1 + 0.05)
+    c.wall(plate, -w, w, Z_DADO, Z_SMALL_ORDER + 0.01, GREEN, holes=[hole])
     for side in (-1, 1):
-        a, b = sorted((side * limit, side * quarter))
-        c.mb.wall(back.at(0), a, b, 0, D.Z_EXEDRA_CEILING, GIALLO, dx=back.step)
-        ends = [Vector((side * front.x, front.y)), Vector((side * r, centre_y))]
-        p, q = ends if side < 0 else ends[::-1]
-        c.mb.wall(flat((*p, 0), (*(q - p), 0)).at(0), 0, (q - p).length, 0, D.Z_EXEDRA_CEILING, GIALLO, dx=10)
-    exedra_strings(c, PlanPath(back.path(-limit, limit)))
-    crown_angle = math.degrees(math.acos((EXEDRA_BEAM_BACK_R**2 - r**2 - centre_y**2) / (2 * centre_y * r)))
-    arc = [on_circle(r, a, centre_y) for a in np.linspace(-crown_angle, crown_angle, 40)]
-    beam_half = math.degrees(math.atan2(arc[-1].x, arc[-1].y))
-    beam = [on_circle(EXEDRA_BEAM_BACK_R, a) for a in np.linspace(beam_half, -beam_half, 15)[1:-1]]
-    exedra_crown(c, [*arc, *beam])
-    exedra_beam_soffit(c)
-    for x, y in [(-1.8, 24.1), (0, 24.6), (1.8, 24.1)]:
-        c.panel(ceiling((x, y, D.Z_EXEDRA_CEILING)), (-0.75, 0.75, -0.75, 0.75), GIALLO, WHITE, 0.14)
-    place_bays(c, D.EXEDRA_SEMICIRCULAR_AZIMUTHS)
-    exedra_columns(D.EXEDRA_SEMICIRCULAR_AZIMUTHS, PAVONAZZETTO)
-    for side in (-1, 1):
-        plan = (side * r, front.y + PILASTER_ZONE / 2)
-        for azimuth in D.EXEDRA_SEMICIRCULAR_AZIMUTHS:
-            put(large_pilaster(), azimuth, plan, front=(-side, 0))
+        edge = [(side * w, y, z) for y, z in ((0, Z_DADO), (AEDICULE_PLATE_Y, Z_DADO), (AEDICULE_PLATE_Y, Z_SMALL_ORDER), (0, Z_SMALL_ORDER))]
+        c.mb.polygon(edge, GREEN, flip=side > 0)
+    niche_frame(c, plate, (-half, half, z0, z1), AEDICULE_FRAME, GIALLO)
+    aedicule_niche(c, depth, back)
 
 
-def trimmed_to_drum(p):
-    return Vector((p.x, -math.sqrt(R * R - p.x * p.x)))
+def aedicule_template(segmental, depth, back):
+    c = Cladding(f"Aedicule{'Segmental' if segmental else 'Triangular'}_{round(100 * depth)}")
+    pediment = Pediment(segmental)
+    aedicule_wall(c, depth, back)
+    aedicule_entablature(c)
+    raking_cornice(c, pediment)
+    tympanum(c, pediment)
+    return c.mb.to_mesh()
+
+
+def aedicule_order(azimuth):
+    """Column meshes (shaft and trim) and the respond mesh of an aedicule."""
+    if azimuth in D.AEDICULE_TRIANGULAR_AZIMUTHS:
+        shaft, flutes, style, respond = GIALLO_SHAFT, 24, SMALL, (GIALLO_SHAFT, 7, SMALL)
+    elif azimuth in GRANITE_AEDICULES:
+        shaft, flutes, style, respond = GRANITE, 0, GRANITE_AEDICULES[azimuth], (PORPHYRY, 0, SMALL_ATTIC)
+    else:
+        shaft, flutes, style, respond = PORPHYRY, 0, SMALL, (PORPHYRY, 0, SMALL)
+    respond_shaft, respond_flutes, respond_style = respond
+    size = AEDICULE_COLUMN_H, D.AEDICULE_COLUMN_D
+    column = orders.column_shaft_mesh(*size, shaft, flutes, style), orders.column_trim_mesh(*size, WEATHERED, style)
+    return column, orders.pilaster_mesh(*size, 0.07, respond_shaft, WEATHERED, respond_flutes, respond_style)
+
+
+def aedicules():
+    podium, open_podium, templates = aedicule_podium(False), aedicule_podium(True), {}
+    for azimuth in AEDICULE_AZIMUTHS:
+        key = azimuth in D.AEDICULE_SEGMENTAL_AZIMUTHS, D.AEDICULE_NICHE_DEPTH[azimuth], NICHE_BACKS.get(azimuth, BIGIO)
+        if key not in templates:
+            templates[key] = aedicule_template(*key)
+        put(templates[key], azimuth, (0, R))
+        put(open_podium if azimuth == RAPHAEL_AZIMUTH else podium, azimuth, (0, R))
+        column, respond = aedicule_order(azimuth)
+        for side in (-1, 1):
+            x, z = side * D.AEDICULE_COLUMN_X, Z_DADO + AEDICULE_BLOCK
+            for mesh in column:
+                put(mesh, azimuth, (x, R + AEDICULE_COLUMN_Y), z)
+            put(respond, azimuth, (x, R + AEDICULE_PLATE_Y), z)
 
 
 def main_entablature_courses():
-    """(profile, material) pairs of the interior entablature. Out from the face plane, up from z 10.60."""
-    architrave = [(LEDGE_BACK, 0), *orders.architrave_profile(FRIEZE_Z), (0, FRIEZE_Z)]
-    bed = [(0, CORNICE_Z), (0, 1.36), *orders.cyma_reversa((0, 1.36), (0.05, 1.42), 6), (0.06, 1.42)]
-    ornament = [(0.06, 1.42), (0.12, 1.66)]
-    crown = [(0.12, 1.66), (MODILLION_BACK_OUT, 1.66), (MODILLION_BACK_OUT, MODILLION_SOFFIT_Z), (0.62, MODILLION_SOFFIT_Z)]
-    crown += [(0.62, 1.885), (0.66, 1.885), (0.66, 2.03), *orders.cyma_reversa((0.66, 2.03), (0.71, 2.08), 6), (0.73, 2.08)]
-    crown += [*orders.cyma_recta((0.73, 2.08), (0.885, 2.25), 8), (CORNICE_OUT, 2.25), (CORNICE_OUT, 2.30), (LEDGE_BACK, 2.30)]
-    return [(architrave, WHITE), ([(0, FRIEZE_Z), (0, CORNICE_Z)], PORPHYRY), (bed, WHITE), (ornament, ORNAMENT), (crown, WHITE)]
+    """(profile, material) pairs: out from the face plane, up from the column top. The soffit of the corona is left open."""
+    z = CORNICE_Z
+    leaf = [(0.010, z), (0.018, z + 0.020), *orders.cyma_reversa((0.018, z + 0.020), (0.085, z + 0.130), 6)]
+    band = [leaf[-1], (0.096, z + 0.130), (0.096, z + 0.151), (0.194, z + 0.151), (0.190, z + 0.328), (0.202, z + 0.328)]
+    egg = [band[-1], (0.222, z + 0.345), (0.225, z + 0.366), *orders.ovolo((0.228, z + 0.370), (0.335, z + 0.484), 5)]
+    back = [egg[-1], (0.348, z + 0.484), (0.348, z + 0.497), (MODILLION_BACK_OUT, z + 0.497), (MODILLION_BACK_OUT, MODILLION_SOFFIT_Z)]
+    crown = [(SOFFIT_OUT[1], MODILLION_SOFFIT_Z), (0.780, z + 0.784), (0.796, z + 0.787), (0.796, z + 0.809)]
+    crown += [*orders.cyma_recta((0.800, z + 0.809), (0.915, z + 0.901), 8), (CORNICE_OUT, z + 0.901), (CORNICE_OUT, z + 0.949), (LEDGE_BACK, z + 0.949)]
+    lower = [(LEDGE_BACK, 0), *architrave(), (0, FRIEZE_Z)]
+    frieze = [(0, FRIEZE_Z), (0, z), leaf[0]]
+    return [(lower, WHITE), (frieze, PORPHYRY), (leaf, LEAF_ROW), (band, WEATHERED), (egg, EGG_ROW), (back, WEATHERED), (crown, WEATHERED)]
 
 
 def main_entablature_path():
-    face_r, half = R - FACE_D, APSE_BLOCK_HALF
-    jamb_x, apse_x = D.ENTRANCE_HALF_WIDTH - FACE_D, D.APSE_HALF_WIDTH - FACE_D
-    outer_x, inner_x = D.APSE_FLANK_COLUMN_X + half, D.APSE_FLANK_COLUMN_X - half
-    front_y = D.APSE_FLANK_COLUMN_Y - half
-    step_y = math.sqrt(face_r**2 - ((inner_x + apse_x) / 2) ** 2)
-    start = math.degrees(math.asin(jamb_x / face_r))
-    clear = math.degrees(math.asin((outer_x + CORNICE_OUT) / (face_r - CORNICE_OUT))) + 0.8
-    arc = [kit.polar(face_r, a).to_2d() for a in np.linspace(start, 180 - clear, 91)]
-    right = [Vector((jamb_x, trimmed_to_drum(Vector((jamb_x, 0))).y)), *arc]
-    right += [Vector(p) for p in [
-        (outer_x, math.sqrt(face_r**2 - outer_x**2)), (outer_x, front_y), (inner_x, front_y),
-        (inner_x, step_y), (apse_x, step_y), (apse_x, D.APSE_CENTRE_R),
-    ]]
+    """From the door wall along the passage, round the rotunda and the blocks over the free columns, and round the apse."""
+    outer_x, front_y = APSE_FACE_X + 2 * APSE_BLOCK_HALF, D.APSE_FLANK_COLUMN_Y - APSE_BLOCK_HALF
+    start = math.degrees(math.asin(PASSAGE_FACE_X / FACE_R))
+    end = 180 - math.degrees(math.asin(outer_x / FACE_R))
+    bays = round(math.radians(end - start) * FACE_R / MODILLION_SPACING)
+    arc = [kit.polar(FACE_R, a).to_2d() for a in np.linspace(start, end, bays + 1)]
+    right = [Vector((PASSAGE_FACE_X, D.PASSAGE_FRONT_Y)), *arc, Vector((outer_x, front_y)), Vector((APSE_FACE_X, front_y))]
     left = [Vector((-p.x, p.y)) for p in right]
-    apse = [on_circle(apse_x, a, D.APSE_CENTRE_R) for a in np.linspace(-90, 90, 41)[1:-1]]
+    apse = [on_circle(APSE_FACE_X, a, D.APSE_CENTRE_R) for a in np.linspace(-90, 90, 49)]
     return PlanPath([*left, *apse, *reversed(right)])
 
 
 def main_entablature():
     c, path = Cladding("MainEntablature"), main_entablature_path()
     for profile, mat in main_entablature_courses():
-        c.course(profile, path, Z_CAPITAL_TOP, mat, trim=trimmed_to_drum)
+        if mat == PORPHYRY:
+            frieze_slabs(c, path, profile)
+        else:
+            c.course(profile, path, Z_CAPITAL_TOP, mat)
+    rosettes = [spot for first, last in path.runs() for spot in cornice_soffit(c, path, first, last)]
     for side in (-1, 1):
-        x0, x1 = sorted(side * (D.APSE_FLANK_COLUMN_X + k * (APSE_BLOCK_HALF - 0.05)) for k in (-1, 1))
+        x0, x1 = sorted((side * (APSE_FACE_X + 0.05), side * (APSE_FACE_X + 2 * APSE_BLOCK_HALF - 0.05)))
         y0, y1 = D.APSE_FLANK_COLUMN_Y - APSE_BLOCK_HALF + 0.05, 21.35
-        c.mb.box(x0, x1, y0, y1, Z_CAPITAL_TOP + 0.005, Z_TOP - 0.010, WHITE, skip="xXyY")
+        c.mb.box(x0, x1, y0, y1, Z_CAPITAL_TOP + 0.005, Z_TOP - 0.004, WEATHERED, skip="xXyY")
+    architrave_joints(c)
     c.mb.to_object(COLLECTION)
     modillions(path)
+    rosette, z = orders.rosette_mesh(0.105, WEATHERED), Z_CAPITAL_TOP + MODILLION_SOFFIT_Z + COFFER_STEPS[-1][1]
+    for (x, y), out in rosettes:
+        kit.place(rosette, COLLECTION, (x, y, z), math.atan2(out.y, out.x))
+
+
+def frieze_slabs(c, path, profile):
+    """Porphyry in long slabs; in the apse it is patched from short pieces."""
+    for first, last in path.runs():
+        k = first
+        while k < last:
+            in_apse = path.points[k].y > D.APSE_CENTRE_R - 0.1
+            stop = min(k + c.rng.choice((1, 1, 2) if in_apse else (2, 3, 3, 4)), last)
+            rings = [path.ring(j, profile) for j in range(k, stop + 1)]
+            points = [[(*ring[i], Z_CAPITAL_TOP + up) for ring in rings] for i, (_, up) in enumerate(profile)]
+            du, dv = c.uv_shift()
+            c.mb.grid(points, np.array(path.lengths[k : stop + 1]) + du, np.array(cumulative(profile)) + dv, PORPHYRY)
+            k = stop
+
+
+def architrave_joints(c):
+    """Open joints of the architrave blocks: thin dark lines over columns and pilasters."""
+    profile = shifted(architrave(), out=0.003)
+    for azimuth in ARCHITRAVE_JOINTS:
+        ends = [kit.polar(FACE_R, azimuth + turn).to_2d() for turn in (0.018, -0.018)]
+        c.course(profile, PlanPath(ends), Z_CAPITAL_TOP, "void_dark")
+
+
+def modillion_stations(path, first, last):
+    """Places of the modillions along a run. At outer corners they go on past the corner, up to the end of their own band."""
+
+    def margin(station):
+        if not path.is_corner(station):
+            return 0.25
+        return 0.13 - MODILLION_BACK_OUT if is_outer_corner(path, station) else CORNICE_OUT
+
+    start, end = path.lengths[first] + margin(first), path.lengths[last] - margin(last)
+    return np.linspace(start, end, max(1, round((end - start) / MODILLION_SPACING)) + 1)
 
 
 def modillions(path):
     width, height, projection = MODILLION_SIZE
-    mesh = orders.modillion_mesh(width, height, projection, WHITE)
+    mesh = orders.modillion_mesh(width, height, projection, WEATHERED)
     z = Z_CAPITAL_TOP + MODILLION_SOFFIT_Z - height
     for first, last in path.runs():
-        margins = [0.14 if path.turn(k) > 0 else 0.72 for k in (first, last)]
-        start, end = path.lengths[first] + margins[0], path.lengths[last] - margins[1]
-        if path.lengths[last] - path.lengths[first] < 0.5:
-            continue
-        for distance in np.linspace(start, end, max(1, round((end - start) / MODILLION_SPACING)) + 1):
+        for distance in modillion_stations(path, first, last):
             point, out = path.along(first, last, distance)
             x, y = point + out * MODILLION_BACK_OUT
             kit.place(mesh, COLLECTION, (x, y, z), math.atan2(out.y, out.x) + math.pi / 2)
 
 
-def semidome(c):
-    r, columns, rows = D.APSE_R, 72, 32
-    centre = Vector((0, D.APSE_CENTRE_R, Z_TOP))
-    middle, up = Vector((0, 1, 1)).normalized(), Vector((0, -1, 1)).normalized()
-    points, us, vs = [], [], []
-    for elevation in np.linspace(0, math.pi / 2, rows + 1):
-        row = []
-        for a in np.linspace(-math.pi / 2, math.pi / 2, columns + 1):
-            level = math.cos(elevation) if elevation < math.pi / 2 - 1e-9 else 0.0
-            row.append(Vector((level * math.sin(a), level * math.cos(a), math.sin(elevation))))
-        flat_uv = [equidistant(d, middle, up, r) for d in row]
-        points.append([centre + d * r for d in row])
-        us.append([u for u, _ in flat_uv])
-        vs.append([v for _, v in flat_uv])
-    c.mb.grid(points, np.array(us), np.array(vs), MOSAIC)
+def outer_corner_point(path, station, out_before, out_after):
+    """Point at given distances in front of the two runs that meet at a corner."""
+    p, q = (right_of(edge) for edge in path.around(station))
+    det = p.x * q.y - p.y * q.x
+    return path.points[station] + Vector((out_before * q.y - out_after * p.y, p.x * out_after - q.x * out_before)) / det
+
+
+def is_outer_corner(path, station):
+    return path.is_corner(station) and path.turn(station) > 0
+
+
+def cornice_soffit(c, path, first, last):
+    """Soffit of the corona with a sunk coffer between every two modillions. Returns the places of the rosettes."""
+    z, (low, high) = Z_CAPITAL_TOP + MODILLION_SOFFIT_Z, SOFFIT_OUT
+    stations = modillion_stations(path, first, last)
+
+    def at(distance, out, rise=0.0):
+        return (*path.run_point(first, last, distance, out), z + rise)
+
+    def end_point(station, out):
+        if not is_outer_corner(path, station):
+            return (*path.ring(station, [(out, 0)])[0], z)
+        return (*outer_corner_point(path, station, *((low, out) if station == first else (out, low))), z)
+
+    for end, distance in ((first, stations[0]), (last, stations[-1])):
+        quad = [end_point(end, low), at(distance, low), at(distance, high), end_point(end, high)]
+        c.mb.polygon(quad, WEATHERED, flip=end == last)
+    joints = path.lengths[first : last + 1]
+    spots = [soffit_bay(c, at, d0, d1, joints) for d0, d1 in zip(stations, stations[1:])]
+    if is_outer_corner(path, last):
+
+        def corner(out_after, out_before, rise=0.0):
+            return (*outer_corner_point(path, last, out_before, out_after), z + rise)
+
+        spots.append(soffit_bay(c, corner, low, high, ()))
+    return spots
+
+
+def soffit_bay(c, at, d0, d1, joints):
+    """One bay of the soffit, seen from below. at(distance, out, rise) places its points."""
+    (low, high), (c_low, c_high), middle = SOFFIT_OUT, SOFFIT_COFFER, (d0 + d1) / 2
+    centre_out = (c_low + c_high) / 2
+    p, q = Vector(at(middle - 0.1, centre_out)), Vector(at(middle + 0.1, centre_out))
+    stretch = (q - p).length / 0.2
+    a, b = (middle + sign * (c_high - c_low) / 2 / stretch for sign in (-1, 1))
+    breaks = sorted({d0, a, b, d1, *(joint for joint in joints if d0 + 1e-6 < joint < d1 - 1e-6)})
+    du, dv = c.uv_shift()
+    for o0, o1 in ((low, c_low), (c_low, c_high), (c_high, high)):
+        for u0, u1 in zip(breaks, breaks[1:]):
+            if o0 == c_low and a - 1e-9 <= u0 and u1 <= b + 1e-9:
+                continue
+            corners = [(u0, o0), (u1, o0), (u1, o1), (u0, o1)]
+            c.mb.face([at(*corner) for corner in corners], [(u + du, o + dv) for u, o in corners], WEATHERED)
+    bends, rings = [u for u in breaks if a < u < b], []
+    for shrink, rise in COFFER_STEPS:
+        s, o0, o1 = shrink / stretch, c_low + shrink, c_high - shrink
+        us = [a + s, *bends, b - s]
+        ring = [at(u, o0, rise) for u in us] + [at(u, o1, rise) for u in reversed(us)]
+        rings.append(ring + ring[:1])
+    c.mb.grid(rings, np.array(cumulative(rings[0])) + du, np.array(cumulative(COFFER_STEPS)) + dv, WEATHERED)
+    c.mb.polygon(rings[-1][:-1], WEATHERED)
+    return Vector(at(middle, centre_out)).to_2d(), right_of((q - p).to_2d().normalized())
 
 
 def equidistant(direction, middle, up, r):
@@ -649,67 +611,107 @@ def equidistant(direction, middle, up, r):
     return aside.x, aside.y
 
 
+def semidome_elevations():
+    """Rows of the semidome from the cornice to the crown; the second one closes the red line."""
+    return [0.0, *np.linspace(RED_LINE / SEMIDOME_R, math.pi / 2, 33)]
+
+
+def semidome_point(azimuth, elevation):
+    level = math.cos(elevation) if elevation < math.pi / 2 - 1e-9 else 0.0
+    return Vector((SEMIDOME_R * level * math.sin(azimuth), SEMIDOME_Y + SEMIDOME_DEPTH * level * math.cos(azimuth), Z_TOP + SEMIDOME_R * math.sin(elevation)))
+
+
+def semidome(c):
+    """Quarter of an ellipsoid with the mosaic of Clement XI; a red line runs along the cornice."""
+    axis, middle, up = Vector((0, D.APSE_CENTRE_R, Z_TOP)), Vector(semidome_mosaic.MIDDLE), Vector(semidome_mosaic.UP)
+    half, aspect = semidome_mosaic.WIDTH / 2, semidome_mosaic.WIDTH / semidome_mosaic.HEIGHT
+    elevations = semidome_elevations()
+    azimuths = np.linspace(-math.pi / 2, math.pi / 2, 73)
+    points, us, vs = [], [], []
+    for elevation in elevations[1:]:
+        row = [semidome_point(a, elevation) for a in azimuths]
+        plane = [equidistant((p - axis).normalized(), middle, up, semidome_mosaic.RADIUS) for p in row]
+        points.append(row)
+        us.append([half + u for u, _ in plane])
+        vs.append([half + v * aspect for _, v in plane])
+    c.mb.grid(points, np.array(us), np.array(vs), MOSAIC)
+    line = [[semidome_point(a, e) for a in azimuths] for e in elevations[:2]]
+    c.mb.grid(line, azimuths * SEMIDOME_R, [0, RED_LINE], PORPHYRY)
+    ledge = [(*on_circle(APSE_FACE_X + 0.10, math.degrees(a), D.APSE_CENTRE_R), Z_TOP - 0.004) for a in azimuths]
+    c.mb.grid([ledge, line[0]], azimuths * SEMIDOME_R, [0, 0.4], WEATHERED)
+    for side in (-1, 1):
+        x, front_y = ledge[-1][0], opening_corner(APSE_FACE_X).y
+        plan = [(x, front_y), (D.APSE_HALF_WIDTH + 0.02, front_y), (SEMIDOME_R + 0.01, SEMIDOME_Y), (x, D.APSE_CENTRE_R)]
+        c.mb.polygon([(side * px, py, Z_TOP - 0.002) for px, py in plan], WEATHERED, flip=side < 0)
+
+
 def apse_barrel(c):
-    r, angles = D.APSE_R, np.linspace(math.pi, 0, 73)
-    ring = [(r * math.cos(a), Z_TOP + r * math.sin(a)) for a in angles]
-    back = [(x, D.APSE_CENTRE_R, z) for x, z in ring]
-    front = [(x, math.sqrt(R * R - x * x), z) for x, z in ring]
-    vs = np.array([[0.0] * len(ring), [b[1] - f[1] for b, f in zip(back, front)]])
-    c.mb.grid([back, front], (math.pi - angles) * r, vs, WHITE)
+    """Soffit of the arch between the attic wall and the semidome: slabs of giallo and a red line along the mosaic."""
+    rising, wide = np.array(semidome_elevations()), D.APSE_HALF_WIDTH
+    angles = np.concatenate([math.pi - rising, rising[-2::-1]])
+    front = [Vector((wide * math.cos(a), math.sqrt(R * R - (wide * math.cos(a)) ** 2), Z_TOP + wide * math.sin(a))) for a in angles]
+    back = [Vector((SEMIDOME_R * math.cos(a), SEMIDOME_Y, Z_TOP + SEMIDOME_R * math.sin(a))) for a in angles]
+    line = [p - Vector((0, RED_LINE, 0)) for p in back]
+    along = (math.pi - angles) * SEMIDOME_R
+    c.mb.grid([back, line], along, [0, RED_LINE], PORPHYRY)
+    for k in range(0, len(angles) - 1, 6):
+        part = slice(k, k + 7)
+        du, dv = c.uv_shift()
+        depths = np.array([[0.0] * len(line[part]), [p.y - q.y for p, q in zip(line[part], front[part])]])
+        c.mb.grid([line[part], front[part]], along[part] + du, depths + dv, GIALLO)
 
 
 def apse_walls(c):
-    r, centre_y = D.APSE_R, D.APSE_CENTRE_R
-    wall, front_y = concave(r, centre_y, 0.3), math.sqrt(R * R - r * r)
-    quarter = math.pi / 2 * r
-    limit = math.acos((front_y + APSE_PILASTER_ZONE - centre_y) / r) * r
-    c.mb.wall(wall.at(0), -limit, limit, 0, Z_TOP, GREEN, dx=wall.step)
-    inner_s = 2.55
-    for side in (-1, 1):
-        a, b = sorted((side * limit, side * quarter))
-        c.mb.wall(wall.at(0), a, b, 0, Z_TOP, GIALLO, dx=wall.step)
-        origin_y, direction = (front_y, 1) if side < 0 else (centre_y, -1)
-        jamb = flat((side * r, origin_y, 0), (0, direction, 0))
-        c.mb.wall(jamb.at(0), 0, centre_y - front_y, 0, Z_TOP, GIALLO, dx=10)
-        s0, s1 = sorted((side * (inner_s - 0.46), side * (inner_s + 0.46)))
-        c.slab(wall, (s0, s1, 0, Z_CAPITAL_TOP), GIALLO)
-    for s0, s1 in [(-limit, -inner_s - 0.46), (-inner_s + 0.46, inner_s - 0.46), (inner_s + 0.46, limit)]:
+    wall = concave(D.APSE_R, D.APSE_CENTRE_R, 0.3)
+    start_y = opening_corner(APSE_FACE_X).y + PILASTER_W - PILASTER_OVERLAP
+    limit = math.acos((start_y - D.APSE_CENTRE_R) / D.APSE_R) * D.APSE_R
+    c.wall(wall, -limit, limit, DADO_BASE[0], Z_CAPITAL_TOP + 0.02, GREEN)
+    s, half = APSE_PILASTER_S, APSE_PILASTER_W / 2 - PILASTER_OVERLAP
+    for s0, s1 in ((-limit, -s - half), (-s + half, s - half), (s + half, limit)):
         apse_bay(c, wall, s0, s1)
-    pilaster = orders.pilaster_mesh(D.INNER_COLUMN_H, APSE_PILASTER_W, APSE_PILASTER_D, GIALLO, WHITE)
+    pilaster = orders.pilaster_mesh(D.INNER_COLUMN_H, APSE_PILASTER_W, PILASTER_D, PAVONAZZETTO_SHAFT, WEATHERED, PILASTER_FLUTES, LARGE)
     for side in (-1, 1):
-        plan = wall.point(side * inner_s, 0, 0).to_2d()
-        put(pilaster, D.APSE_AZIMUTH, plan, front=Vector((0, centre_y)) - plan)
-        put(pilaster, D.APSE_AZIMUTH, (side * r, front_y + APSE_PILASTER_ZONE / 2), front=(-side, 0))
+        plan = wall.point(side * s, 0, -0.02).to_2d()
+        put(pilaster, D.APSE_AZIMUTH, plan, front=Vector((0, D.APSE_CENTRE_R)) - plan)
 
 
 def apse_bay(c, wall, s0, s1):
+    """One tall surface of patched upright slabs, honey, peach and lilac-grey, between green strips."""
     dado(c, wall, s0, s1)
-    c.panel(wall, (s0, s1, 1.22, 3.20), GIALLO, PAVONAZZETTO, 0.20)
-    c.panel(wall, (s0, s1, 3.22, 9.03), GIALLO, PAVONAZZETTO, 0.20)
-    c.course(string_profile(), PlanPath(wall.path(s0, s1)), Z_STRING_HIGH[0], WHITE, cap=True)
-    capital_register(c, wall, s0, s1)
+    a, b, top = s0 + 0.17, s1 - 0.17, Z_STRING[0] - 0.06
+    patched_field(c, wall, (a, b, Z_GROUND, top), 0.46, 1.4, APSE_STONES)
+    string_moulding(c, PlanPath(wall.path(s0, s1)))
+    for left, right in divisions(s0, s1, max(1, round((s1 - s0) / 1.2))):
+        c.tile(wall, (left, right, 9.40, 10.39), GIALLO)
 
 
-def moulded_block(c, x0, x1, y0, y1, z0, z1, base=(0.16, 0.05), cap=(0.13, 0.07), field=PAVONAZZETTO, back=False):
-    """Block with base and cap mouldings and a framed panel on each visible side."""
-    corners = [(x0, y1), (x0, y0), (x1, y0), (x1, y1)]
-    path = PlanPath(corners, closed=back)
-    c.course([(0, 0)] + orders.base_moulding_profile(*base), path, z0, WHITE)
-    c.course(cap_profile(*cap), path, z1 - cap[0], WHITE)
-    c.mb.box(x0, x1, y0, y1, z0, z1, WHITE, skip="zY" if not back else "z")
-    sides = [((x0, y1), (x0, y0)), ((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (x0, y1))]
-    for (ax, ay), (bx, by) in sides if back else sides[:3]:
-        length = math.dist((ax, ay), (bx, by))
-        face = flat((ax, ay, 0), (bx - ax, by - ay, 0))
-        c.panel(face, (0.05, length - 0.05, z0 + base[0] + 0.03, z1 - cap[0] - 0.03), field, WHITE, 0.07)
+def free_columns():
+    for side in (-1, 1):
+        for mesh in large_column(PAVONAZZETTO_SHAFT, beaded=True):
+            kit.place(mesh, COLLECTION, (side * D.APSE_FLANK_COLUMN_X, D.APSE_FLANK_COLUMN_Y, 0))
 
 
-def apse_altar(c):
-    for rise, x, y0, y1 in [(0, 2.20, 22.35, 25.10), (1, 1.85, 22.70, 24.90)]:
-        c.mb.box(-x, x, y0, y1, 0.17 * rise, 0.17 * (rise + 1), WHITE, skip="z")
-    moulded_block(c, -1.15, 1.15, 23.50, 24.25, 0.34, 1.32, base=(0.14, 0.05), field=PORPHYRY, back=True)
-    c.course(cap_profile(0.12, 0.10), PlanPath([(-1.25, 24.32), (-1.25, 23.42), (1.25, 23.42), (1.25, 24.32)], closed=True), 1.32, WHITE)
-    c.mb.box(-1.25, 1.25, 23.42, 24.32, 1.32, 1.44, WHITE, skip="xXyY")
+def albani_emblem():
+    """Emblem of Clement XI Albani: three mounts on a plinth and a bronze star on a rod."""
+    c, r = Cladding("ApseAlbaniEmblem"), 0.165
+    c.mb.box(-0.425, 0.425, -0.275, 0.275, 0, 0.35, WEATHERED, skip="z")
+    for x, z0, height in ((-0.172, 0.35, 0.42), (0.172, 0.35, 0.42), (0.0, 0.62, 0.72)):
+        dome = [(r * math.cos(t), z0 + height + r * math.sin(t)) for t in np.linspace(0, math.pi / 2, 8)]
+        c.mb.lathe([(r, z0), *dome], WHITE, segments=28, centre=(x, 0))
+    c.mb.lathe([(0.010, 1.45), (0.010, 2.45)], BRONZE, segments=8)
+    star(c, Vector((0, 0, 2.50)), 0.29)
+    return c.mb.to_mesh()
+
+
+def star(c, centre, reach):
+    axes = [Vector(a) for a in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))]
+    corners = [Vector((x, y, z)).normalized() for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)]
+    for axis in axes + corners:
+        side = axis.orthogonal().normalized()
+        other = axis.cross(side)
+        foot = [centre + axis * 0.03 + (side * math.cos(t) + other * math.sin(t)) * 0.045 for t in np.linspace(0, 1.5 * math.pi, 4)]
+        for p, q in zip(foot, foot[1:] + foot[:1]):
+            c.mb.face([p, q, centre + axis * reach], [(0, 0), (0.06, 0), (0.03, reach)], BRONZE)
 
 
 def apse():
@@ -717,124 +719,18 @@ def apse():
     apse_walls(c)
     semidome(c)
     apse_barrel(c)
-    apse_altar(c)
     c.mb.to_object(COLLECTION)
-    column = orders.column_mesh(D.INNER_COLUMN_H, D.INNER_COLUMN_D, GIALLO, WHITE, flutes=24)
+    free_columns()
+    emblem = albani_emblem()
     for side in (-1, 1):
-        kit.place(column, COLLECTION, (side * D.APSE_FLANK_COLUMN_X, D.APSE_FLANK_COLUMN_Y, 0))
-
-
-class Pediment:
-    """Upper outline of an aedicule: height of a line raised by u above the tympanum edge, at distance x."""
-
-    def __init__(self, segmental):
-        self.segmental = segmental
-        self.reach = AEDICULE_HALF + AEDICULE_CORNICE_OUT
-        self.base_z = Z_PEDIMENT - 0.42 * RAKING_H
-        self.slope = PEDIMENT_RISE / self.reach
-        self.radius = (self.reach**2 + PEDIMENT_RISE**2) / (2 * PEDIMENT_RISE)
-
-    def height(self, x, u):
-        if self.segmental:
-            centre_z = self.base_z + PEDIMENT_RISE - self.radius
-            return centre_z + math.sqrt((self.radius + u) ** 2 - x * x)
-        return self.base_z + (self.reach - abs(x)) * self.slope + u * math.hypot(1, self.slope)
-
-    def stations(self, reach, u):
-        if not self.segmental:
-            return [-reach, 0.0, reach]
-        end = math.asin(reach / (self.radius + u))
-        return [(self.radius + u) * math.sin(t) for t in np.linspace(-end, end, 25)]
-
-
-def raking_cornice(c, pediment):
-    profile = orders.cornice_profile(RAKING_H, AEDICULE_CORNICE_OUT)[:-1]
-    points, us = [], []
-    for out, up in profile:
-        reach, y = AEDICULE_HALF + out, -AEDICULE_DEPTH - out
-        front = [(x, y, pediment.height(x, up)) for x in pediment.stations(reach, up)]
-        row = [(-reach, 0, front[0][2]), *front, (reach, 0, front[-1][2])]
-        points.append(row)
-        along = np.array(cumulative(row))
-        us.append(along - along[-1] / 2)
-    c.mb.grid(points, np.array(us), cumulative(profile), WHITE)
-    edge = points[-1][1:-1]
-    roof = [edge, [(x, 0, z) for x, _, z in edge]]
-    c.mb.grid(roof, us[-1][1:-1], [0, -edge[0][1]], WHITE)
-
-
-def tympanum(c, pediment):
-    top = [(x, pediment.height(x, 0)) for x in reversed(pediment.stations(AEDICULE_HALF, 0))]
-    outline = [(-AEDICULE_HALF, Z_PEDIMENT), (AEDICULE_HALF, Z_PEDIMENT), *top]
-    c.mb.polygon([(x, -AEDICULE_DEPTH, z) for x, z in outline], WHITE)
-    c.mb.box(-AEDICULE_HALF, AEDICULE_HALF, -AEDICULE_DEPTH, 0, Z_PEDIMENT, top[0][1], WHITE, skip="yYzZ")
-
-
-def aedicule_entablature(c, frieze):
-    w, p = AEDICULE_HALF, AEDICULE_DEPTH
-    path = PlanPath([(-w, 0), (-w, -p), (w, -p), (w, 0)])
-    architrave_h, frieze_h, cornice_h = AEDICULE_COURSES
-    z = Z_AEDICULE_ARCHITRAVE
-    c.course([*orders.architrave_profile(architrave_h), (0, architrave_h)], path, z, WHITE)
-    c.course([(0, 0), (0, frieze_h)], path, z + architrave_h, frieze)
-    for profile, mat in ornamented_cornice(cornice_h, AEDICULE_CORNICE_OUT):
-        c.course(profile, path, z + architrave_h + frieze_h, mat)
-    c.mb.polygon([(-w, 0, z), (w, 0, z), (w, -p, z), (-w, -p, z)], WHITE, x_dir=(1, 0, 0))
-    c.panel(ceiling((0, -0.60, z)), (-0.88, 0.88, -0.38, 0.38), GIALLO, WHITE, 0.10)
-
-
-def aedicule_podium(c):
-    for side in (-1, 1):
-        x = side * AEDICULE_COLUMN_X
-        moulded_block(c, x - 0.42, x + 0.42, -1.27, 0.0, 0, Z_PODIUM, base=(0.22, 0.05), cap=(0.15, 0.05))
-    front = flat((0, -0.62, 0), (1, 0, 0))
-    c.mb.box(-0.90, 0.90, -0.62, 0, 0, Z_PODIUM, WHITE, skip="xXYz")
-    c.panel(front, (-0.85, 0.85, 0.36, 1.18), PAVONAZZETTO, WHITE, 0.07)
-    for rise, y in enumerate((-1.62, -1.32)):
-        c.mb.box(-0.92, 0.92, y, -0.62, 0.17 * rise, 0.17 * (rise + 1), WHITE, skip="Yz")
-    moulded_block(c, -0.62, 0.62, -1.02, -0.62, 0.34, 1.10, base=(0.12, 0.04), cap=(0.10, 0.04), field=PORPHYRY)
-    c.course(cap_profile(0.12, 0.06), PlanPath([(-0.72, -0.62), (-0.72, -1.10), (0.72, -1.10), (0.72, -0.62)]), 1.10, WHITE)
-    c.mb.box(-0.72, 0.72, -1.10, -0.62, 1.10, 1.22, WHITE, skip="xXyY")
-
-
-def aedicule_wall(c):
-    plate = flat((0, AEDICULE_PLATE_Y, 0), (1, 0, 0))
-    w, top = AEDICULE_HALF, Z_AEDICULE_ARCHITRAVE
-    c.mb.wall(plate.at(0), -w, w, Z_PODIUM, top, GIALLO, holes=[niche_hole(0, 0.74, 1.50, 5.34)], dx=10)
-    c.mb.box(-w, w, AEDICULE_PLATE_Y, 0, Z_PODIUM, top, GIALLO, skip="yYzZ")
-    c.niche(plate, 0, 0.74, 1.50, 5.34, 0.60)
-    c.panel(plate, (-0.92, 0.92, 5.58, 6.20), PORPHYRY, PAVONAZZETTO, 0.09)
-
-
-def aedicule_template(segmental):
-    c = Cladding("AediculeSegmental" if segmental else "AediculeTriangular")
-    pediment = Pediment(segmental)
-    aedicule_podium(c)
-    aedicule_wall(c)
-    aedicule_entablature(c, PORPHYRY if segmental else GREEN)
-    raking_cornice(c, pediment)
-    tympanum(c, pediment)
-    return c.mb.to_mesh()
-
-
-def aedicules():
-    respond = orders.pilaster_mesh(AEDICULE_COLUMN_H, 0.44, 0.07, PAVONAZZETTO, WHITE)
-    for segmental, azimuths in [(False, D.AEDICULE_TRIANGULAR_AZIMUTHS), (True, D.AEDICULE_SEGMENTAL_AZIMUTHS)]:
-        template = aedicule_template(segmental)
-        for azimuth in azimuths:
-            shaft = AEDICULE_SHAFTS[azimuth]
-            column = orders.column_mesh(AEDICULE_COLUMN_H, AEDICULE_COLUMN_D, shaft, WHITE, flutes=24 if shaft == GIALLO else 0)
-            put(template, azimuth, (0, R))
-            for side in (-1, 1):
-                x = side * AEDICULE_COLUMN_X
-                put(column, azimuth, (x, R + AEDICULE_COLUMN_Y), Z_PODIUM)
-                put(respond, azimuth, (x, R + AEDICULE_PLATE_Y), Z_PODIUM)
+        put(emblem, D.APSE_AZIMUTH, (side * D.APSE_FLANK_COLUMN_X, D.APSE_FLANK_COLUMN_Y - 0.05), Z_TOP)
 
 
 def build():
-    piers()
-    trapezoid_exedra()
-    semicircle_exedra()
-    apse()
+    for azimuth in AEDICULE_AZIMUTHS:
+        pier(azimuth)
+    corner_pilasters()
     aedicules()
+    apse()
+    interior_exedrae.build()
     main_entablature()

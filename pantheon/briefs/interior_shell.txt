@@ -1,0 +1,20 @@
+SHELL CORRECTION. Root: F:\workspace\seanmars\scenes\pantheon. Read briefs\common.txt for conventions (its paths, "t142" and the hc commands are out of date: report to the lead in your final message instead).
+Every correction is specified in ref\interior\shell.json with measured numbers, sources and photographs (ref\interior\shell_*.jpg). Read the full entries for your part, look at the photographs with the Read tool, and make the model match the photographs. Photographs win over the text.
+
+BLENDER   F:\workspace\seanmars\scenes\.tools\blender\blender-5.2.6-windows-x64\blender.exe   (a build of one part takes seconds, renders queue on the shared GPU lock)
+  blender -b --factory-startup -P scripts/build.py -- --parts <part> --views <v1,v2> --prefix <part> 2>&1 | grep -E 'PART|RENDERED|Error|error|File|line'
+
+HEIGHTS. scripts\dims.py has already been changed to the survey frame: column top 10.54, main cornice top and arch springing 13.05, dome springing 21.89, wall radius 21.785, floor grid 3.822 / 2.942, aedicule and niche sizes, coffer rows (COFFER_ROWS_WIDTH_RATIO is per row).
+  So the numbers of shell.json apply directly, without conversion. Do not edit dims.py; ask the lead with SendMessage to "main" if a shared number blocks you. The floor stays flat at z = 0.
+WHO OWNS WHAT
+  lower    interior_lower.py and additions to orders.py (9-flute pilasters, thin plinths, cable height, beaded fillets; keep the defaults for the exterior): everything from z 0 to 13.05, the exedrae with their upper chambers behind the entablature, the apse with its semidome, Albani emblems, oval bust niches.
+  upper    interior_upper.py: attic, restored section, archivolts, window openings (225 and 270 open into the chambers that "lower" builds at r = 22.85), dome, coffers, hatch, oculus.
+  floor    floor.py, and in block.py only the entrance passage, its vault, its front to the rotunda and the inside of the door.
+  A seam that moves belongs to both neighbours: tell the other agent with SendMessage, or write it to .tools\work\shell\seams.txt under the repository root.
+MATERIALS. New stones are registered in textures\interior.json (kit reads it): marble_africano, marble_bardiglio, marble_rosso, marble_portasanta, marble_cipollino, marble_black, stucco_white and others. Another agent is adding right now: attic_scagliola (pale pinkish ground of Posi's attic with purple-brown veins),
+  marble_pavonazzetto_shaft (ivory, thin grey-violet veins, for the shafts of the large order and pilasters), granite_centre (warm grey-pink speckled granite of the centre disc), a lighter dome_concrete, a corrected mosaic_apse. If a name is not in the registry yet, build with it once it appears; do not wait idle.
+ALTARS, TOMBS, STATUES, PAINTINGS, PEWS come from other agents in separate files. Your part must read well without them, because the tour also shows the building about AD 126 with these furnishings hidden: niches are finished surfaces. Delete the placeholder altars (apse_altar, altar blocks and steps in the aedicules).
+BUDGET   lower 450k, upper 150k, floor 80k unique triangles besides shared order meshes. "problems" of build.py must be empty.
+WORK STYLE   At least four visual rounds: render the same viewpoint as a reference photograph, view both, fix differences in proportion, colour and order of elements. Use --cam/--look/--lens for close views. Check seams with the neighbouring parts (--parts interior_lower,interior_upper,floor,block). No gaps, no z-fighting, no geometry through a neighbour.
+  Code style of the existing files: short functions, clear names, no comments that explain what code does, no dead code. No markdown files, no commit. Scratch files in .tools\work\shell\<part>\ only.
+FINAL MESSAGE (short): corrections done, corrections not done and why, triangles, best preview files, seams to watch.

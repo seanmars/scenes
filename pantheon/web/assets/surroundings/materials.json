@@ -1,0 +1,37 @@
+{
+  "painted_wood": {
+    "size_m": 1.0,
+    "metallic": 0.0,
+    "note": "Painted wood, neutral. COLOR_0 carries the paint colour."
+  },
+  "water": {
+    "size_m": 1.2,
+    "metallic": 0.0,
+    "note": "Fountain and river. Flat surfaces, normal +Z in Blender."
+  },
+  "lamp_glow": {
+    "size_m": 0.5,
+    "metallic": 0.0,
+    "note": "Lantern glass, emissive at night. Positions in piazza.json lamps."
+  },
+  "foliage": {
+    "size_m": 1.0,
+    "metallic": 0.0,
+    "note": "Leaves, neutral mid green. COLOR_0 tints. Leaves are single quads: render double-sided."
+  },
+  "canvas_cream": {
+    "size_m": 0.5,
+    "metallic": 0.0,
+    "note": "Umbrellas and table cloths. Both sides are modelled: render front side only."
+  },
+  "iron_black": {
+    "size_m": 0.8,
+    "metallic": 0.0,
+    "note": "Painted metal, neutral grey. COLOR_0 makes it black, green or bronze."
+  },
+  "grass": {
+    "size_m": 3.0,
+    "metallic": 0.0,
+    "note": "Meadow from above. COLOR_0 tints lawn, straw and woods."
+  }
+}

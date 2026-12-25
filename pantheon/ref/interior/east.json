@@ -1,0 +1,2585 @@
+[
+ {
+  "id": "raphael_aedicule_structure",
+  "azimuth": 247.5,
+  "kind": "structure",
+  "name": {
+   "it": "Edicola della tomba di Raffaello: architettura e marmi",
+   "en": "Aedicule of the tomb of Raphael: architecture and marbles",
+   "zh": "拉斐爾墓神龕:建築與大理石飾面"
+  },
+  "author": "Roman, 2nd century; altar front by Antonio Muñoz (with Domenico Gnoli) and Alberto Terenzio",
+  "date": "c. 118-128; 1911; 1933",
+  "materials": [
+   "porfido rosso",
+   "rosso antico",
+   "giallo antico",
+   "pavonazzetto",
+   "verde antico breccia",
+   "grey bigio marble",
+   "white marble"
+  ],
+  "shape": "Left and right are always as seen by a viewer who faces the wall. MODEL FIXES: the two free columns are red PORPHYRY (the model has granite); the podium is about 1.73 m high (model 1.25 m). Bottom to top: plain white-grey plinth 0-0.38 m; white ogee and torus moulding 0.38-0.56; altar front of white pavonazzetto breccia with large purple veins, 0.56-1.60, cut by the lit window (see raphael_altar_window); white moulded cornice, top at 1.73, that continues left and right as the cornice of the wall dado. On it, two dark green breccia blocks 0.25 m high under the columns and between them a low stepped base of green breccia with pavonazzetto fillets and a giallo antico ledge at 2.02. Unfluted red porphyry shafts, white attic bases, white Corinthian capitals; behind each a flat unfluted pilaster of rosso antico with its own white capital. Niche frame: broad moulded architrave of giallo antico (three fasciae and an outer ogee) with mitred corners, on the right side veined with violet; between frame and pilasters a strip of verde antico breccia. The niche is a deep rectangular box, not a semicircle: back wall, slightly splayed side walls and flat ceiling are of dark grey bigio marble with visible block joints; it looks nearly black at the top and blue-grey at the foot. Above: white architrave of three fasciae, plain dark (black-green) frieze, white cornice with egg-and-dart, SEGMENTAL pediment with dark tympanum. The soffit between columns and wall is lit warm yellow from hidden lamps.",
+  "size_m": {
+   "w": 4.05,
+   "h": 8.1,
+   "d": 1.45
+  },
+  "position": "Podium front about 1.15 m in front of the wall line; column axes 1.58 m left and right of the centre, 0.85 m in front of the wall; shaft diameter 0.48; column foot (base) 2.02, shaft top 5.68, capital top 6.20; frieze 6.50-6.80; horizontal cornice top 7.10; crown of the segmental pediment 8.08. Niche frame outside 2.28 m wide, 2.02-5.68; opening 1.71 m wide, 2.02-5.37.",
+  "size_basis": "measured from photo by a camera fit against the side-wall courses; checked with the rope post, which comes out 1.00 m high; error about 6 %",
+  "images": [
+   "east_raphael_aedicule_1.jpg",
+   "east_raphael_aedicule_2.jpg",
+   "east_raphael_aedicule_3.jpg",
+   "east_raphael_madonna_5.jpg",
+   "east_context_1.jpg"
+  ],
+  "sources": [
+   "https://de.wikipedia.org/wiki/Grabmal_Raffaels",
+   "https://rivisteopen.unimc.it/index.php/cap-cult/article/view/2000",
+   "https://iris.uniroma1.it/handle/11573/1659804",
+   "https://commons.wikimedia.org/wiki/File:Rome_Pantheon_2020_P07_Raphael%27s_grave.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "raphael_madonna_del_sasso",
+  "azimuth": 247.5,
+  "kind": "statue",
+  "name": {
+   "it": "Madonna del Sasso",
+   "en": "Madonna of the Rock (Madonna del Sasso)",
+   "zh": "巨石聖母像"
+  },
+  "author": "Lorenzo Lotti called Lorenzetto (with Raffaello da Montelupo), commissioned by Raphael",
+  "date": "c. 1520-1524",
+  "materials": [
+   "white marble, warm cream patina"
+  ],
+  "shape": "Standing Virgin with the Child, larger than life. Weight on her right leg (viewer left); her left foot (viewer right) stands on a rough boulder about 0.25 m high at the lower right corner, so the left knee pushes forward under the cloth. Head turned three-quarters to the viewer right and slightly down to the Child; classical oval face, wavy hair parted in the middle, a small veil on the crown that falls over the right shoulder. She wears a thin high-belted tunic with many fine vertical folds and tight sleeves, and a heavy mantle that is rolled round the hips from lower left to upper right, held under the Child, and falls in long curved folds over the right leg and in a zigzag hem on the viewer right. Both hands hold the Child: her right hand across his chest, her left hand under his seat. The naked Child stands almost upright on her left arm, on the viewer right, about 0.75 m tall, his face level with her neck, looks at her and puts an arm to her breast; his right leg hangs, his left leg is bent. The statue is thin in depth, with an uncut low base slab. Silhouette: one tall narrow spindle, width to height about 1 : 2.8.",
+  "size_m": {
+   "w": 0.95,
+   "h": 2.75,
+   "d": 0.7
+  },
+  "position": "Stands on the ledge of the niche at 2.02 m, axis about 0.05 m left of the centre, about 0.35 m behind the frame. Head top at 4.8 m; Child head at 4.55 m.",
+  "size_basis": "measured from photo by a camera fit against the side-wall courses; checked with the rope post, which comes out 1.00 m high; error about 6 %",
+  "images": [
+   "east_raphael_madonna_1.jpg",
+   "east_raphael_madonna_4.jpg",
+   "east_raphael_madonna_3.jpg",
+   "east_raphael_madonna_2.jpg",
+   "east_raphael_madonna_5.jpg"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+   "https://de.wikipedia.org/wiki/Grabmal_Raffaels",
+   "https://commons.wikimedia.org/wiki/Category:Madonna_del_Sasso_in_the_Pantheon_(Rome)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "raphael_altar_window",
+  "azimuth": 247.5,
+  "kind": "altar",
+  "name": {
+   "it": "Fronte dell'altare con finestra sul sepolcro",
+   "en": "Altar front with the window to the tomb chamber",
+   "zh": "祭臺正面與墓室玻璃窗"
+  },
+  "author": "Antonio Muñoz; Alberto Terenzio",
+  "date": "1911; 1933",
+  "materials": [
+   "pavonazzetto",
+   "grey-veined white marble",
+   "glass"
+  ],
+  "shape": "There is no free altar table: the podium itself is the altar. In its front is a rectangular opening closed by one flat pane of clear glass. The opening has a deep splayed frame of pavonazzetto breccia (sill slopes to the front, jambs and lintel are cut at 45 degrees). Behind the glass: a wall of white marble with thin blue-grey horizontal veins, book-matched on a central joint, pierced by a low SEGMENTAL arch (chord about 1.75 m, rise about 0.55 m) with a rounded white archivolt and two engraved concentric lines. Behind the arch is a dark, rough, barrel-shaped chamber of brown tufa and brick. A strong warm lamp hidden behind the sill lights the sarcophagus; the light is yellow-orange and burns out in the centre.",
+  "size_m": {
+   "w": 2.2,
+   "h": 0.92,
+   "d": 0.9
+  },
+  "position": "Opening from 0.56 to 1.48 m above the floor, centred. Chamber floor just below the sill.",
+  "size_basis": "measured from photo by a camera fit against the side-wall courses; checked with the rope post, which comes out 1.00 m high; error about 6 %",
+  "images": [
+   "east_raphael_sarcophagus_1.jpg",
+   "east_raphael_aedicule_2.jpg",
+   "east_raphael_panel_and_barrier_2.jpg"
+  ],
+  "sources": [
+   "https://rivisteopen.unimc.it/index.php/cap-cult/article/view/2000",
+   "https://de.wikipedia.org/wiki/Grabmal_Raffaels"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "raphael_sarcophagus",
+  "azimuth": 247.5,
+  "kind": "tomb",
+  "name": {
+   "it": "Sarcofago antico di Raffaello",
+   "en": "Antique sarcophagus of Raphael",
+   "zh": "拉斐爾古代石棺"
+  },
+  "author": "Roman workshop; gift of Pope Gregory XVI",
+  "date": "1st century; reused 1833",
+  "materials": [
+   "white marble, yellowish patina"
+  ],
+  "shape": "Plain rectangular chest; only the front is visible. Low, soft relief: three ox skulls (bucrania), one in the centre and one at each end, with bead strings on the forehead; from their horns hang two deep garlands of leaves and fruit, bound with crossed ribbons at the upper ends; long ribbons flutter above the garlands and one small bird pecks at the foot of each garland. A flat fillet runs along the top edge, one along the bottom. Iron clamp marks on the top edge. No lid is visible; the space above is dark. The lettering is engraved in thin capitals: line 1 on the upper fillet, line 2 in the two empty fields over the garlands, line 3 on the lower fillet.",
+  "size_m": {
+   "w": 1.95,
+   "h": 0.56,
+   "d": 0.7
+  },
+  "position": "Stands on the chamber floor about 0.6 m behind the glass, seen through the arch; its left end is hidden by the bronze wreath.",
+  "size_basis": "estimate from the photo against the arch chord",
+  "inscription": "ILLE · HIC · EST · RAPHAEL · TIMVIT · QVO · SOSPITE · VINCI · RERVM · MAGNA · PARENS · ET · MORIENTE · MORI\nOSSA · ET · CINERES          RAPH · SANCTII · VRBIN\nGREGORIVS · XVI · P · M · ANNO · III · INDICT · VI · ARCAM · ANTIQVI · OPERIS · CONCESSIT",
+  "images": [
+   "east_raphael_sarcophagus_1.jpg",
+   "east_raphael_sarcophagus_2.jpg",
+   "east_art_raphael_sarcophagus_front.jpg"
+  ],
+  "sources": [
+   "https://de.wikipedia.org/wiki/Grabmal_Raffaels",
+   "https://www.veraroma.com/chiese/pantheon/edicola-3-tomba-raffaello-pantheon-roma.html",
+   "https://archive.org/details/iscrizionidelle01forcgoog"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "raphael_sepulcrum_slab",
+  "azimuth": 247.5,
+  "kind": "inscription",
+  "name": {
+   "it": "Lastra SEPVLCRVM",
+   "en": "SEPVLCRVM slab in the chamber floor",
+   "zh": "墓室地板 SEPVLCRVM 石板"
+  },
+  "author": null,
+  "date": "20th century",
+  "materials": [
+   "white marble"
+  ],
+  "shape": "Flat rectangular slab with a thin raised border, let into the marble floor of the chamber, centred directly in front of the sarcophagus. Three centred lines.",
+  "size_m": {
+   "w": 0.5,
+   "h": 0.02,
+   "d": 0.3
+  },
+  "position": "Lies flat between glass and sarcophagus; only visible when one stands close and looks down.",
+  "size_basis": "estimate",
+  "inscription": "SEPVLCRVM\nRAPHAELIS · SANCTII\nVRBINATIS",
+  "images": [
+   "east_raphael_sarcophagus_1.jpg"
+  ],
+  "sources": [
+   "https://www.veraroma.com/chiese/pantheon/edicola-3-tomba-raffaello-pantheon-roma.html"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "raphael_bronze_doves",
+  "azimuth": 247.5,
+  "kind": "furniture",
+  "name": {
+   "it": "Due colombe in bronzo",
+   "en": "Two bronze doves",
+   "zh": "兩隻青銅鴿"
+  },
+  "author": null,
+  "date": "20th century",
+  "materials": [
+   "bronze, dark brown, golden where lit"
+  ],
+  "shape": "Two life-size doves in flight, seen from the side, beak to beak. The left bird flies to the right: fan tail at the far left, body horizontal, both wings raised steeply and spread. The right bird comes from the right, body tilted down, neck bent under so that its head meets the other beak, tail at the far right. The raised wings of both birds touch at the top and form an open arch between them; feathers are rough and deeply cut with ragged tips. A small olive twig is held near the centre.",
+  "size_m": {
+   "w": 0.38,
+   "h": 0.24,
+   "d": 0.2
+  },
+  "position": "Hangs on two short dark rods from the crown of the arch, in the centre, about 0.3 m above the sarcophagus.",
+  "size_basis": "measured from photo against the arch",
+  "images": [
+   "east_raphael_doves_1.jpg",
+   "east_raphael_sarcophagus_1.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Πάνθεον_Ρώμης_2025-10-14_0397.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "raphael_bronze_wreath",
+  "azimuth": 247.5,
+  "kind": "furniture",
+  "name": {
+   "it": "Corona bronzea di Urbino per il IV centenario",
+   "en": "Bronze wreath of Urbino for the 4th centenary",
+   "zh": "烏爾比諾四百週年紀念青銅花環"
+  },
+  "author": null,
+  "date": "1920 (from the text on the ribbon)",
+  "materials": [
+   "bronze, green-blue patina"
+  ],
+  "shape": "Thick laurel wreath in the round, leaves laid like scales, small berries between them, wound by a flat ribbon. At the top a cartouche that rolls out into two large volutes. A ribbon band crosses the right side with raised letters; a second plate with two hanging ribbon ends is inside the ring below the cartouche. The wreath leans, turned a little to the right.",
+  "size_m": {
+   "w": 0.42,
+   "h": 0.5,
+   "d": 0.12
+  },
+  "position": "Stands behind the glass at the left end of the window, in front of the left end of the sarcophagus; the foot is below the sill.",
+  "size_basis": "measured from photo against the arch",
+  "inscription": "... NEL IV CENTENARIO D...   (ribbon, partly legible)\n... VRBIN(O)   (inner plate, partly legible)",
+  "images": [
+   "east_raphael_wreath_1.jpg",
+   "east_raphael_sarcophagus_1.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Πάνθεον_Ρώμης_2025-10-14_0397.jpg"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "raphael_bust",
+  "azimuth": 247.5,
+  "kind": "statue",
+  "name": {
+   "it": "Busto di Raffaello",
+   "en": "Bust of Raphael",
+   "zh": "拉斐爾半身像"
+  },
+  "author": "Giuseppe (De) Fabris",
+  "date": "1833",
+  "materials": [
+   "dark bronze, nearly black",
+   "white marble console"
+  ],
+  "shape": "Bust cut at mid upper arm, frontal, head turned slightly to the viewer left. Young man, long smooth hair parted in the middle and falling to the shoulders, no beard, no cap. He wears a wide loose garment with a square neckline over a pleated shirt; heavy vertical folds. Rounded bronze foot on a small white marble console with a volute that interrupts the lower edge of the oval frame. Oval niche: plain concave shell of white-cream marble, frame with torus and cavetto, a slightly larger dark joint line around it.",
+  "size_m": {
+   "w": 0.65,
+   "h": 0.65,
+   "d": 0.3
+  },
+  "position": "Oval niche on the LEFT wall strip between aedicule and pilaster, centre 2.6 m left of the axis; bust 3.85-4.50 m above the floor. Oval: opening 0.69 x 1.05 m (3.70-4.75), outer frame 1.02 x 1.35 m (3.48-4.83).",
+  "size_basis": "measured from photo by a camera fit against the side-wall courses; checked with the rope post, which comes out 1.00 m high; error about 6 %",
+  "images": [
+   "east_raphael_bust_1.jpg",
+   "east_raphael_bust_2.jpg",
+   "east_raphael_bust_3.jpg"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+   "https://de.wikipedia.org/wiki/Grabmal_Raffaels",
+   "https://rivisteopen.unimc.it/index.php/cap-cult/article/view/2000"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "raphael_epitaph_bembo",
+  "azimuth": 247.5,
+  "kind": "inscription",
+  "name": {
+   "it": "Epitaffio di Raffaello",
+   "en": "Epitaph of Raphael",
+   "zh": "拉斐爾墓誌銘"
+  },
+  "author": "text by Pietro Bembo (or Antonio Tebaldeo)",
+  "date": "1520 (much restored)",
+  "materials": [
+   "giallo antico breccia with violet and red veins",
+   "pavonazzetto frame"
+  ],
+  "shape": "Flat rectangular slab of pale yellow-pink breccia with incised black-filled capitals, twelve lines, small flourish at the end of the last line; plain flush frame of white pavonazzetto with blue-black veins, 0.07 m wide.",
+  "size_m": {
+   "w": 0.95,
+   "h": 0.73,
+   "d": 0.03
+  },
+  "position": "LEFT wall strip, straight below the bust, 2.31-3.04 m above the floor, centre 2.55 m left of the axis; flush with the green breccia border.",
+  "size_basis": "measured from photo by a camera fit against the side-wall courses; checked with the rope post, which comes out 1.00 m high; error about 6 %",
+  "inscription": "RAPHAELI · SANCTIO · IOANN · F · VRBINATI\nPICTORI · EMINENTISS · VETERVMQ · AEMVLO\nCVIVS · SPIRANTEIS · PROPE · IMAGINES · SI\nCONTEMPLERE · NATVRAE · ATQVE · ARTIS · FOEDVS\nFACILE · INSPEXERIS\nIVLII · II · ET · LEONIS · X · PONTT · MAXX · PICTVRAE\nET · ARCHITECT · OPERIBVS · GLORIAM · AVXIT\nV · A · XXXVII · INTEGER · INTEGROS\nQVO · DIE · NATVS · EST · EO · ESSE · DESIIT\nVIII · ID · APRIL · MDXX\nILLE · HIC · EST · RAPHAEL · TIMVIT · QVO · SOSPITE · VINCI\nRERVM · MAGNA · PARENS · ET · MORIENTE · MORI",
+  "images": [
+   "east_art_raphael_epitaph.jpg",
+   "east_raphael_bust_2.jpg"
+  ],
+  "sources": [
+   "https://de.wikipedia.org/wiki/Grabmal_Raffaels",
+   "https://archive.org/details/iscrizionidelle01forcgoog"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "raphael_empty_oval",
+  "azimuth": 247.5,
+  "kind": "structure",
+  "name": {
+   "it": "Nicchia ovale vuota",
+   "en": "Empty oval niche",
+   "zh": "空橢圓壁龕"
+  },
+  "author": "niche for the bust of Annibale Carracci by Paolo Naldini, now in the Protomoteca Capitolina",
+  "date": "1674",
+  "materials": [
+   "white marble"
+  ],
+  "shape": "Same oval niche and frame as on the left, empty; only the small white console with volute at the bottom remains. No bust today: do not model one.",
+  "size_m": {
+   "w": 1.02,
+   "h": 1.35,
+   "d": 0.35
+  },
+  "position": "RIGHT wall strip, mirror position of the Raphael bust, 3.48-4.83 m.",
+  "size_basis": "measured from photo by a camera fit against the side-wall courses; checked with the rope post, which comes out 1.00 m high; error about 6 %",
+  "images": [
+   "east_raphael_right_side_3.jpg",
+   "east_raphael_right_side_2.jpg"
+  ],
+  "sources": [
+   "https://rivisteopen.unimc.it/index.php/cap-cult/article/view/2000"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "raphael_bibbiena_plaque",
+  "azimuth": 247.5,
+  "kind": "inscription",
+  "name": {
+   "it": "Lapide di Maria Bibbiena",
+   "en": "Plaque of Maria Bibbiena",
+   "zh": "瑪利亞·比比恩納紀念碑"
+  },
+  "author": null,
+  "date": "after 1520",
+  "materials": [
+   "rose breccia (breccia corallina type)",
+   "pavonazzetto frame"
+  ],
+  "shape": "Flat slab of pink-brown breccia with red veins, incised black capitals in ten lines with a gap after line 3; flush pavonazzetto frame with strong blue-black veins.",
+  "size_m": {
+   "w": 0.97,
+   "h": 0.73,
+   "d": 0.03
+  },
+  "position": "RIGHT wall strip below the empty oval, 2.31-3.04 m, mirror of the Raphael epitaph.",
+  "size_basis": "measured from photo by a camera fit against the side-wall courses; checked with the rope post, which comes out 1.00 m high; error about 6 %",
+  "inscription": "MARIAE · ANTONII · F · BIBIENAE · SPONSAE · EIVS\nQVAE · LAETOS · HYMENAEOS · MORTE · PRAEVERTIT\nET · ANTE · NVPTIALES · FACES · VIRGO · EST · ELATA\n\nBALTASSAR · TVRINVS · PISCIEN · LEONI · X · DATAR ·\nET · IO · BAPT · BRANCONIVS · AQVILAN · A · CVBIC ·\nB · M · EX · TESTAMENTO · POSVERVNT\nCVRANTE · HIERONIMO · VAGNINO · VRBINATI\nRAPHAELI · PROPINQVO\nQVI · DOTEM · QVOQVE · HVIVS · SACELLI\nSVA · PECVNIA · AVXIT",
+  "images": [
+   "east_art_bibbiena_plaque.jpg",
+   "east_raphael_right_side_1.jpg",
+   "east_raphael_right_side_2.jpg"
+  ],
+  "sources": [
+   "https://archive.org/details/iscrizionidelle01forcgoog",
+   "https://www.veraroma.com/chiese/pantheon/edicola-3-tomba-raffaello-pantheon-roma.html"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "raphael_carracci_plaque",
+  "azimuth": 247.5,
+  "kind": "inscription",
+  "name": {
+   "it": "Lapide di Annibale Carracci",
+   "en": "Plaque of Annibale Carracci",
+   "zh": "安尼巴萊·卡拉契紀念碑"
+  },
+  "author": "Carlo Maratti (donor), text by Giovan Pietro Bellori",
+  "date": "1674",
+  "materials": [
+   "white-grey marble"
+  ],
+  "shape": "Unframed pale grey-white slab with incised dark capitals, let into the pavonazzetto dado; two last lines smaller.",
+  "size_m": {
+   "w": 0.82,
+   "h": 0.64,
+   "d": 0.02
+  },
+  "position": "RIGHT, in the dado BELOW the cornice, 0.74-1.38 m above the floor, centre 2.55 m right of the axis (the matching dado on the left has no plaque).",
+  "size_basis": "measured from photo against the Bibbiena plaque",
+  "inscription": "D · O · M\nHANNIBAL · CARACCIVS · BONONIENSIS\nHIC · EST\nRAPHAELI · SANCTIO · VRBINATI\nVT · ARTE · INGENIO · FAMA · SIC · TVMVLO · PROXIMVS\nPAR · VTRIQVE · FVNVS · ET · GLORIA\nDISPAR · FORTVNA\nAEQVAM · VIRTVTI · RAPHAEL · TVLIT\nHANNIBAL · INIQVAM\nDECESSIT · DIE · XV · IVLII · AN · MDCIX · AET · XXXXIX\nCAROLVS · MARATTVS · SVMMI · PICTORIS\nNOMEN · ET · STVDIA · COLENS · P · AN · MDCLXXIV\nARTE MEA VIVIT NATVRA ET VIVIT IN ARTE\nMENS DECVS ET NOMEN COETERA MORTIS ERANT",
+  "images": [
+   "east_art_carracci_plaque.jpg",
+   "east_raphael_right_side_1.jpg"
+  ],
+  "sources": [
+   "https://archive.org/details/iscrizionidelle01forcgoog",
+   "https://rivisteopen.unimc.it/index.php/cap-cult/article/view/2000"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "raphael_wall_panels",
+  "azimuth": 247.5,
+  "kind": "structure",
+  "name": {
+   "it": "Rivestimento marmoreo ai lati",
+   "en": "Marble wall panels left and right",
+   "zh": "兩側大理石牆面"
+  },
+  "author": "Roman scheme, much restored",
+  "date": "2nd century; 18th-20th century",
+  "materials": [
+   "verde antico breccia",
+   "pavonazzetto",
+   "giallo antico",
+   "violet-grey breccia"
+  ],
+  "shape": "The wall strips left and right of the aedicule, up to the giant pilasters, are built of the same courses on all piers. Bottom to top: grey-white plinth 0-0.33; white ogee moulding 0.33-0.48; pavonazzetto dado 0.48-1.60; grey-white cornice 1.60-1.73; course of white pavonazzetto 1.73-2.20; then a field of verde antico breccia that forms borders round three or four inset panels, each with a 0.07 m pavonazzetto frame: low panel 2.31-3.04, large panel 3.23-5.10, upper panel 5.28-5.95; strip of two white fasciae with a dark green band between them at the height of the aedicule entablature; above it, left and right of the pediment, a square panel with a dark breccia disc (diameter about 0.95 m) in a white and rose square frame. On this pier the large panel holds the oval niche: its ground is violet-brown breccia. The upper panel on the left is pale pavonazzetto-rose, on the right striped orange giallo antico. The dado left is white marble with diagonal grey-blue veins, right pavonazzetto breccia with the Carracci plaque.",
+  "size_m": {
+   "w": 2.2,
+   "h": 8.6,
+   "d": 0.1
+  },
+  "position": "From about 1.95 m to 3.1 m on each side of the axis.",
+  "size_basis": "measured from photo by a camera fit (pinhole model, EXIF focal length) against the exedra columns: axis distance 3.585 m, shaft 8.9 m, back wall 3.95 m behind the columns; error about 5 %",
+  "images": [
+   "east_raphael_aedicule_1.jpg",
+   "east_raphael_bust_2.jpg",
+   "east_raphael_right_side_1.jpg",
+   "east_context_2.jpg"
+  ],
+  "sources": [
+   "https://it.wikipedia.org/wiki/Pantheon_(Roma)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "raphael_info_panel_and_barrier",
+  "azimuth": 247.5,
+  "kind": "furniture",
+  "name": {
+   "it": "Pannello informativo, cordoni e luci",
+   "en": "Information panel, rope barrier and light column",
+   "zh": "說明牌、圍欄與燈柱"
+  },
+  "author": "Direzione Musei / Bulgari (sponsor)",
+  "date": "c. 2019-2025",
+  "materials": [
+   "black steel frame",
+   "printed panel",
+   "brass posts",
+   "dark blue rope",
+   "grey aluminium"
+  ],
+  "shape": "(1) Rope barrier: turned brass-brown posts 1.00 m high with a ball top (diameter 0.07) on a flat round foot (0.30), two hooks below the ball; dark blue, almost black velvet rope of 0.04 m diameter with brass ends, hangs about 0.35 m deep. (2) Freestanding thin black metal frame about 0.75 x 1.85 m with a printed glass panel: white head with the oculus logo and PANTHEON ROMA, dark red block TOMBA DI RAFFAELLO SANZIO, olive block THE TOMB OF RAPHAEL SANTI, pictures of the bust and of the epitaph below. (3) Slim light-grey rectangular light column about 2.3 m high, 0.09 m wide, a little inclined to the wall, on a round three-step dark grey foot (0.9 m). (4) Small tilted white label on a thin black stand (0.25 x 0.18 at 0.95 m). (5) Usually one potted plant with flowers.",
+  "size_m": {
+   "w": 6.0,
+   "h": 2.4,
+   "d": 1.0
+  },
+  "position": "Barrier line 2.3-2.6 m in front of the wall; light column in front of the left wall strip; info panel in front of the left column (Dec 2025 photo) or absent (2020).",
+  "size_basis": "measured from photo by a camera fit (pinhole model, EXIF focal length) against the exedra columns: axis distance 3.585 m, shaft 8.9 m, back wall 3.95 m behind the columns; error about 5 %",
+  "images": [
+   "east_raphael_panel_and_barrier_1.jpg",
+   "east_raphael_panel_and_barrier_2.jpg",
+   "east_raphael_aedicule_1.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Tombe_delle_Loro_Maestà_Umberto_I_e_Margherita_di_Savoia,_secondo_Re_e_prima_Regina_d’Italia_-_Pantheon,_Roma.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "umberto_chapel_structure",
+  "azimuth": 270,
+  "kind": "structure",
+  "name": {
+   "it": "Cappella di Umberto I: rivestimento dell'esedra",
+   "en": "Chapel of Umberto I: cladding of the exedra",
+   "zh": "翁貝托一世禮拜堂:半圓室飾面"
+  },
+  "author": "Giuseppe Sacconi; completed by Guido Cirilli; marble work by the Fedeli firm",
+  "date": "1900-1910 (inaugurated 14 March 1910)",
+  "materials": [
+   "pavonazzetto",
+   "africano",
+   "giallo antico",
+   "verde antico and serpentine",
+   "porphyry",
+   "alabastro rosa and alabastro fiorito",
+   "gilded bronze"
+  ],
+  "shape": "Left and right are always as seen by a viewer who faces the wall. Semicircular exedra. THE THREE ANCIENT NICHES ARE NO LONGER VISIBLE: the whole curved wall is one continuous cladding, so remove the blank niches from the model here. Bottom to top (heights at the centre of the back wall): (a) dado of pavonazzetto with vertical blue-violet veins, book-matched slabs, 0-0.41, small white base mouldings 0.41-0.54, main dado 0.54-2.11, in the middle the Margherita plaque; (b) white pavonazzetto cornice 2.11-2.44; (c) band of dark africano with large grey, white and rose pieces, 2.44-2.82, a pale moulding on top; (d) pavonazzetto ledge 2.82-3.03, which carries the figures; (e) main zone 3.03-6.66: centre the bronze-framed alabaster plaque and the festoon frieze, left and right of it the winged figures, then a fluted giallo antico pilaster (0.27 m wide, white capital with volutes), a panel bay and a second half pilaster next to the giant pilaster; (f) entablature: white pavonazzetto architrave 6.45-6.70, dark green serpentine frieze 6.70-7.06, white cornice with egg-and-dart 7.06-7.52; (g) zone of large giallo antico panels with pale grey breccia frames 7.60-9.45, with three discs: centre red porphyry disc, left and right (about 50 degrees from the axis) a disc of black-white breccia with big pale ovals; (h) short zone 9.55-10.80 of alternating upright strips of giallo antico and dark flowered alabaster; (i) white moulded cornice with a deep concave profile 10.8-11.5; (k) flat ceiling of unpolished dark blue-grey material with a crack and a few rough brackets: it looks unfinished. Hidden lamps on the cornice light zones f-h strongly yellow. The two fluted columns and the giant pilasters are pavonazzetto-like giallo antico with grey-violet veins; the lower third of the column flutes is filled.",
+  "size_m": {
+   "w": 8.6,
+   "h": 12.4,
+   "d": 4.3
+  },
+  "position": "Radius of the curved wall 4.3 m, centre near the column line; back wall 3.95 m behind the column axes.",
+  "size_basis": "measured from photo by a camera fit (pinhole model, EXIF focal length) against the exedra columns: axis distance 3.585 m, shaft 8.9 m, back wall 3.95 m behind the columns; error about 5 %",
+  "images": [
+   "east_umberto_chapel_1.jpg",
+   "east_umberto_chapel_3.jpg",
+   "east_umberto_chapel_2.jpg",
+   "east_umberto_chapel_4.jpg",
+   "east_umberto_side_panels_1.jpg",
+   "east_context_2.jpg"
+  ],
+  "sources": [
+   "https://www.info.roma.it/foto_dettaglio.asp?ID_immagini=13098",
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+   "https://romapedia.blogspot.com/2017/12/pantheon-third-part.html"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "umberto_side_panels",
+  "azimuth": 270,
+  "kind": "structure",
+  "name": {
+   "it": "Specchiature laterali",
+   "en": "Side panel bays",
+   "zh": "側面鑲板"
+  },
+  "author": "Sacconi and Cirilli, Fedeli firm",
+  "date": "1910",
+  "materials": [
+   "white-yellow pavonazzetto",
+   "africano",
+   "alabastro fiorito rosa",
+   "giallo antico"
+  ],
+  "shape": "One bay on each side between two fluted giallo pilasters. Ground of cream pavonazzetto. Below: upright panel (about 0.75 x 1.75 m) of rose-orange flowered alabaster, book-matched so that a diamond or almond figure appears in the middle, with an inner border of black-white africano and a white moulded frame. Above it a thin strip of green-grey breccia. On top: almost square panel (0.75 x 0.8 m) of dark violet-grey africano, book-matched, in a white frame.",
+  "size_m": {
+   "w": 1.25,
+   "h": 3.3,
+   "d": 0.12
+  },
+  "position": "On the curved wall at about 55-70 degrees left and right of the axis, 3.10-6.45 m above the floor.",
+  "size_basis": "measured from photo by a camera fit (pinhole model, EXIF focal length) against the exedra columns: axis distance 3.585 m, shaft 8.9 m, back wall 3.95 m behind the columns; error about 5 %",
+  "images": [
+   "east_umberto_side_panels_1.jpg",
+   "east_umberto_chapel_3.jpg",
+   "east_umberto_munificence_2.jpg"
+  ],
+  "sources": [
+   "https://www.info.roma.it/foto_dettaglio.asp?ID_immagini=13098"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "umberto_plaque",
+  "azimuth": 270,
+  "kind": "tomb",
+  "name": {
+   "it": "Lastra di alabastro di Umberto I",
+   "en": "Alabaster slab of Umberto I",
+   "zh": "翁貝托一世雪花石膏墓板"
+  },
+  "author": "Giuseppe Sacconi and Guido Cirilli; bronze cast by Bastianelli",
+  "date": "1910",
+  "materials": [
+   "honey-yellow alabaster (antique African quarry)",
+   "rose alabaster",
+   "gilded bronze",
+   "silver (letters, bundles)"
+  ],
+  "shape": "Curved with the wall. Field of honey-coloured alabaster in eight book-matched slabs (4 wide, 2 high); the veins form concentric diamonds on each joint. Letters dark silver, about 0.21 m high, two centred lines. Left and right of the text a round bronze laurel wreath (diameter 0.72 m) with a ribbon bow on top and two long snaking ribbon ends with arrow tips below; inside the ring a jewelled Latin cross with Alpha and Omega hanging from the arms. Frame, inside to outside: bronze egg-and-dart, a 0.17 m band of rose-veined alabaster with bronze rosettes every 0.75 m, bronze leaf moulding; above it a gilded bronze cornice with palmettes that carries the festoon frieze.",
+  "size_m": {
+   "w": 5.4,
+   "h": 2.0,
+   "d": 0.12
+  },
+  "position": "Alabaster field 3.58-4.82 m above the floor and about 4.9 m long along the curve; frame 3.22-5.45 m; centred on the back wall.",
+  "size_basis": "measured from photo by a camera fit (pinhole model, EXIF focal length) against the exedra columns: axis distance 3.585 m, shaft 8.9 m, back wall 3.95 m behind the columns; error about 5 %; length unrolled from the letter spacing",
+  "inscription": "VMBERTO · I\nRE · D'ITALIA",
+  "images": [
+   "east_umberto_plaque_1.jpg",
+   "east_umberto_plaque_2.jpg",
+   "east_art_umberto_inscription.jpg",
+   "east_umberto_chapel_1.jpg"
+  ],
+  "sources": [
+   "https://www.info.roma.it/foto_dettaglio.asp?ID_immagini=13098",
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "umberto_festoon_frieze",
+  "azimuth": 270,
+  "kind": "relief",
+  "name": {
+   "it": "Fregio con festoni e candelabri",
+   "en": "Frieze with festoons and candelabra",
+   "zh": "花綵與燭臺飾帶"
+  },
+  "author": "Guido Cirilli; cast by Bastianelli",
+  "date": "1910",
+  "materials": [
+   "gilded bronze",
+   "silver ribbons",
+   "violet-brown africano ground"
+  ],
+  "shape": "Dark violet breccia ground. On it, in high relief, small turned bronze candelabra or balusters every 0.95 m; between them thick hanging garlands of fruit and leaves with ribbons that curl below; above each garland a flat olive branch with a rosette. The frieze continues behind the winged figures. Five full garlands lie between the figures.",
+  "size_m": {
+   "w": 5.4,
+   "h": 0.9,
+   "d": 0.15
+  },
+  "position": "Directly on the bronze cornice of the plaque, 5.45-6.34 m.",
+  "size_basis": "measured from photo by a camera fit (pinhole model, EXIF focal length) against the exedra columns: axis distance 3.585 m, shaft 8.9 m, back wall 3.95 m behind the columns; error about 5 %",
+  "images": [
+   "east_umberto_frieze_1.jpg",
+   "east_umberto_plaque_1.jpg",
+   "east_umberto_altar_1.jpg"
+  ],
+  "sources": [
+   "https://www.info.roma.it/foto_dettaglio.asp?ID_immagini=13098"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "umberto_goodness",
+  "azimuth": 270,
+  "kind": "relief",
+  "name": {
+   "it": "La Bontà",
+   "en": "Goodness",
+   "zh": "善良寓意像"
+  },
+  "author": "Eugenio Maccagnani; cast by Nelli",
+  "date": "1910",
+  "materials": [
+   "silvered bronze, now dark grey-brown"
+  ],
+  "shape": "Very high relief, almost a free figure, 1.6 times life size. Winged young woman, standing, turned to the viewer RIGHT toward the plaque. Head in profile and slightly bowed, hair gathered in a bun with a band; her left elbow rests on the frame of the plaque and that hand supports the cheek; the right arm is bent across the breast. Long wings folded close to the back (one visible, tall, on the viewer left). Thin tunic with a short sleeve fastened by small buttons; a heavy mantle hangs from the shoulder and falls in five or six deep curved folds across body and legs to the feet; bare or sandalled feet show; hem spreads over the ledge.",
+  "size_m": {
+   "w": 1.25,
+   "h": 2.95,
+   "d": 0.45
+  },
+  "position": "LEFT of the plaque, between plaque and fluted pilaster, about 2.9 m left of the axis. Foot on the ledge at 3.1 m, head at 6.05 m. Partly hidden by the left column for a central viewer.",
+  "size_basis": "measured from photo by a camera fit (pinhole model, EXIF focal length) against the exedra columns: axis distance 3.585 m, shaft 8.9 m, back wall 3.95 m behind the columns; error about 5 %",
+  "images": [
+   "east_umberto_goodness_1.jpg",
+   "east_umberto_goodness_2.jpg",
+   "east_umberto_goodness_3.jpg"
+  ],
+  "sources": [
+   "https://www.info.roma.it/foto_dettaglio.asp?ID_immagini=13098",
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "umberto_munificence",
+  "azimuth": 270,
+  "kind": "relief",
+  "name": {
+   "it": "La Munificenza",
+   "en": "Munificence",
+   "zh": "慷慨寓意像"
+  },
+  "author": "Arnaldo Zocchi; cast by Nelli",
+  "date": "1910",
+  "materials": [
+   "silvered bronze, now dark grey-brown"
+  ],
+  "shape": "Mirror figure. Winged woman, standing, body frontal, head in sharp profile to the viewer LEFT toward the plaque, hair high with a plait that falls on the shoulder. Her right arm (viewer left) rests on the frame of the plaque; her left arm hangs down and the hand holds a small wreath of leaves at hip height. Thin sleeveless tunic with a girdle, broad mantle from the left shoulder round the hips; the legs show through long diagonal folds; a bunch of cloth hangs over the front edge of the ledge at the lower right.",
+  "size_m": {
+   "w": 1.25,
+   "h": 2.95,
+   "d": 0.45
+  },
+  "position": "RIGHT of the plaque, about 2.9 m right of the axis; foot 3.1 m, head 6.1 m.",
+  "size_basis": "measured from photo by a camera fit (pinhole model, EXIF focal length) against the exedra columns: axis distance 3.585 m, shaft 8.9 m, back wall 3.95 m behind the columns; error about 5 %",
+  "images": [
+   "east_umberto_munificence_1.jpg",
+   "east_umberto_munificence_2.jpg"
+  ],
+  "sources": [
+   "https://www.info.roma.it/foto_dettaglio.asp?ID_immagini=13098",
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "umberto_altar",
+  "azimuth": 270,
+  "kind": "altar",
+  "name": {
+   "it": "Ara di porfido con insegne reali",
+   "en": "Porphyry altar with the royal insignia",
+   "zh": "斑岩祭壇"
+  },
+  "author": "Guido Cirilli",
+  "date": "1910",
+  "materials": [
+   "red porphyry, polished",
+   "africano (dark, with rose and white pieces)"
+  ],
+  "shape": "Free-standing altar between the two columns, square in plan. Bottom to top, with widths: (1) africano plinth 1.91 m wide, 0.15 high, chamfered top edge; (2) porphyry step 1.65 wide to 0.35 m, with a moulded front; (3) base plinth 1.26 wide to 0.51, then a tall ogee and torus base to 0.72; (4) slightly tapering die, 1.00 wide at the foot and 0.92 at the neck, to 1.45. Near the top of each corner a lion head in the round looks out at the diagonal; under each head a mane tuft and a flat strap with studs that hangs down the die; a thick bay-leaf garland with crossed ribbons hangs from head to head on every side, with a curling ribbon in the upper corners; (5) cornice 1.18 wide with a bead-like egg moulding on its edge, top at 1.67; (6) flat block 1.05 wide to 1.76. On it stands the bronze group with the insignia (separate entry).",
+  "size_m": {
+   "w": 1.91,
+   "h": 1.76,
+   "d": 1.91
+  },
+  "position": "On the axis; front edge of the plinth 1.4 m in front of the line of the column axes (about 20.9 m from the rotunda centre), so that the altar stands between and slightly in front of the columns.",
+  "size_basis": "measured from photo by a camera fit (pinhole model, EXIF focal length) against the exedra columns: axis distance 3.585 m, shaft 8.9 m, back wall 3.95 m behind the columns; error about 5 %",
+  "images": [
+   "east_umberto_altar_1.jpg",
+   "east_umberto_altar_4.jpg",
+   "east_umberto_altar_3.jpg",
+   "east_umberto_altar_2.jpg",
+   "east_umberto_altar_5.jpg"
+  ],
+  "sources": [
+   "https://www.info.roma.it/foto_dettaglio.asp?ID_immagini=13098",
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+   "https://romapedia.blogspot.com/2017/12/pantheon-third-part.html"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "umberto_regalia",
+  "azimuth": 270,
+  "kind": "furniture",
+  "name": {
+   "it": "Corona ferrea, scettro, collare e cuscino",
+   "en": "Iron Crown, sceptre, collar and cushion",
+   "zh": "鐵王冠、權杖與靠墊"
+  },
+  "author": "goldsmith Galli after Guido Cirilli",
+  "date": "1910",
+  "materials": [
+   "gilded bronze (now dark)",
+   "black basalt cushion",
+   "silver points",
+   "coloured stones"
+  ],
+  "shape": "Bottom to top: gilded bronze base, 1.05 m square, with a sloping frieze of large running scrolls and a palmette on each corner; set-back gilded block with a leaf moulding; square cushion of black stone, tufted, with buttons, slits that show violet stone, and small knobs at the corners; over the cushion lies a stole (richly patterned flat cloth) from left to right, whose ends hang down at both sides with a row of round tassels; on the stole the Iron Crown: a plain closed band without points, about 0.17 m high, divided into six curved plates with rosettes, gems and small white stones; behind the crown lies the sceptre across, its ball end sticks out at the right (and a knob at the left); a chain collar of openwork links (Order of the Annunziata) hangs down over the front edge in the middle with an oval openwork pendant.",
+  "size_m": {
+   "w": 1.05,
+   "h": 0.64,
+   "d": 1.05
+  },
+  "position": "On the porphyry altar: base 1.76-1.92, cushion 2.02-2.22 (0.87 wide), crown 2.22-2.40 (0.39 diameter).",
+  "size_basis": "measured from photo by a camera fit (pinhole model, EXIF focal length) against the exedra columns: axis distance 3.585 m, shaft 8.9 m, back wall 3.95 m behind the columns; error about 5 %",
+  "images": [
+   "east_umberto_regalia_1.jpg",
+   "east_umberto_regalia_2.jpg",
+   "east_umberto_altar_2.jpg"
+  ],
+  "sources": [
+   "https://www.info.roma.it/foto_dettaglio.asp?ID_immagini=13098"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "umberto_savoy_wreath",
+  "azimuth": 270,
+  "kind": "furniture",
+  "name": {
+   "it": "Scudo sabaudo di fiori",
+   "en": "Savoy shield of flowers",
+   "zh": "薩伏依盾形花飾"
+  },
+  "author": "Guardia d'Onore",
+  "date": "present day",
+  "materials": [
+   "artificial flowers",
+   "gilded sheet metal crown"
+  ],
+  "shape": "Shield about 0.33 x 0.55 m made of red flowers with a white Latin cross, border of blue-grey roses and green leaves; on top a small flat gilded royal crown with five arches and a cross (0.2 m). A black feather or dark rose is in the centre.",
+  "size_m": {
+   "w": 0.38,
+   "h": 0.8,
+   "d": 0.1
+  },
+  "position": "Leans on the front of the altar on the porphyry step, on the axis (2015-2025 photos).",
+  "size_basis": "estimate against the altar",
+  "images": [
+   "east_savoy_wreath_1.jpg",
+   "east_umberto_altar_3.jpg",
+   "east_umberto_altar_5.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/Category:Tomb_of_King_Umberto_I_and_Queen_Margherita_of_Italy"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "umberto_lamp",
+  "azimuth": 270,
+  "kind": "lamp",
+  "name": {
+   "it": "Lampada pensile",
+   "en": "Hanging lamp",
+   "zh": "吊燈"
+  },
+  "author": "Guido Cirilli; cast by Bastianelli; gift of the Italian colony in Paris",
+  "date": "1910",
+  "materials": [
+   "bronze"
+  ],
+  "shape": "Byzantine crown lamp. A gilded rod from the ceiling ends in an openwork round bronze ornament (Chi-Rho in a wheel, 0.35 m); below it eight twisted chains with beads spread to the rim. Rim: star with eight concave sides and eight points; each point carries a small lamp with a glass flame. The round bowl hangs below the rim: pierced leaf rosette, small knob in the centre. From the points hang short chains with small crosses, rings and other Christian signs; the longest chain hangs from the centre with a flat Chi-Rho cross of about 0.2 m.",
+  "size_m": {
+   "w": 0.97,
+   "h": 0.55,
+   "d": 0.97
+  },
+  "position": "On the axis of the chapel, about 1.8 m behind the column line; rim about 6.4 m above the floor, centre pendant at 5.7 m, wheel ornament at 8.8 m; seen from the rotunda it covers the porphyry disc.",
+  "size_basis": "measured from photo by the camera fit; depth is an estimate",
+  "images": [
+   "east_umberto_lamp_1.jpg",
+   "east_umberto_lamp_2.jpg",
+   "east_umberto_chapel_2.jpg"
+  ],
+  "sources": [
+   "https://www.info.roma.it/foto_dettaglio.asp?ID_immagini=13098"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "umberto_chi_rho_disc",
+  "azimuth": 270,
+  "kind": "relief",
+  "name": {
+   "it": "Disco di porfido con monogramma",
+   "en": "Porphyry disc with Chi-Rho",
+   "zh": "斑岩圓盤與基督符號"
+  },
+  "author": "Sacconi and Cirilli",
+  "date": "1910",
+  "materials": [
+   "red porphyry",
+   "gilded bronze"
+  ],
+  "shape": "Flat disc of red porphyry in a white ring, set in a square giallo panel. Gilded bronze Chi-Rho monogram in the centre and ten small gilded knobs with thin links in a circle near the edge.",
+  "size_m": {
+   "w": 1.22,
+   "h": 1.22,
+   "d": 0.05
+  },
+  "position": "Centre of the upper wall zone, 7.80-8.99 m above the floor.",
+  "size_basis": "measured from photo by a camera fit (pinhole model, EXIF focal length) against the exedra columns: axis distance 3.585 m, shaft 8.9 m, back wall 3.95 m behind the columns; error about 5 %",
+  "images": [
+   "east_umberto_chapel_4.jpg",
+   "east_umberto_lamp_2.jpg",
+   "east_umberto_lamp_1.jpg"
+  ],
+  "sources": [
+   "https://www.info.roma.it/foto_dettaglio.asp?ID_immagini=13098"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "margherita_plaque",
+  "azimuth": 270,
+  "kind": "tomb",
+  "name": {
+   "it": "Lastra della regina Margherita",
+   "en": "Tomb plaque of Queen Margherita",
+   "zh": "瑪格麗特王后墓板"
+  },
+  "author": null,
+  "date": "1926",
+  "materials": [
+   "white marble",
+   "bronze letters",
+   "gilded bronze studs"
+  ],
+  "shape": "White slab closing the burial niche in the dado behind the altar. Moulded white frame with a small leaf ornament; on the frame fourteen round bronze rosettes and studs, large at the corners and in the middle of the long sides, small between. Bronze letters: a small cross, then two centred lines. A plain white ledge below. The altar hides the middle of the text for a viewer on the axis.",
+  "size_m": {
+   "w": 2.55,
+   "h": 1.16,
+   "d": 0.06
+  },
+  "position": "Back wall, on the axis, 0.80-1.96 m above the floor.",
+  "size_basis": "measured from photo by a camera fit (pinhole model, EXIF focal length) against the exedra columns: axis distance 3.585 m, shaft 8.9 m, back wall 3.95 m behind the columns; error about 5 %",
+  "inscription": "+\nMARGHERITA DI SAVOIA\nREGINA D' ITALIA",
+  "images": [
+   "east_art_margherita_plaque.jpg",
+   "east_margherita_plaque_1.jpg",
+   "east_margherita_plaque_2.jpg"
+  ],
+  "sources": [
+   "https://it.wikipedia.org/wiki/Pantheon_(Roma)",
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "margherita_lamp_and_pot",
+  "azimuth": 270,
+  "kind": "lamp",
+  "name": {
+   "it": "Lampada votiva e vaso della regina",
+   "en": "Votive lamp and pot of the queen",
+   "zh": "王后長明燈與花盆"
+  },
+  "author": null,
+  "date": "after 1926",
+  "materials": [
+   "bronze",
+   "clear glass",
+   "dark metal pot"
+  ],
+  "shape": "(1) Small hanging lamp: bronze rosette hook in the africano band, three chains, flat openwork bronze ring (0.3 m) with a cut glass cup that holds the light, eight short bead chains around it. (2) Dark round metal pot with two ring handles and dried brown flowers; a second pot with a red plant in some years.",
+  "size_m": {
+   "w": 0.35,
+   "h": 0.95,
+   "d": 0.35
+  },
+  "position": "Lamp in front of the right part of the plaque, hook at 2.6 m, glass at 1.4-1.9 m, about 0.5 m in front of the wall. Pot on the floor below it.",
+  "size_basis": "measured from photo against the plaque",
+  "images": [
+   "east_margherita_plaque_2.jpg",
+   "east_margherita_plaque_1.jpg",
+   "east_umberto_altar_4.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Πάνθεον_Ρώμης_2025-10-14_0393.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "umberto_bronze_rope",
+  "azimuth": 270,
+  "kind": "furniture",
+  "name": {
+   "it": "Cordone di bronzo",
+   "en": "Bronze rope barrier",
+   "zh": "青銅繩索圍欄"
+  },
+  "author": "Guido Cirilli (probably)",
+  "date": "1910",
+  "materials": [
+   "bronze, dark patina"
+  ],
+  "shape": "Fixed barrier in the form of a thick twisted rope (0.05 m) cast in bronze. From a square bronze wall plate with a volute hook on each column and on each giant pilaster the rope makes a knot and a loose end with a heavy tassel (0.35 m), then hangs in one curve to the next support; the long side ropes have a second knot at the lowest point. The two inner ropes run from the columns to the back corners of the altar.",
+  "size_m": {
+   "w": 7.6,
+   "h": 0.6,
+   "d": 0.1
+  },
+  "position": "Hooks at about 1.05 m above the floor; lowest point of the side ropes about 0.35-0.45 m. Three spans: pilaster-column left, column-altar-column, column-pilaster right.",
+  "size_basis": "measured from photo by a camera fit (pinhole model, EXIF focal length) against the exedra columns: axis distance 3.585 m, shaft 8.9 m, back wall 3.95 m behind the columns; error about 5 %",
+  "images": [
+   "east_bronze_rope_1.jpg",
+   "east_bronze_rope_2.jpg",
+   "east_umberto_chapel_3.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Πάνθεον_Ρώμης_2025-10-14_0390.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "umberto_guard_platforms",
+  "azimuth": 270,
+  "kind": "furniture",
+  "name": {
+   "it": "Pedane della Guardia d'Onore",
+   "en": "Platforms of the guard of honour",
+   "zh": "儀仗衛隊踏臺"
+  },
+  "author": null,
+  "date": "present day",
+  "materials": [
+   "wood (brown sides)",
+   "grey felt or granite-like top"
+  ],
+  "shape": "Four low flat boxes, plain, brown wooden sides and a grey speckled top.",
+  "size_m": {
+   "w": 0.75,
+   "h": 0.14,
+   "d": 0.75
+  },
+  "position": "On the floor: two directly in front of the two columns, two in front of the giant pilasters (x = -3.65, -1.55, +1.6, +3.7 m from the axis), 1.0 to 1.9 m in front of the column line.",
+  "size_basis": "measured from photo by a camera fit (pinhole model, EXIF focal length) against the exedra columns: axis distance 3.585 m, shaft 8.9 m, back wall 3.95 m behind the columns; error about 5 %",
+  "images": [
+   "east_umberto_chapel_1.jpg",
+   "east_umberto_altar_1.jpg",
+   "east_guestbook_stand_1.jpg"
+  ],
+  "sources": [
+   "https://it.wikipedia.org/wiki/Istituto_nazionale_per_la_guardia_d%27onore_alle_reali_tombe_del_Pantheon"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "umberto_guestbook_stand",
+  "azimuth": 270,
+  "kind": "furniture",
+  "name": {
+   "it": "Leggio con il registro delle firme",
+   "en": "Guest-book stand of the guard of honour",
+   "zh": "簽名簿臺"
+  },
+  "author": "Istituto Nazionale per la Guardia d'Onore",
+  "date": "20th century",
+  "materials": [
+   "travertine or grey marble",
+   "dark wood desk",
+   "paper"
+  ],
+  "shape": "Stone stand: two-step square foot (0.5 m), short fluted pier (0.37 m wide), thick flat slab on top (0.69 m). On the slab a sloping dark wooden desk (0.63 m) with the open book or two printed sheets and a small framed card. A guard in a long dark blue cloak often stands beside it.",
+  "size_m": {
+   "w": 0.69,
+   "h": 1.29,
+   "d": 0.5
+  },
+  "position": "In front of the LEFT giant pilaster (azimuth 281), about 1 m in front of it, inside the barrier; slab top at 1.05 m, desk to 1.29 m.",
+  "size_basis": "measured from photo by a camera fit (pinhole model, EXIF focal length) against the exedra columns: axis distance 3.585 m, shaft 8.9 m, back wall 3.95 m behind the columns; error about 5 %",
+  "images": [
+   "east_guestbook_stand_1.jpg",
+   "east_umberto_chapel_1.jpg"
+  ],
+  "sources": [
+   "https://it.wikipedia.org/wiki/Istituto_nazionale_per_la_guardia_d%27onore_alle_reali_tombe_del_Pantheon"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "umberto_bersaglieri_pedestal",
+  "azimuth": 270,
+  "kind": "furniture",
+  "name": {
+   "it": "Cippo dei Bersaglieri con patera di bronzo",
+   "en": "Pedestal of the Bersaglieri with bronze bowl",
+   "zh": "狙擊兵紀念石柱與青銅盆"
+  },
+  "author": null,
+  "date": "early 20th century",
+  "materials": [
+   "veined beige-pink limestone",
+   "red granite foot",
+   "porphyry plate",
+   "dark bronze"
+  ],
+  "shape": "Bottom to top: block of red-black granite 0.78 wide to 0.13; stone base with a large ogee of upright acanthus and water leaves and an egg moulding to 0.47; tapering square shaft, 0.44 wide at the foot and 0.36 at the top, plain front with the text, near the top a relief of a cord that carries the Iron Crown and hangs at both corners with tassels; Ionic capital with two large volutes and a palmette between them, 0.58 wide, to 1.80; thin red porphyry plate; bronze foot plate with waves; bronze bowl on a slim stem with a wide lobed, wavy rim and two raised ends.",
+  "size_m": {
+   "w": 0.78,
+   "h": 2.16,
+   "d": 0.7
+  },
+  "position": "In front of the RIGHT giant pilaster (azimuth 258.5), standing against its base; capital top at 1.80 m, bowl 1.81-2.16 m.",
+  "size_basis": "measured from photo by a camera fit (pinhole model, EXIF focal length) against the exedra columns: axis distance 3.585 m, shaft 8.9 m, back wall 3.95 m behind the columns; error about 5 %",
+  "inscription": "A\nVMBERTO · I\nI\nBERSAGLIERI",
+  "images": [
+   "east_bersaglieri_pedestal_1.jpg",
+   "east_bersaglieri_pedestal_2.jpg",
+   "east_bersaglieri_pedestal_3.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Πάνθεον_Ρώμης_2025-10-14_0395.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "umberto_soldier_king_vase",
+  "azimuth": 270,
+  "kind": "furniture",
+  "name": {
+   "it": "Vaso al Re Soldato",
+   "en": "Vase to the Soldier King",
+   "zh": "獻給士兵國王的花瓶"
+  },
+  "author": "Guardia d'Onore",
+  "date": "1969",
+  "materials": [
+   "travertine base",
+   "bronze"
+  ],
+  "shape": "Two-step travertine base (0.39 m square, 0.15 high) with dark letters on the front of both steps. Bronze amphora, fluted egg-shaped body on a round foot, narrow neck and two handles; always filled with fresh or dry flowers (lilies, gladioli, orchids; the bunch reaches 0.7 m above the rim).",
+  "size_m": {
+   "w": 0.39,
+   "h": 0.6,
+   "d": 0.39
+  },
+  "position": "On the floor in front of the altar, on the axis, 2.45 m in front of the column line, on the grey slab with the porphyry border.",
+  "size_basis": "measured from photo by a camera fit (pinhole model, EXIF focal length) against the exedra columns: axis distance 3.585 m, shaft 8.9 m, back wall 3.95 m behind the columns; error about 5 %",
+  "inscription": "AL RE SOLDATO\nLE GUARDIE D'ONORE\n1869 - 1969",
+  "images": [
+   "east_soldier_king_vase_1.jpg",
+   "east_soldier_king_vase_2.jpg",
+   "east_umberto_altar_1.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Panteón_de_Agripa,_Roma,_Italia,_2022-09-15,_DD_25.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "umberto_floor_slab_and_barrier",
+  "azimuth": 270,
+  "kind": "furniture",
+  "name": {
+   "it": "Lastra di soglia e cordoni",
+   "en": "Floor slab in front of the altar and visitor barrier",
+   "zh": "祭壇前地板與參觀圍欄"
+  },
+  "author": null,
+  "date": "floor antique and 1872; barrier present day",
+  "materials": [
+   "porphyry",
+   "grey bigio marble",
+   "brass",
+   "blue rope"
+  ],
+  "shape": "Floor: rectangle about 3.0 x 2.7 m with a 0.35 m border of dark red porphyry around a field of grey-blue marble in four triangles whose veins meet in the centre like a star. Inside the exedra the floor is white pavonazzetto; between column bases and pilasters a band of dark grey granite or bardiglio. Visitor barrier: brass posts 1.0 m with ball top and dark blue rope, as at the tomb of Raphael, about seven posts in a line in front of the chapel; small white label on a thin stand.",
+  "size_m": {
+   "w": 10.0,
+   "h": 1.0,
+   "d": 0.3
+  },
+  "position": "Slab from the altar plinth to 4.1 m in front of the column line; the posts stand 3.5-4 m in front of the column line.",
+  "size_basis": "measured from photo by a camera fit (pinhole model, EXIF focal length) against the exedra columns: axis distance 3.585 m, shaft 8.9 m, back wall 3.95 m behind the columns; error about 5 %",
+  "images": [
+   "east_umberto_chapel_1.jpg",
+   "east_umberto_chapel_2.jpg",
+   "east_soldier_king_vase_1.jpg"
+  ],
+  "sources": [
+   "https://it.wikipedia.org/wiki/Pantheon_(Roma)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "agnes_aedicule_structure",
+  "azimuth": 292.5,
+  "kind": "structure",
+  "name": {
+   "it": "Edicola di Sant'Agnese: architettura e marmi",
+   "en": "Aedicule of St Agnes: architecture and marbles",
+   "zh": "聖依搦斯神龕:建築與大理石"
+  },
+  "author": "Roman",
+  "date": "2nd century, restored",
+  "materials": [
+   "grey granite",
+   "rosso antico",
+   "giallo antico",
+   "verde antico breccia",
+   "bigio marble",
+   "pavonazzetto"
+  ],
+  "shape": "MODEL FIX: the two free columns are smooth GREY GRANITE (the model has porphyry here). All sizes as at the tomb of Raphael. Podium without window and without altar table: front is one field of white pavonazzetto breccia with large black-violet veins, 0.56-1.60, white cornice above, plain white plinth below. Dark green-black breccia blocks under the columns, white bases and capitals. Flat unfluted red pilasters behind. Niche frame of giallo antico with grey-violet veins, green breccia strip beside it; the niche box is dark grey bigio marble with fine white scratches. Pediment SEGMENTAL with dark tympanum, dark frieze.",
+  "size_m": {
+   "w": 4.05,
+   "h": 8.1,
+   "d": 1.45
+  },
+  "position": "As the Raphael aedicule: podium top 1.73, column foot 2.02, niche opening 1.71 x 3.35 m from 2.02 m.",
+  "size_basis": "measured from photo by a camera fit against the side-wall courses; checked with the rope post, which comes out 1.00 m high; error about 6 % (transferred from azimuth 247.5; both agree in photo east_context_1)",
+  "images": [
+   "east_agnes_aedicule_1.jpg",
+   "east_agnes_aedicule_3.jpg",
+   "east_agnes_aedicule_2.jpg",
+   "east_agnes_aedicule_4.jpg",
+   "east_context_1.jpg"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+   "https://www.veraroma.com/chiese/pantheon/edicola-2-pantheon-roma.html"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "agnes_statue",
+  "azimuth": 292.5,
+  "kind": "statue",
+  "name": {
+   "it": "Sant'Agnese",
+   "en": "St Agnes",
+   "zh": "聖依搦斯像"
+  },
+  "author": "Vincenzo Felici",
+  "date": "late 17th / early 18th century (active 1667-1715)",
+  "materials": [
+   "white marble, light brown-pink patina"
+  ],
+  "shape": "Standing young woman, larger than life, baroque S-curve: hips to the viewer right, head bent down and turned to the viewer left. Hair waved, with a fillet that ends in a flying bow on the viewer right and a curl on the neck. Tunic with a jewelled border at the neck and a brooch, girdle at the waist; big mantle over the right shoulder that swings across the body below the breast to her left hand and falls in deep diagonal folds. Her right hand is raised to the breast with thumb and forefinger together; the left arm is lowered and holds a large broad palm branch that rises to shoulder height on the viewer right. Right foot forward, toes visible. At her left foot (viewer right) sits a lamb, about 0.45 m high, with curly fleece, looking up at her. Low plain rectangular white plinth.",
+  "size_m": {
+   "w": 1.15,
+   "h": 2.7,
+   "d": 0.75
+  },
+  "position": "On the niche ledge at 2.02 m; plinth 1.05 x 0.23 m, figure 2.45 m, head at 4.7 m; centred.",
+  "size_basis": "measured from photo against the niche opening (3.35 m)",
+  "images": [
+   "east_agnes_statue_1.jpg",
+   "east_agnes_statue_2.jpg",
+   "east_agnes_statue_4.jpg",
+   "east_agnes_statue_3.jpg"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+   "https://www.veraroma.com/chiese/pantheon/edicola-2-pantheon-roma.html"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "agnes_peruzzi_bust",
+  "azimuth": 292.5,
+  "kind": "statue",
+  "name": {
+   "it": "Busto di Baldassarre Peruzzi",
+   "en": "Bust of Baldassare Peruzzi",
+   "zh": "佩魯齊半身像"
+  },
+  "author": "after a plaster portrait by Giovanni Duprè",
+  "date": "1921",
+  "materials": [
+   "bronze, dark grey-green"
+  ],
+  "shape": "Bust of a bearded man, frontal, head turned a little to the viewer right; round flat cap that leaves the forehead free, hair to the ears, short curly beard and moustache. Short buttoned shoulder cape with a small standing collar; the lower edge of the cape is the cut of the bust. White marble socle and volute console on the lower edge of the oval frame. Oval niche as at Raphael; the ground panel around it is grey-violet breccia with a dark joint line.",
+  "size_m": {
+   "w": 0.62,
+   "h": 0.66,
+   "d": 0.3
+  },
+  "position": "Oval niche on the LEFT wall strip (toward the St Joseph chapel), 3.85-4.50 m above the floor.",
+  "size_basis": "same position and size as the Raphael bust (photo comparison)",
+  "images": [
+   "east_agnes_peruzzi_1.jpg",
+   "east_agnes_aedicule_2.jpg"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+   "https://romapedia.blogspot.com/2017/12/pantheon-third-part.html"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "agnes_peruzzi_plaque",
+  "azimuth": 292.5,
+  "kind": "inscription",
+  "name": {
+   "it": "Lapide di Baldassarre Peruzzi",
+   "en": "Plaque of Baldassare Peruzzi",
+   "zh": "佩魯齊紀念碑"
+  },
+  "author": "text of 1536/37, renewed by the citizens of Siena",
+  "date": "1921",
+  "materials": [
+   "giallo antico, orange-yellow",
+   "pavonazzetto frame"
+  ],
+  "shape": "Flat slab with incised dark capitals, twelve lines, the last two in Italian; flush pavonazzetto frame.",
+  "size_m": {
+   "w": 0.95,
+   "h": 0.73,
+   "d": 0.03
+  },
+  "position": "LEFT wall strip below the bust, 2.25-3.00 m.",
+  "size_basis": "measured from photo by a camera fit (pinhole model, EXIF focal length) against the exedra columns: axis distance 3.585 m, shaft 8.9 m, back wall 3.95 m behind the columns; error about 5 %",
+  "inscription": "BALTHASARI · PERVTIO · SENENSI · VIRO · ET · PICTVRA\nET · ARCHITECTVRA · ALTISQVE · INGENIORVM · ARTIBVS\nADEO · EXCELLENTI · VT · SI · PRISCORM · OCCVBVISSET\nTEMPORIBVS · NOSTRA · ILLVM · FELICIVS · LEGERENT\nVIX · ANN · LV · MENS · XI · DIES · XX\nLVCRETIA · ET · JO · SALVSTIVS · OPTIMO · CONJVGI · ET\nPARENTI · NON · SINE · LACRYMIS · SIMONIS · HONORII\nCLAVDII · ÆMILIAE · AC · SVLPITIAE · MINORVM · FILIORVM\nDOLENTES · POSVERVNT\nDIE · IIII · JANVARII · MDXXXVI\nRESTITVITA ALL'ONORE DEL PANTHEON\nA CVRA DEI SENESI MCMXXI",
+  "images": [
+   "east_art_peruzzi_plaque.jpg",
+   "east_agnes_peruzzi_1.jpg"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+   "https://romapedia.blogspot.com/2017/12/pantheon-third-part.html"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "agnes_empty_oval_and_panels",
+  "azimuth": 292.5,
+  "kind": "structure",
+  "name": {
+   "it": "Nicchia ovale vuota e specchiature",
+   "en": "Empty oval niche and wall panels",
+   "zh": "空橢圓壁龕與牆面"
+  },
+  "author": "Roman scheme; oval niches 17th-18th century",
+  "date": "restored",
+  "materials": [
+   "white marble",
+   "violet-grey breccia",
+   "giallo antico",
+   "verde antico breccia",
+   "pavonazzetto"
+  ],
+  "shape": "The wall strips left and right of the aedicule, up to the giant pilasters, are built of the same courses on all piers. Bottom to top: grey-white plinth 0-0.33; white ogee moulding 0.33-0.48; pavonazzetto dado 0.48-1.60; grey-white cornice 1.60-1.73; course of white pavonazzetto 1.73-2.20; then a field of verde antico breccia that forms borders round three or four inset panels, each with a 0.07 m pavonazzetto frame: low panel 2.31-3.04, large panel 3.23-5.10, upper panel 5.28-5.95; strip of two white fasciae with a dark green band between them at the height of the aedicule entablature; above it, left and right of the pediment, a square panel with a dark breccia disc (diameter about 0.95 m) in a white and rose square frame. On the RIGHT strip (toward the tomb of Umberto) the oval niche is empty and has only its console; below it, instead of a plaque, a plain orange-yellow giallo antico panel with brown wavy veins. Upper panels rose breccia.",
+  "size_m": {
+   "w": 1.15,
+   "h": 8.6,
+   "d": 0.35
+  },
+  "position": "Oval 3.46-4.79 m, panel 2.25-3.00 m above the floor; strip centre 2.6 m right of the axis.",
+  "size_basis": "measured from photo by a camera fit (pinhole model, EXIF focal length) against the exedra columns: axis distance 3.585 m, shaft 8.9 m, back wall 3.95 m behind the columns; error about 5 %",
+  "images": [
+   "east_agnes_right_oval_1.jpg",
+   "east_agnes_aedicule_1.jpg",
+   "east_agnes_aedicule_3.jpg"
+  ],
+  "sources": [
+   "https://it.wikipedia.org/wiki/Pantheon_(Roma)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "agnes_barrier",
+  "azimuth": 292.5,
+  "kind": "furniture",
+  "name": {
+   "it": "Cordoni",
+   "en": "Rope barrier",
+   "zh": "圍欄"
+  },
+  "author": null,
+  "date": "present day",
+  "materials": [
+   "brass",
+   "dark blue rope"
+  ],
+  "shape": "Same posts and rope as at the other tombs, about four posts. In some years a wooden rack with audio guides and a BASILICA sign stood in front (2016-2019); not there in 2024-2025.",
+  "size_m": {
+   "w": 5.0,
+   "h": 1.0,
+   "d": 0.3
+  },
+  "position": "About 1.2 m in front of the podium.",
+  "size_basis": "estimate",
+  "images": [
+   "east_agnes_aedicule_4.jpg",
+   "east_agnes_statue_2.jpg"
+  ],
+  "sources": [
+   "https://www.veraroma.com/chiese/pantheon/edicola-2-pantheon-roma.html"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "joseph_chapel_structure",
+  "azimuth": 315,
+  "kind": "structure",
+  "name": {
+   "it": "Cappella di S. Giuseppe di Terrasanta: parete, pareti laterali e soffitto",
+   "en": "Chapel of St Joseph in the Holy Land: walls and ceiling",
+   "zh": "聖若瑟(聖地)禮拜堂:牆面與天花"
+  },
+  "author": "seat of the Virtuosi al Pantheon since 1542/43; present look mostly 17th-18th century",
+  "date": "ancient exedra; 1661-1728",
+  "materials": [
+   "painted imitation breccia (dado)",
+   "violet-red breccia",
+   "giallo antico",
+   "verde antico breccia",
+   "pavonazzetto",
+   "painted red-brown and marbled strips"
+  ],
+  "shape": "Left and right are always as seen by a viewer who faces the wall. Exedra with a slightly curved back wall and two straight side walls. Of the THREE NICHES of the back wall only the central one is open: it is the box niche behind the altar with the statue. The two side niches are closed and carry the two large framed paintings. Back wall, bottom to top: grey bardiglio skirting 0-0.42; dado 0.42-1.94 of PAINTED imitation breccia (cream polygonal stones, 0.1-0.4 m, in a grey-violet net; matched symmetrically), with the memorial plaques let into it; stone cornice 1.94-2.16, grey; band of violet-brown breccia 2.16-2.50; picture zone 2.50-5.64: ground of violet-red breccia, then a border of dark green breccia, a pavonazzetto moulded frame and the painting; entablature 5.75-7.25 of several projecting strips of pavonazzetto with ochre veins, strongly stepped (four or five fasciae); upper zone 7.25-9.25 with dark green breccia ground and three giallo antico frames (0.3 m wide, moulded) round the three upper canvases; thin giallo cornice 9.25; zone 9.3-10.6 with alternating upright strips of plain red-brown and of cream marbled breccia, about 0.75 m wide, in the centre the INDULGENTIA plate; white cornice. In each back corner stands a giant fluted giallo antico pilaster with a white Corinthian capital that reaches to 10.6 m. Side walls: same dado and courses; below a stucco relief in a giallo frame, above a small canvas. Ceiling: flat, painted: deep coffers in cream and grey with an ochre-orange inner band and bead mouldings, dark red-brown ornament in the centre fields.",
+  "size_m": {
+   "w": 8.5,
+   "h": 12.4,
+   "d": 3.5
+  },
+  "position": "Back wall 3.45 m behind the column axes. The chapel floor is one step higher at the altar.",
+  "size_basis": "measured from photo by a camera fit against the two exedra columns; back wall 3.45 m behind the columns; error about 6 %",
+  "images": [
+   "east_joseph_chapel_1.jpg",
+   "east_joseph_chapel_2.jpg",
+   "east_joseph_chapel_3.jpg",
+   "east_joseph_chapel_4.jpg",
+   "east_joseph_chapel_5.jpg",
+   "east_joseph_vault_1.jpg",
+   "east_joseph_left_wall_1.jpg",
+   "east_joseph_right_wall_1.jpg"
+  ],
+  "sources": [
+   "https://www.accademiavirtuosi.it/history",
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+   "https://www.veraroma.com/chiese/pantheon/cappella-1-pantheon-roma.html"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "joseph_altar_table",
+  "azimuth": 315,
+  "kind": "altar",
+  "name": {
+   "it": "Mensa dell'altare",
+   "en": "Altar table",
+   "zh": "祭壇桌"
+  },
+  "author": "consecrated by Cardinal Pietro Ottoboni on 20 March 1729 (Forcella no. 1162)",
+  "date": "18th century",
+  "materials": [
+   "white marble",
+   "violet-grey breccia (front panel)",
+   "yellow-white breccia (side panels)",
+   "gilded bronze",
+   "linen cloth"
+  ],
+  "shape": "Block altar of white marble, front with three framed fields: wide centre field of dark violet-grey breccia with a bronze cross on a sunburst (0.42 m, arms with three-lobed ends, oval centre) and two upright side fields of yellow breccia with white pebbles. The two ends project a little as piers and have a stepped base; between them the base is broken and shows rough masonry (true today). White cloth with lace edge or a gold-patterned cloth on the mensa. The altar stands free: about 0.6 m behind it is the older altar wall with a dark red-brown porphyry-coloured panel at each side in a white bolection frame. Steps: one broad platform step of white-grey marble, 0.17 m high and about 4.5 m wide, on it a floor field of worn brick-red and brown tiles in front of the altar, then a second lower step of grey marble between the columns.",
+  "size_m": {
+   "w": 2.25,
+   "h": 1.0,
+   "d": 0.85
+  },
+  "position": "On the axis; front 1.45 m behind the column axes; foot on the platform at about 0.32 m, mensa top at 1.32 m.",
+  "size_basis": "measured from photo by a camera fit against the two exedra columns; back wall 3.45 m behind the columns; error about 6 %",
+  "inscription": "PETRVS EPVS SABIN CARD OTTHOBONVS S. R. E. VICECANC ALTARE HOC CONSECRAVIT DIE XX MARTII MDCCXXIX   (consecration text after Forcella; not visible in photos)",
+  "images": [
+   "east_joseph_altar_1.jpg",
+   "east_joseph_altar_2.jpg",
+   "east_joseph_altar_3.jpg",
+   "east_joseph_chapel_1.jpg"
+  ],
+  "sources": [
+   "https://archive.org/details/iscrizionidelle01forcgoog",
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "joseph_gradine_tabernacle",
+  "azimuth": 315,
+  "kind": "altar",
+  "name": {
+   "it": "Gradini e tabernacolo",
+   "en": "Altar shelves and tabernacle",
+   "zh": "祭壇階架與聖體櫃"
+  },
+  "author": null,
+  "date": "18th century",
+  "materials": [
+   "dark green breccia (verde antico)",
+   "giallo and pavonazzetto mouldings",
+   "gilded bronze door"
+  ],
+  "shape": "Two shelves, the upper set back, each a dark green breccia band with cream-ochre mouldings and S-curved ends. In the centre a small tabernacle between them: two green breccia piers under a giallo cornice, gilded door with a relief of a chalice with host and rays under a round arch. Above the shelves: base of the statue aedicule, a green breccia band between two pavonazzetto mouldings, concave in the middle.",
+  "size_m": {
+   "w": 4.1,
+   "h": 0.5,
+   "d": 0.4
+  },
+  "position": "Shelves 1.38-1.86 m above the floor; tabernacle 0.60 wide, 1.45-1.83 m.",
+  "size_basis": "measured from photo by a camera fit against the two exedra columns; back wall 3.45 m behind the columns; error about 6 %",
+  "images": [
+   "east_joseph_altar_2.jpg",
+   "east_joseph_altar_1.jpg",
+   "east_joseph_chapel_1.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Πάνθεον_Ρώμης_2025-10-14_0386.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "joseph_candlesticks",
+  "azimuth": 315,
+  "kind": "lamp",
+  "name": {
+   "it": "Quattro candelieri",
+   "en": "Four altar candlesticks",
+   "zh": "四座祭壇燭臺"
+  },
+  "author": null,
+  "date": "18th-19th century",
+  "materials": [
+   "dark bronze or iron",
+   "white candles"
+  ],
+  "shape": "Tall thin candlesticks: triangular foot with volutes and claws, long baluster stem with two knots, wide flat drip pan with a scalloped edge; long thin white candle.",
+  "size_m": {
+   "w": 0.2,
+   "h": 0.93,
+   "d": 0.2
+  },
+  "position": "On the back edge of the mensa and shelves at x = -1.17, -0.60, +0.50, +1.12 m; stem 1.40-2.33 m, candles to 3.05 m.",
+  "size_basis": "measured from photo by a camera fit against the two exedra columns; back wall 3.45 m behind the columns; error about 6 %",
+  "images": [
+   "east_joseph_altar_2.jpg",
+   "east_joseph_statue_1.jpg",
+   "east_joseph_altar_1.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Πάνθεον_Ρώμης_2025-10-14_0386.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "joseph_iron_stands",
+  "azimuth": 315,
+  "kind": "furniture",
+  "name": {
+   "it": "Quattro portacandele di ferro",
+   "en": "Four wrought-iron candle stands",
+   "zh": "四座鍛鐵燭架"
+  },
+  "author": null,
+  "date": "20th century",
+  "materials": [
+   "black wrought iron"
+  ],
+  "shape": "Round flat disc (0.28 m) with small scrolls below, twisted stem, three-legged foot.",
+  "size_m": {
+   "w": 0.28,
+   "h": 0.6,
+   "d": 0.28
+  },
+  "position": "On the platform, two on each side of the altar, about 1.3 and 1.75 m from the axis; discs at about 0.9 m above the main floor.",
+  "size_basis": "measured from photo by a camera fit against the two exedra columns; back wall 3.45 m behind the columns; error about 6 %",
+  "images": [
+   "east_joseph_altar_1.jpg",
+   "east_joseph_chapel_1.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Πάνθεον_Ρώμης_2025-10-14_0386.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "joseph_statue_aedicule",
+  "azimuth": 315,
+  "kind": "structure",
+  "name": {
+   "it": "Edicola della statua",
+   "en": "Aedicule of the statue",
+   "zh": "雕像神龕"
+  },
+  "author": null,
+  "date": "17th-18th century; the marble is partly painted imitation",
+  "materials": [
+   "violet-grey breccia (imitation)",
+   "green breccia",
+   "giallo and pavonazzetto frames"
+  ],
+  "shape": "Frame of the central niche: two pilasters set at an angle, shaft field of green breccia in a cream border, white foot block, capital with two upright volutes and a flower; heavy concave entablature of dark violet-grey veined marble, whose ends turn forward; broken segmental pediment: two curved horn-like pieces left and right, open in the middle. Niche: rectangular box with an inner moulded frame of cream pavonazzetto, plain grey plaster back and ceiling.",
+  "size_m": {
+   "w": 3.1,
+   "h": 4.4,
+   "d": 0.9
+  },
+  "position": "Pilaster foot at 2.35 m, niche opening 1.78 m wide and 2.40-5.36 m high, top of the entablature 5.90 m, pediment pieces to 6.67 m.",
+  "size_basis": "measured from photo by a camera fit against the two exedra columns; back wall 3.45 m behind the columns; error about 6 %",
+  "images": [
+   "east_joseph_statue_1.jpg",
+   "east_joseph_statue_3.jpg",
+   "east_joseph_chapel_1.jpg",
+   "east_joseph_sunburst_1.jpg"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+   "https://www.veraroma.com/chiese/pantheon/cappella-1-pantheon-roma.html"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "joseph_statue",
+  "azimuth": 315,
+  "kind": "statue",
+  "name": {
+   "it": "San Giuseppe con Gesù fanciullo",
+   "en": "St Joseph with the young Jesus",
+   "zh": "聖若瑟與少年耶穌"
+  },
+  "author": "Vincenzo de' Rossi",
+  "date": "c. 1546-1550",
+  "materials": [
+   "white marble",
+   "dark metal lily and halo"
+  ],
+  "shape": "Two separate figures. Joseph, heavily larger than life, sits frontally on a block: strong bearded head turned a little to the viewer left, curly hair, thin metal ring halo behind the head. Short tunic with a fringed belt, cape with a fringed edge fastened on the breast, a big cloth across the lap that falls between the knees; bare knees and high laced sandals. His right foot is lower, his left foot rests on a small block. His left hand (viewer right) holds a thick staff that ends in a bunch of dark metal lilies at head height. On the viewer left stands Jesus, a boy of about ten, in a long girdled tunic with curls, his right hand raised in blessing, his left hand on Josephs knee; he stands on his own square pedestal with the name. Common low base with an engraved text, a small grey spotlight stands in front of it.",
+  "size_m": {
+   "w": 1.55,
+   "h": 2.55,
+   "d": 0.9
+  },
+  "position": "In the central niche: Joseph 2.46-4.96 m; pedestal of Jesus 0.41 wide, 2.40-2.90 m, Jesus 2.90-4.31 m; staff with lilies to 5.1 m.",
+  "size_basis": "measured from photo by a camera fit against the two exedra columns; back wall 3.45 m behind the columns; error about 6 %",
+  "inscription": "IESVS   (pedestal of the boy)\nS · IOSEPH · I(...) TERRA S(...)   (base, partly hidden by a lamp)",
+  "images": [
+   "east_joseph_statue_1.jpg",
+   "east_joseph_statue_3.jpg",
+   "east_joseph_statue_2.jpg",
+   "east_joseph_chapel_1.jpg"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+   "https://www.veraroma.com/chiese/pantheon/cappella-1-pantheon-roma.html",
+   "https://commons.wikimedia.org/wiki/File:Saint_Joseph_and_Child_Pantheon_Rome.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "joseph_sunburst",
+  "azimuth": 315,
+  "kind": "relief",
+  "name": {
+   "it": "Raggiera con lo Spirito Santo",
+   "en": "Gilded glory with the dove",
+   "zh": "聖靈鴿與金色光芒"
+  },
+  "author": null,
+  "date": "18th century",
+  "materials": [
+   "gilded wood",
+   "dark (almost black) dove"
+  ],
+  "shape": "Sunburst of long, unequal bundles of flat gilded rays round a centre; in the centre the dove of the Holy Spirit, nearly black, frontal, head up, wings spread and slightly lowered, tail down.",
+  "size_m": {
+   "w": 1.4,
+   "h": 1.45,
+   "d": 0.3
+  },
+  "position": "In the gap of the broken pediment; centre at about 6.75 m, from 6.10 to 7.60 m; covers the lower half of the canvas behind it.",
+  "size_basis": "measured from photo by a camera fit against the two exedra columns; back wall 3.45 m behind the columns; error about 6 %",
+  "images": [
+   "east_joseph_sunburst_1.jpg",
+   "east_joseph_vault_1.jpg",
+   "east_joseph_chapel_2.jpg"
+  ],
+  "sources": [
+   "https://www.veraroma.com/chiese/pantheon/cappella-1-pantheon-roma.html"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "joseph_adoration_shepherds",
+  "azimuth": 315,
+  "kind": "painting",
+  "name": {
+   "it": "Adorazione dei pastori",
+   "en": "Adoration of the Shepherds",
+   "zh": "牧羊人朝拜"
+  },
+  "author": "Francesco Cozza (NOT Fabrizio Chiari)",
+  "date": "1661",
+  "materials": [
+   "paint on the wall / canvas, dull surface",
+   "pavonazzetto frame with inner giallo moulding"
+  ],
+  "shape": "Upright picture. In the centre right the Virgin kneels to the right with a white veil and pale rose dress, hands on her breast, before the Child on white cloth on a stone manger. Behind the manger an old bearded shepherd in green bends over; above him a young shepherd in orange lifts one arm and stretches the other. On the left Joseph (?) sits in blue-violet and yellow with a staff, behind him a man in a dark red cloak and a bagpiper with a hat. Putti with a scroll in clouds at the top left; broken brick wall and pale sky. Muted brown and ochre tone.",
+  "size_m": {
+   "w": 2.3,
+   "h": 2.75,
+   "d": 0.05
+  },
+  "position": "Back wall LEFT of the altar aedicule: from 1.76 to 4.07 m left of the axis, 2.70-5.45 m above the floor; frame 0.17 m wide outside of this. The left column hides a part for a central viewer.",
+  "size_basis": "measured from photo by a camera fit against the two exedra columns; back wall 3.45 m behind the columns; error about 6 %",
+  "images": [
+   "east_art_cozza_adoration_shepherds.jpg",
+   "east_joseph_chapel_4.jpg",
+   "east_joseph_chapel_1.jpg"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+   "https://www.veraroma.com/chiese/pantheon/cappella-1-pantheon-roma.html",
+   "https://www.accademiavirtuosi.it/history",
+   "https://romapedia.blogspot.com/2017/12/pantheon-third-part.html"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "joseph_adoration_magi",
+  "azimuth": 315,
+  "kind": "painting",
+  "name": {
+   "it": "Adorazione dei Magi",
+   "en": "Adoration of the Magi",
+   "zh": "三王朝拜"
+  },
+  "author": "Francesco Cozza (NOT Fabrizio Chiari)",
+  "date": "1661",
+  "materials": [
+   "paint on the wall / canvas, dull surface",
+   "pavonazzetto frame with inner giallo moulding"
+  ],
+  "shape": "Upright picture. On the left the Virgin sits in green and rose with the Child on her knee, Joseph in yellow behind her. The oldest king kneels in the centre right in a lilac tunic and orange mantle and offers a box. Behind: a king in a green turban and dusky rose cloak; on the right the Moorish king with a white turban and pale blue skirt, other heads behind him. Stepped broken wall, large column, small star at the top.",
+  "size_m": {
+   "w": 2.3,
+   "h": 2.75,
+   "d": 0.05
+  },
+  "position": "Back wall RIGHT of the altar aedicule, mirror position of the Shepherds.",
+  "size_basis": "measured from photo by a camera fit against the two exedra columns; back wall 3.45 m behind the columns; error about 6 %",
+  "images": [
+   "east_art_cozza_adoration_magi.jpg",
+   "east_joseph_chapel_3.jpg",
+   "east_joseph_chapel_1.jpg",
+   "east_joseph_right_wall_1.jpg"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+   "https://www.veraroma.com/chiese/pantheon/cappella-1-pantheon-roma.html",
+   "https://www.accademiavirtuosi.it/history",
+   "https://romapedia.blogspot.com/2017/12/pantheon-third-part.html"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "joseph_dream_relief",
+  "azimuth": 315,
+  "kind": "relief",
+  "name": {
+   "it": "Sogno di san Giuseppe",
+   "en": "Dream of St Joseph",
+   "zh": "聖若瑟之夢"
+  },
+  "author": "Paolo Benaglia",
+  "date": "1728",
+  "materials": [
+   "white stucco, cream",
+   "giallo antico frame"
+  ],
+  "shape": "Upright high relief. Joseph sits asleep in the lower half, turned to the right, head on his right hand, bearded, wide cloak, a long staff runs diagonally from the upper left to the lower right in front of him. An angel in flight comes from the upper left, body stretched, one arm bent down with the hand near Josephs head, the other hand points up. Two cherub heads in clouds at the top left corner. Behind Joseph on the left, in low relief, the Virgin in a doorway; roof beams and a simple hut wall on the right; tools and a basket at the bottom left.",
+  "size_m": {
+   "w": 1.45,
+   "h": 2.8,
+   "d": 0.35
+  },
+  "position": "On the LEFT side wall (straight wall between giant pilaster and corner pilaster), about 2.6-5.5 m above the floor. In a moulded giallo antico frame 0.18 m wide. Seen only at an angle from the rotunda.",
+  "size_basis": "estimate from the picture zone of the back wall; proportion from photo",
+  "images": [
+   "east_joseph_left_wall_1.jpg",
+   "east_joseph_chapel_5.jpg"
+  ],
+  "sources": [
+   "https://www.veraroma.com/chiese/pantheon/cappella-1-pantheon-roma.html",
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+   "https://romapedia.blogspot.com/2017/12/pantheon-third-part.html"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "joseph_rest_on_flight_relief",
+  "azimuth": 315,
+  "kind": "relief",
+  "name": {
+   "it": "Riposo nella fuga in Egitto",
+   "en": "Rest on the Flight into Egypt",
+   "zh": "逃往埃及途中休息"
+  },
+  "author": "Carlo Monaldi",
+  "date": "1728",
+  "materials": [
+   "white stucco, cream",
+   "giallo antico frame"
+  ],
+  "shape": "Upright high relief. A large palm tree with thick drooping leaves and a bunch of dates fills the upper half. Below left the Virgin sits on rocks, veiled, looks down; the naked Child stands or half sits on her lap and lifts one hand to Joseph. Joseph stands behind on the right, bearded, bends down to the Child, long cloak. On the right edge in low relief one or two small angels with the donkey or fruit; plants and rocks at the bottom.",
+  "size_m": {
+   "w": 1.45,
+   "h": 2.8,
+   "d": 0.35
+  },
+  "position": "On the RIGHT side wall, mirror position of the Dream.",
+  "size_basis": "estimate from the picture zone of the back wall; proportion from photo",
+  "images": [
+   "east_joseph_rest_on_flight_1.jpg",
+   "east_joseph_rest_on_flight_2.jpg",
+   "east_joseph_chapel_5.jpg"
+  ],
+  "sources": [
+   "https://www.veraroma.com/chiese/pantheon/cappella-1-pantheon-roma.html",
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+   "https://commons.wikimedia.org/wiki/File:Relief_of_the_Rest_on_the_Flight_into_Egypt,_Pantheon,_Rome.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "joseph_cumaean_sibyl",
+  "azimuth": 315,
+  "kind": "painting",
+  "name": {
+   "it": "Sibilla Cumana",
+   "en": "Cumaean Sibyl",
+   "zh": "庫邁女先知"
+  },
+  "author": "Ludovico Gimignani",
+  "date": "1674",
+  "materials": [
+   "oil on canvas",
+   "thin red-brown wooden inner frame",
+   "giallo antico moulded frame 0.3 m wide"
+  ],
+  "shape": "Small wide canvas, very dark; seated female figure in red-orange and white at an angle, details not legible in free photos.",
+  "size_m": {
+   "w": 1.45,
+   "h": 1.3,
+   "d": 0.05
+  },
+  "position": "LEFT side wall above the Dream of St Joseph, 7.4-8.7 m.",
+  "size_basis": "measured from photo by a camera fit against the two exedra columns; back wall 3.45 m behind the columns; error about 6 %",
+  "images": [
+   "east_art_sibyl_cumaean_reconstruction.jpg",
+   "east_joseph_left_wall_1.jpg",
+   "east_joseph_chapel_4.jpg"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+   "https://romapedia.blogspot.com/2017/12/pantheon-third-part.html",
+   "https://www.accademiavirtuosi.it/history"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "joseph_moses",
+  "azimuth": 315,
+  "kind": "painting",
+  "name": {
+   "it": "Mosè",
+   "en": "Moses",
+   "zh": "摩西"
+  },
+  "author": "Francesco Rosa",
+  "date": "1674",
+  "materials": [
+   "oil on canvas",
+   "thin red-brown wooden inner frame",
+   "giallo antico moulded frame 0.3 m wide"
+  ],
+  "shape": "Wide canvas, almost black today. A bald or grey head, an outstretched arm and a hand on a tablet are visible in the left half; the rest is not legible. With side light the surface looks uniform brown-grey.",
+  "size_m": {
+   "w": 2.44,
+   "h": 1.31,
+   "d": 0.05
+  },
+  "position": "Back wall, LEFT of the three upper canvases, 7.41-8.72 m.",
+  "size_basis": "measured from photo by a camera fit against the two exedra columns; back wall 3.45 m behind the columns; error about 6 %",
+  "images": [
+   "east_art_moses_rosa_reconstruction.jpg",
+   "east_joseph_chapel_4.jpg",
+   "east_joseph_vault_1.jpg"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+   "https://romapedia.blogspot.com/2017/12/pantheon-third-part.html",
+   "https://www.accademiavirtuosi.it/history"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "joseph_eternal_father",
+  "azimuth": 315,
+  "kind": "painting",
+  "name": {
+   "it": "Eterno Padre",
+   "en": "Eternal Father",
+   "zh": "永恆天父"
+  },
+  "author": "Giovanni Peruzzini",
+  "date": "1674",
+  "materials": [
+   "oil on canvas",
+   "thin red-brown wooden inner frame",
+   "giallo antico moulded frame 0.3 m wide"
+  ],
+  "shape": "Almost square canvas; God the Father with angels in brown clouds, dark; strong light reflections make it look grey-white. The gilded rays cover the lower half.",
+  "size_m": {
+   "w": 1.41,
+   "h": 1.31,
+   "d": 0.05
+  },
+  "position": "Back wall, CENTRE of the upper zone, 7.41-8.72 m.",
+  "size_basis": "measured from photo by a camera fit against the two exedra columns; back wall 3.45 m behind the columns; error about 6 %",
+  "images": [
+   "east_art_eternal_father_reconstruction.jpg",
+   "east_joseph_vault_1.jpg",
+   "east_joseph_chapel_4.jpg"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+   "https://romapedia.blogspot.com/2017/12/pantheon-third-part.html",
+   "https://www.accademiavirtuosi.it/history"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "joseph_david",
+  "azimuth": 315,
+  "kind": "painting",
+  "name": {
+   "it": "Re Davide",
+   "en": "King David",
+   "zh": "大衛王"
+  },
+  "author": "Luigi Garzi",
+  "date": "1674",
+  "materials": [
+   "oil on canvas",
+   "thin red-brown wooden inner frame",
+   "giallo antico moulded frame 0.3 m wide"
+  ],
+  "shape": "Wide canvas. David half lies on clouds, crowned, bearded, in grey-blue armour or tunic and a large orange-red mantle; he writes with a quill in a book that a winged angel holds on the left; a putto with a scroll (BENEDICTVS ES ET BENE...) at the lower left; bare feet with sandals. Dark olive-brown sky.",
+  "size_m": {
+   "w": 2.44,
+   "h": 1.31,
+   "d": 0.05
+  },
+  "position": "Back wall, RIGHT of the three upper canvases, 7.41-8.72 m.",
+  "size_basis": "measured from photo by a camera fit against the two exedra columns; back wall 3.45 m behind the columns; error about 6 %",
+  "images": [
+   "east_art_david_garzi.jpg",
+   "east_joseph_right_wall_1.jpg",
+   "east_joseph_chapel_3.jpg"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+   "https://romapedia.blogspot.com/2017/12/pantheon-third-part.html",
+   "https://www.accademiavirtuosi.it/history"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "joseph_erythraean_sibyl",
+  "azimuth": 315,
+  "kind": "painting",
+  "name": {
+   "it": "Sibilla Eritrea",
+   "en": "Erythraean Sibyl",
+   "zh": "厄立特里亞女先知"
+  },
+  "author": "Giovanni Andrea Carlone",
+  "date": "1674",
+  "materials": [
+   "oil on canvas",
+   "thin red-brown wooden inner frame",
+   "giallo antico moulded frame 0.3 m wide"
+  ],
+  "shape": "Small wide canvas, dark. No free photo shows it.",
+  "size_m": {
+   "w": 1.45,
+   "h": 1.3,
+   "d": 0.05
+  },
+  "position": "RIGHT side wall above the Rest on the Flight, 7.4-8.7 m.",
+  "size_basis": "estimate, same as the opposite canvas",
+  "images": [
+   "east_art_sibyl_erythraean_reconstruction.jpg",
+   "east_joseph_chapel_5.jpg"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+   "https://romapedia.blogspot.com/2017/12/pantheon-third-part.html",
+   "https://www.accademiavirtuosi.it/history"
+  ],
+  "confidence": "low"
+ },
+ {
+  "id": "joseph_indulgentia_plate",
+  "azimuth": 315,
+  "kind": "inscription",
+  "name": {
+   "it": "Targa INDVLGENTIA",
+   "en": "INDVLGENTIA plate",
+   "zh": "全大赦銘牌"
+  },
+  "author": null,
+  "date": "18th century",
+  "materials": [
+   "white marble or painted imitation"
+  ],
+  "shape": "Rectangular plate with a triple moulded frame, dark letters, three centred lines; it covers parts of two red-brown strips and the pale strip between them.",
+  "size_m": {
+   "w": 1.3,
+   "h": 0.72,
+   "d": 0.05
+  },
+  "position": "Back wall, on the axis, in the strip zone, 9.35-10.05 m.",
+  "size_basis": "measured from photo by a camera fit against the two exedra columns; back wall 3.45 m behind the columns; error about 6 %",
+  "inscription": "INDVLGENTIA\nPLENARIA PERPETVA\nPRO VIVIS ET DEFVNCTIS",
+  "images": [
+   "east_art_indulgentia_plate.jpg",
+   "east_joseph_vault_1.jpg",
+   "east_joseph_chapel_2.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Pantheon_architecture_(45696759114).jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "joseph_belletti_plaque",
+  "azimuth": 315,
+  "kind": "inscription",
+  "name": {
+   "it": "Lapide di Domenico Belletti",
+   "en": "Plaque of Domenico Belletti",
+   "zh": "多梅尼科·貝萊蒂紀念碑"
+  },
+  "author": null,
+  "date": "1718",
+  "materials": [
+   "white marble",
+   "rose-violet breccia frame"
+  ],
+  "shape": "White slab in a projecting moulded frame of rose breccia (0.1 m wide); sixteen lines.",
+  "size_m": {
+   "w": 0.95,
+   "h": 0.91,
+   "d": 0.06
+  },
+  "position": "Back wall, dado LEFT of the altar, farther from the altar: from 3.75 to 4.7 m left of the axis, 0.9-1.8 m high.",
+  "size_basis": "measured from photo against the Corelli plaque",
+  "inscription": "D · O · M\nMEMORIÆ ET PIETATI\nDOMINICI BELLETTI PICTORIS\nQVI\nVEN · CONFRITATEM S · IOSEPHI\nHÆREDEM VNALEM INSTITVIT\nONERE TAMEN EIDEM INIVNCTO\nDOTANDI QVOLIBET ANNO SEX PVELLAS\nVT EX TESTAMENTO PER ACTA\nGALASII CVR · CAP · NOT ·\nSVB DIE XXV IVLII MDCCXV ROGAT ·\nMONVMENTVM HOC\nQVOD ADHVC EI VIVENTI A CONFRIBVS\nCONCESSVM FVERAT\nREGENS ET ADIVNCTI EIVSDEM CONFRITATIS\nPOSVERE ANNO SALVTIS MDCCXVIII",
+  "images": [
+   "east_art_belletti_plaque.jpg",
+   "east_joseph_plaques_left_1.jpg"
+  ],
+  "sources": [
+   "https://archive.org/details/iscrizionidelle01forcgoog",
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "joseph_corelli_plaque",
+  "azimuth": 315,
+  "kind": "inscription",
+  "name": {
+   "it": "Lapide di Arcangelo Corelli",
+   "en": "Plaque of Arcangelo Corelli",
+   "zh": "阿爾坎傑洛·科雷利紀念碑"
+  },
+  "author": null,
+  "date": "1713",
+  "materials": [
+   "white marble, yellowish"
+  ],
+  "shape": "Unframed slab, flush with the dado, eighteen lines of different size.",
+  "size_m": {
+   "w": 0.93,
+   "h": 0.66,
+   "d": 0.02
+  },
+  "position": "Back wall, dado LEFT of the altar, next to it: 2.55-3.48 m left of the axis, 1.08-1.72 m high.",
+  "size_basis": "measured from photo by a camera fit against the two exedra columns; back wall 3.45 m behind the columns; error about 6 %",
+  "inscription": "D · O · M\nARCANGELO CORELLIO E FVSIGNANO\nPHILIPPI WILLELMI COMITIS PALATINI RHENI\nS · R · I · PRINCIPIS AC ELECTORIS\nBENEFICENTIA\nMARCHIONI DE LADENSBOVRG\nQVOD EXIMIIS ANIMI DOTIBVS\nET INCOMPARABILI IN MVSICIS MODVLIS PERITIA\nSVMMIS PONTIFICIBVS APPRIME CARVS\nITALIÆ ATQVE EXTERIS NATIONIBVS ADMIRATIONI FVERIT\nINDVLGENTE CLEMENTE XI P · O · M\nPETRVS CARDINALIS OTTHOBONVS S · R · E · VIC · CAN ·\nET GALLIARVM PROTECTOR\nLIIRISTI CELEBERRIMO\nINTER FAMILIARES SVOS IAM DIV ADSCITO\nEIVS NOMEN IMMORTALITATI COMMENDATVRVS\nM · P · C\nVIXIT ANNOS LIX MENS · X DIES XX\nOBIIT VI ID · IANVARII ANNOS SAL · MDCCXIII",
+  "images": [
+   "east_art_corelli_plaque.jpg",
+   "east_joseph_plaques_left_1.jpg",
+   "east_joseph_altar_1.jpg"
+  ],
+  "sources": [
+   "https://archive.org/details/iscrizionidelle01forcgoog",
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "joseph_baronino_plaque",
+  "azimuth": 315,
+  "kind": "inscription",
+  "name": {
+   "it": "Lapide di Bartolomeo Baronino",
+   "en": "Plaque of Bartolomeo Baronino",
+   "zh": "巴爾托洛梅奧·巴羅尼諾紀念碑"
+  },
+  "author": null,
+  "date": "1554",
+  "materials": [
+   "white marble"
+  ],
+  "shape": "Unframed slab; its left side is covered by the end of the altar shelves. A small engraved leaf after the last word.",
+  "size_m": {
+   "w": 0.85,
+   "h": 0.52,
+   "d": 0.02
+  },
+  "position": "Back wall, dado RIGHT of the altar, next to it: 2.0-2.84 m right of the axis, 1.22-1.75 m high.",
+  "size_basis": "measured from photo by a camera fit against the two exedra columns; back wall 3.45 m behind the columns; error about 6 %",
+  "inscription": "D · O · M\nBARTHOLOMEO BARONINO CASALEN ·\nMONTISFERRATI ARCHITECTO CELEBER\nRIMO IMPIA MORTE PREVENTO ANNO\nETATIS SVE · XLIII DIE · VI SEPTEMB ·\nM · D · LIIII\nBARTHOLINVS · ET IO FRANCISCVS\nFRATRES POSVERVNT",
+  "images": [
+   "east_art_baronino_plaque.jpg",
+   "east_joseph_plaques_right_2.jpg"
+  ],
+  "sources": [
+   "https://archive.org/details/iscrizionidelle01forcgoog",
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "joseph_perino_plaque",
+  "azimuth": 315,
+  "kind": "inscription",
+  "name": {
+   "it": "Lapide di Perin del Vaga",
+   "en": "Plaque of Perin del Vaga",
+   "zh": "佩林·德爾·瓦加紀念碑"
+  },
+  "author": null,
+  "date": "1547",
+  "materials": [
+   "grey-white veined marble"
+  ],
+  "shape": "Unframed upright slab with blue-grey veins; seventeen lines, the last four (a distich pair) smaller.",
+  "size_m": {
+   "w": 0.72,
+   "h": 0.77,
+   "d": 0.02
+  },
+  "position": "Back wall, dado RIGHT of the altar, second plaque: from 2.87 to 3.6 m right of the axis, 1.05-1.85 m high.",
+  "size_basis": "measured from photo by a camera fit against the two exedra columns; back wall 3.45 m behind the columns; error about 6 %",
+  "inscription": "D · O · M\nPERINO · BONACCVRSIO · VAGAE · FLOREN\nQVI · INGENIO · ET · ARTE · CLARISS\nEGREGIOS · PERMVLTOS · PICTORES\nPLASTAS · FERE · OMNES\nSVPERAVIT\nCATHARINA · PENNA · CONIVGI\nLAVINIA · BONACCVRSIA · PATRI\nIOSEPVS · CINCIVS · BELGA\nSOCERO · CARISS · ET · OPT\nPOSVERVNT\nVIXIT · ANN · XLVI · M · III · D · XXI\nOBIIT · XIII · KAL · NOVEMB\nANNO · CHRISTI · MDXLVII\nCERTANTEM · CVM · TE · SECVM · NATVRA · VIDERET\nIRATA · IN · TENEBRAS · MISIT · ET · AD · TVMVLVM\nAT · TVMVLVS · SI · TE · TEGIT · ET · PERINE · TENEBRAE\nET · TENEBRAE · ET · TVMVLVS · NON · TVA · FACTA · TEGVNT",
+  "images": [
+   "east_art_perino_plaque.jpg",
+   "east_joseph_plaques_right_1.jpg",
+   "east_joseph_plaques_right_2.jpg"
+  ],
+  "sources": [
+   "https://archive.org/details/iscrizionidelle01forcgoog",
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "joseph_zuccari_plaque",
+  "azimuth": 315,
+  "kind": "inscription",
+  "name": {
+   "it": "Lapide di Taddeo Zuccari",
+   "en": "Plaque of Taddeo Zuccari",
+   "zh": "塔代奧·祖卡里紀念碑"
+  },
+  "author": "set by his brother Federico Zuccari",
+  "date": "1566",
+  "materials": [
+   "white marble, stained"
+  ],
+  "shape": "Unframed wide slab, fourteen lines, the last two smaller.",
+  "size_m": {
+   "w": 0.92,
+   "h": 0.55,
+   "d": 0.02
+  },
+  "position": "Back wall, dado RIGHT of the altar, third and outermost plaque: about 3.75-4.65 m right of the axis, 1.05-1.6 m high.",
+  "size_basis": "measured from photo against the Perino plaque",
+  "inscription": "D · O · M\nTADÆO ZVCCARO · IN OPPIDO · DIVI ANGELI ·\nAD RIPAS METAVRI · NATO\nPICTORI EXIMIO\nVT PATRIA · MORIBVS · PICTVRA · RAPHAELI\nVRBINATI SIMILLIMO · ET VT ILLE NATALI\nDIE · ET POST ANNVM SEPTIMVM · ET TRIGE ·\nSIMVM · VITA FVNCTO · ITA TVMVLVM\nEIDEM PROXIMVM\nFOEDERICVS · FRATRI SVAVISS · MOERENS\nPOS · ANNO CHRISTIANAE SAL ·\nM · D · LXVI ·\nMAGNA · QVOD IN MAGNO · TIMVIT · RAPHAELE PERÆQVE\nTADÆO · IN MAGNO · PERTIMVIT GENITRIX ·",
+  "images": [
+   "east_art_zuccari_plaque.jpg",
+   "east_joseph_plaques_right_1.jpg"
+  ],
+  "sources": [
+   "https://archive.org/details/iscrizionidelle01forcgoog",
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "joseph_vacca_plaque",
+  "azimuth": 315,
+  "kind": "inscription",
+  "name": {
+   "it": "Lapide di Flaminio Vacca",
+   "en": "Plaque of Flaminio Vacca",
+   "zh": "弗拉米尼奧·瓦卡紀念碑"
+  },
+  "author": null,
+  "date": "1605",
+  "materials": [
+   "grey-green slate-like marble"
+  ],
+  "shape": "Unframed, dark grey-green, almost square; large plain capitals, five lines, lower quarter empty.",
+  "size_m": {
+   "w": 0.55,
+   "h": 0.5,
+   "d": 0.02
+  },
+  "position": "LEFT side wall of the chapel, near the giant pilaster, directly under the dado cornice (1.45-1.94 m). Position found by matching the step in the cornice and the painted breccia pattern with a wide photo.",
+  "size_basis": "measured from photo against the dado height; position by pattern match",
+  "inscription": "D · O · M\nFLAMINIO VACCÆ\nSCVLPTORI ROMAN ·\nQVI IN OPERIBVS QVÆ FECIT\nNVSQVAM SIBI SATISFECIT",
+  "images": [
+   "east_art_vacca_plaque.jpg",
+   "east_joseph_vacca_plaque_1.jpg"
+  ],
+  "sources": [
+   "https://archive.org/details/iscrizionidelle01forcgoog",
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "joseph_floor_discs",
+  "azimuth": 315,
+  "kind": "inscription",
+  "name": {
+   "it": "Due chiusini sepolcrali di granito",
+   "en": "Two granite tomb covers in the floor",
+   "zh": "地板兩個花崗岩墓蓋"
+  },
+  "author": null,
+  "date": "16th-17th century",
+  "materials": [
+   "grey granite",
+   "orange-pink stone surround"
+  ],
+  "shape": "Round flat grey granite cover, about 0.75 m, in a square field of orange-pink marble, flush with the white floor. Forcella (no. 1149) records a circular text on both covers.",
+  "size_m": {
+   "w": 0.95,
+   "h": 0.0,
+   "d": 0.95
+  },
+  "position": "In the chapel floor, one on the right between altar and right side wall (visible in photos), the other probably in the mirror position on the left.",
+  "size_basis": "estimate",
+  "inscription": "SOC · S · IOSEP · TERRA · S(ANCT)Æ   (engraved in a circle, after Forcella)",
+  "images": [
+   "east_joseph_chapel_1.jpg"
+  ],
+  "sources": [
+   "https://archive.org/details/iscrizionidelle01forcgoog",
+   "https://www.veraroma.com/chiese/pantheon/cappella-1-pantheon-roma.html"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "joseph_signs_and_barrier",
+  "azimuth": 315,
+  "kind": "furniture",
+  "name": {
+   "it": "Cartelli, cassetta delle offerte e cordoni",
+   "en": "Signs, offering box and barrier",
+   "zh": "告示牌、奉獻箱與圍欄"
+  },
+  "author": "Basilica S. Maria ad Martyres",
+  "date": "present day",
+  "materials": [
+   "white printed boards",
+   "grey steel posts",
+   "brass box",
+   "rope"
+  ],
+  "shape": "(1) Two white signs 0.55 x 0.8 m in thin grey frames on two thin legs, total height 1.75 m. (2) Square brass-coloured offering box on a pier, 0.95 m high, with a blue label OFFERTE. (3) Small white label stand. (4) Brass posts with dark rope in a line across the opening; thin ropes from the giant pilasters into the chapel. Some years a hand cart or yellow machine is parked behind the right column: leave it out.",
+  "size_m": {
+   "w": 9.0,
+   "h": 1.75,
+   "d": 0.5
+  },
+  "position": "Signs directly in front of the two columns; box on the axis between the columns, 1 m in front.",
+  "size_basis": "estimate",
+  "inscription": "BASILICA\nSANTA MARIA AD MARTYRES\nLUOGO SACRO\nMANTENERE IL SILENZIO\nSACRED PLACE\nSILENCE PLEASE\nPANTHEON",
+  "images": [
+   "east_joseph_altar_3.jpg",
+   "east_joseph_chapel_5.jpg"
+  ],
+  "sources": [
+   "https://www.veraroma.com/chiese/pantheon/cappella-1-pantheon-roma.html"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "camassei_aedicule_structure",
+  "azimuth": 337.5,
+  "kind": "structure",
+  "name": {
+   "it": "Edicola dell'Assunzione: architettura e marmi",
+   "en": "Aedicule of the Assumption: architecture and marbles",
+   "zh": "聖母升天神龕:建築與大理石"
+  },
+  "author": "Roman",
+  "date": "2nd century, restored",
+  "materials": [
+   "giallo antico (pale, rose veins)",
+   "pavonazzetto",
+   "verde antico breccia",
+   "white marble"
+  ],
+  "shape": "Columns: FLUTED pale giallo antico with rose-violet veins; behind them fluted giallo antico pilasters. Pediment TRIANGULAR, white, dark tympanum; dark frieze. Niche frame: pavonazzetto and giallo pieces, cream with violet veins, mitred; green breccia strip beside it. The painting closes the whole niche opening, flush with the frame: no depth. Podium: white cornice, front of white-cream pavonazzetto with vertical black-violet veins, book-matched, and at the left a darker dense breccia; white moulding and plain plinth below. No altar table.",
+  "size_m": {
+   "w": 4.05,
+   "h": 8.2,
+   "d": 1.45
+  },
+  "position": "As the Raphael aedicule: podium top 1.73, column foot 2.02, niche opening 1.71 x 3.35 m.",
+  "size_basis": "measured from photo by a camera fit against the side-wall courses; checked with the rope post, which comes out 1.00 m high; error about 6 % (transferred from azimuth 247.5)",
+  "images": [
+   "east_camassei_aedicule_1.jpg",
+   "east_camassei_aedicule_2.jpg",
+   "east_camassei_aedicule_3.jpg",
+   "east_context_1.jpg"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+   "https://www.veraroma.com/chiese/pantheon/edicola-1-pantheon-roma.html"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "camassei_assumption",
+  "azimuth": 337.5,
+  "kind": "painting",
+  "name": {
+   "it": "Assunzione della Vergine",
+   "en": "Assumption of the Virgin",
+   "zh": "聖母升天"
+  },
+  "author": "Andrea Camassei",
+  "date": "1638",
+  "materials": [
+   "oil on canvas, dark, glossy",
+   "thin orange-brown wooden strip as inner frame"
+  ],
+  "shape": "Tall upright canvas. In the upper third the Virgin flies up in front of an orange-red sky: arms wide open, her right arm raised to the upper left, her left arm stretched to the right, face turned up; rose dress, yellow-white veil, wide deep blue mantle that falls to the middle of the picture. Dark cloud at the upper right. Around her cherubs: two on the right push her up, one on the left; in the middle a naked putto with a yellow cloth lifts one arm over his head. Lower third very dark: the open stone tomb with a white shroud on its edge at the left and a slanting lid; nearly black foreground.",
+  "size_m": {
+   "w": 1.68,
+   "h": 3.3,
+   "d": 0.03
+  },
+  "position": "In the niche opening, 2.05-5.35 m above the floor.",
+  "size_basis": "measured from photo by a camera fit against the side-wall courses; checked with the rope post, which comes out 1.00 m high; error about 6 %",
+  "images": [
+   "east_art_assumption.jpg",
+   "east_camassei_aedicule_2.jpg",
+   "east_camassei_aedicule_3.jpg"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+   "https://www.veraroma.com/chiese/pantheon/edicola-1-pantheon-roma.html"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "camassei_wall_panels",
+  "azimuth": 337.5,
+  "kind": "structure",
+  "name": {
+   "it": "Specchiature laterali",
+   "en": "Wall panels left and right",
+   "zh": "兩側牆面鑲板"
+  },
+  "author": "Roman scheme, restored",
+  "date": "restored",
+  "materials": [
+   "africano breccia (dark violet-grey with grey-rose stones)",
+   "giallo antico",
+   "verde antico breccia",
+   "pavonazzetto"
+  ],
+  "shape": "The wall strips left and right of the aedicule, up to the giant pilasters, are built of the same courses on all piers. Bottom to top: grey-white plinth 0-0.33; white ogee moulding 0.33-0.48; pavonazzetto dado 0.48-1.60; grey-white cornice 1.60-1.73; course of white pavonazzetto 1.73-2.20; then a field of verde antico breccia that forms borders round three or four inset panels, each with a 0.07 m pavonazzetto frame: low panel 2.31-3.04, large panel 3.23-5.10, upper panel 5.28-5.95; strip of two white fasciae with a dark green band between them at the height of the aedicule entablature; above it, left and right of the pediment, a square panel with a dark breccia disc (diameter about 0.95 m) in a white and rose square frame. On this pier there are NO oval niches: the large panel on both sides is a flat upright rectangle of dark violet breccia with big grey-rose stones, book-matched, in a white frame (about 0.95 x 1.9 m). Low panel: orange-yellow giallo antico. Upper panel: pale rose breccia.",
+  "size_m": {
+   "w": 1.15,
+   "h": 8.6,
+   "d": 0.1
+  },
+  "position": "Left and right of the aedicule, 1.95-3.1 m from the axis; large panel 3.2-5.1 m high.",
+  "size_basis": "measured from photo by a camera fit (pinhole model, EXIF focal length) against the exedra columns: axis distance 3.585 m, shaft 8.9 m, back wall 3.95 m behind the columns; error about 5 %",
+  "images": [
+   "east_camassei_side_panel_1.jpg",
+   "east_camassei_aedicule_1.jpg",
+   "east_camassei_aedicule_3.jpg"
+  ],
+  "sources": [
+   "https://it.wikipedia.org/wiki/Pantheon_(Roma)"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "pilaster_station_viii",
+  "azimuth": 349,
+  "kind": "relief",
+  "name": {
+   "it": "Via Crucis, stazione VIII",
+   "en": "Station of the Cross VIII",
+   "zh": "苦路第 VIII 處"
+  },
+  "author": "Federico Severino",
+  "date": "installed between May 2010 and April 2011 (photos of 2007 and May 2010 show the crosses only); work of a living artist: reference only, do not use the photo as a texture",
+  "materials": [
+   "bronze, brown patina"
+  ],
+  "shape": "Almost square bronze relief with a flat raised frame: cross tilted to the right, crown of thorns round a face at the crossing, a plant at the left, a crowd of small women below right; text on the lower edge. A small bronze plate with the Roman number and a pin hangs under the panel.",
+  "size_m": {
+   "w": 0.86,
+   "h": 0.77,
+   "d": 0.12
+  },
+  "position": "On the front of the giant pilaster, centred, 2.95-3.72 m above the floor (hangs over the flutes).",
+  "size_basis": "measured from photo by a camera fit (pinhole model, EXIF focal length) against the exedra columns: axis distance 3.585 m, shaft 8.9 m, back wall 3.95 m behind the columns; error about 5 %",
+  "inscription": "IN ARIDO QVID FIET",
+  "images": [
+   "east_pilaster_station_1.jpg"
+  ],
+  "sources": [
+   "https://cultura.gov.it/evento/la-via-crucis-al-pantheon-larte-incontra-la-fede"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "pilaster_station_ix",
+  "azimuth": 326,
+  "kind": "relief",
+  "name": {
+   "it": "Via Crucis, stazione IX",
+   "en": "Station of the Cross IX",
+   "zh": "苦路第 IX 處"
+  },
+  "author": "Federico Severino",
+  "date": "installed between May 2010 and April 2011 (photos of 2007 and May 2010 show the crosses only); work of a living artist: reference only, do not use the photo as a texture",
+  "materials": [
+   "bronze, brown patina"
+  ],
+  "shape": "Almost square bronze relief with a flat raised frame: cross lies diagonally from the upper left, ring with the head at the lower right, small figures at the lower left. A small bronze plate with the Roman number and a pin hangs under the panel.",
+  "size_m": {
+   "w": 0.86,
+   "h": 0.77,
+   "d": 0.12
+  },
+  "position": "On the front of the giant pilaster, centred, 2.95-3.72 m above the floor (hangs over the flutes).",
+  "size_basis": "measured from photo by a camera fit (pinhole model, EXIF focal length) against the exedra columns: axis distance 3.585 m, shaft 8.9 m, back wall 3.95 m behind the columns; error about 5 %",
+  "images": [
+   "east_joseph_chapel_4.jpg",
+   "east_camassei_aedicule_1.jpg"
+  ],
+  "sources": [
+   "https://cultura.gov.it/evento/la-via-crucis-al-pantheon-larte-incontra-la-fede"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "pilaster_station_x",
+  "azimuth": 304,
+  "kind": "relief",
+  "name": {
+   "it": "Via Crucis, stazione X",
+   "en": "Station of the Cross X",
+   "zh": "苦路第 X 處"
+  },
+  "author": "Federico Severino",
+  "date": "installed between May 2010 and April 2011 (photos of 2007 and May 2010 show the crosses only); work of a living artist: reference only, do not use the photo as a texture",
+  "materials": [
+   "bronze, brown patina"
+  ],
+  "shape": "Almost square bronze relief with a flat raised frame: cross runs from the lower left to the upper right, head at the upper right, thin rods, small standing figure at the right. A small bronze plate with the Roman number and a pin hangs under the panel.",
+  "size_m": {
+   "w": 0.86,
+   "h": 0.77,
+   "d": 0.12
+  },
+  "position": "On the front of the giant pilaster, centred, 2.95-3.72 m above the floor (hangs over the flutes).",
+  "size_basis": "measured from photo by a camera fit (pinhole model, EXIF focal length) against the exedra columns: axis distance 3.585 m, shaft 8.9 m, back wall 3.95 m behind the columns; error about 5 %",
+  "images": [
+   "east_pilaster_station_4.jpg",
+   "east_agnes_aedicule_2.jpg"
+  ],
+  "sources": [
+   "https://cultura.gov.it/evento/la-via-crucis-al-pantheon-larte-incontra-la-fede"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "pilaster_station_xi",
+  "azimuth": 281,
+  "kind": "relief",
+  "name": {
+   "it": "Via Crucis, stazione XI",
+   "en": "Station of the Cross XI",
+   "zh": "苦路第 XI 處"
+  },
+  "author": "Federico Severino",
+  "date": "installed between May 2010 and April 2011 (photos of 2007 and May 2010 show the crosses only); work of a living artist: reference only, do not use the photo as a texture",
+  "materials": [
+   "bronze, brown patina"
+  ],
+  "shape": "Almost square bronze relief with a flat raised frame: upright cross with the ring at the crossing, cloth, a flower and a branch at the sides. A small bronze plate with the Roman number and a pin hangs under the panel.",
+  "size_m": {
+   "w": 0.86,
+   "h": 0.77,
+   "d": 0.12
+  },
+  "position": "On the front of the giant pilaster, centred, 2.95-3.72 m above the floor (hangs over the flutes).",
+  "size_basis": "measured from photo by a camera fit (pinhole model, EXIF focal length) against the exedra columns: axis distance 3.585 m, shaft 8.9 m, back wall 3.95 m behind the columns; error about 5 %",
+  "images": [
+   "east_pilaster_station_2.jpg"
+  ],
+  "sources": [
+   "https://cultura.gov.it/evento/la-via-crucis-al-pantheon-larte-incontra-la-fede"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "pilaster_station_xii",
+  "azimuth": 259,
+  "kind": "relief",
+  "name": {
+   "it": "Via Crucis, stazione XII",
+   "en": "Station of the Cross XII",
+   "zh": "苦路第 XII 處"
+  },
+  "author": "Federico Severino",
+  "date": "installed between May 2010 and April 2011 (photos of 2007 and May 2010 show the crosses only); work of a living artist: reference only, do not use the photo as a texture",
+  "materials": [
+   "bronze, brown patina"
+  ],
+  "shape": "Almost square bronze relief with a flat raised frame: upright cross, ring at the crossing, a snake-like band below. A small bronze plate with the Roman number and a pin hangs under the panel.",
+  "size_m": {
+   "w": 0.86,
+   "h": 0.77,
+   "d": 0.12
+  },
+  "position": "On the front of the giant pilaster, centred, 2.95-3.72 m above the floor (hangs over the flutes).",
+  "size_basis": "measured from photo by a camera fit (pinhole model, EXIF focal length) against the exedra columns: axis distance 3.585 m, shaft 8.9 m, back wall 3.95 m behind the columns; error about 5 %",
+  "images": [
+   "east_pilaster_station_3.jpg",
+   "east_pilaster_cross_2.jpg"
+  ],
+  "sources": [
+   "https://cultura.gov.it/evento/la-via-crucis-al-pantheon-larte-incontra-la-fede"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "pilaster_station_xiii",
+  "azimuth": 236,
+  "kind": "relief",
+  "name": {
+   "it": "Via Crucis, stazione XIII",
+   "en": "Station of the Cross XIII",
+   "zh": "苦路第 XIII 處"
+  },
+  "author": "Federico Severino",
+  "date": "installed between May 2010 and April 2011 (photos of 2007 and May 2010 show the crosses only); work of a living artist: reference only, do not use the photo as a texture",
+  "materials": [
+   "bronze, brown patina"
+  ],
+  "shape": "Almost square bronze relief with a flat raised frame: cross shaped like a hanging body, cattle at the lower right, text on the lower edge. A small bronze plate with the Roman number and a pin hangs under the panel.",
+  "size_m": {
+   "w": 0.86,
+   "h": 0.77,
+   "d": 0.12
+  },
+  "position": "On the front of the giant pilaster, centred, 2.95-3.72 m above the floor (hangs over the flutes).",
+  "size_basis": "measured from photo by a camera fit (pinhole model, EXIF focal length) against the exedra columns: axis distance 3.585 m, shaft 8.9 m, back wall 3.95 m behind the columns; error about 5 %",
+  "inscription": "PECCATA NOSTRA IPSE PERTVLIT IN CORPORE SVO SVPER LIGNVM",
+  "images": [
+   "east_pilaster_cross_1.jpg",
+   "east_raphael_right_side_2.jpg"
+  ],
+  "sources": [
+   "https://cultura.gov.it/evento/la-via-crucis-al-pantheon-larte-incontra-la-fede"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "pilaster_consecration_crosses",
+  "azimuth": 270,
+  "kind": "relief",
+  "name": {
+   "it": "Croci di consacrazione",
+   "en": "Consecration crosses",
+   "zh": "祝聖十字架"
+  },
+  "author": null,
+  "date": "18th century",
+  "materials": [
+   "carved wood, once gilded, worn"
+  ],
+  "shape": "Greek cross with three-lobed ends (trefoil, open rings) and bundles of straight rays in the four angles; raised rim, plain field. Under some crosses a small iron candle hook.",
+  "size_m": {
+   "w": 0.65,
+   "h": 0.67,
+   "d": 0.08
+  },
+  "position": "One on each giant pilaster directly under the station panel, 2.18-2.86 m above the floor: azimuth 326, 304, 281, 259 and 236. There is NO cross on the pilaster beside the entrance (349).",
+  "size_basis": "measured from photo by a camera fit (pinhole model, EXIF focal length) against the exedra columns: axis distance 3.585 m, shaft 8.9 m, back wall 3.95 m behind the columns; error about 5 %",
+  "images": [
+   "east_pilaster_cross_1.jpg",
+   "east_pilaster_cross_2.jpg",
+   "east_agnes_aedicule_1.jpg"
+  ],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Pantheon_chiesa,_Roma_fc06.jpg"
+  ],
+  "confidence": "high"
+ }
+]

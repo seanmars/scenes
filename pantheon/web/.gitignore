@@ -5,7 +5,6 @@ assets/cache/*
 !assets/cache/*.bin
 !assets/cache/*.json
 !assets/cache/textures/
-!assets/cache/textures-city/
 !assets/cache/gi/
 assets/cache/gi/*
 !assets/cache/gi/collision.bin

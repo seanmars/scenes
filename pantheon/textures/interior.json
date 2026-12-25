@@ -1,0 +1,1147 @@
+[
+ {
+  "name": "ornament_egg_dart",
+  "size_m": 0.8,
+  "colour": [
+   0.4831,
+   0.419,
+   0.33
+  ],
+  "roughness": 0.508,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project",
+  "aspect": 4.0,
+  "note": "Strip, width / height = 4.0; repeats along U only, the image height (0..1 in V) fills the band. 4 eggs per repeat; the lowest 0.22 of the height is a bead-and-reel."
+ },
+ {
+  "name": "ornament_leaf",
+  "size_m": 0.8,
+  "colour": [
+   0.4829,
+   0.4191,
+   0.3299
+  ],
+  "roughness": 0.5,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project",
+  "aspect": 4.0,
+  "note": "Strip, width / height = 4.0; repeats along U only, the image height (0..1 in V) fills the band. 6 upright leaves per repeat, tips up."
+ },
+ {
+  "name": "relief_scroll_green",
+  "size_m": 1.8,
+  "colour": [
+   0.4279,
+   0.4015,
+   0.3441
+  ],
+  "roughness": 0.379,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project",
+  "aspect": 3.6,
+  "note": "Strip, width / height = 3.6; repeats along U only, the image height (0..1 in V) fills the band. 4 volutes per repeat; verde antico shows in the gaps between the leaves."
+ },
+ {
+  "name": "statue_marble",
+  "size_m": 2.0,
+  "colour": [
+   0.7454,
+   0.7185,
+   0.6378
+  ],
+  "roughness": 0.42,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project"
+ },
+ {
+  "name": "marble_black",
+  "size_m": 1.5,
+  "colour": [
+   0.0258,
+   0.0257,
+   0.0253
+  ],
+  "roughness": 0.187,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project"
+ },
+ {
+  "name": "marble_rosso",
+  "size_m": 1.2,
+  "colour": [
+   0.1499,
+   0.0404,
+   0.0279
+  ],
+  "roughness": 0.218,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project"
+ },
+ {
+  "name": "marble_portasanta",
+  "size_m": 1.6,
+  "colour": [
+   0.3893,
+   0.2654,
+   0.226
+  ],
+  "roughness": 0.201,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project"
+ },
+ {
+  "name": "marble_cipollino",
+  "size_m": 2.0,
+  "colour": [
+   0.4436,
+   0.4437,
+   0.3453
+  ],
+  "roughness": 0.214,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project",
+  "note": "Bands run along U; turn the UVs by 90 degrees for columns."
+ },
+ {
+  "name": "marble_africano",
+  "size_m": 1.6,
+  "colour": [
+   0.1261,
+   0.101,
+   0.0782
+  ],
+  "roughness": 0.211,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project"
+ },
+ {
+  "name": "marble_bardiglio",
+  "size_m": 2.4,
+  "colour": [
+   0.2753,
+   0.3464,
+   0.4298
+  ],
+  "roughness": 0.291,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project",
+  "note": "Bands and veins run along U."
+ },
+ {
+  "name": "alabaster_honey",
+  "size_m": 2.0,
+  "colour": [
+   0.6995,
+   0.4398,
+   0.2049
+  ],
+  "roughness": 0.191,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project",
+  "note": "Lines run along U."
+ },
+ {
+  "name": "alabaster_rose",
+  "size_m": 1.0,
+  "colour": [
+   0.5001,
+   0.2649,
+   0.168
+  ],
+  "roughness": 0.192,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project",
+  "note": "Bands run along U."
+ },
+ {
+  "name": "marble_veined_blue",
+  "size_m": 2.0,
+  "colour": [
+   0.6759,
+   0.6319,
+   0.5304
+  ],
+  "roughness": 0.198,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project",
+  "note": "Veins run along U."
+ },
+ {
+  "name": "travertine",
+  "size_m": 1.5,
+  "colour": [
+   0.598,
+   0.5,
+   0.3551
+  ],
+  "roughness": 0.527,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project",
+  "note": "Beds run along U."
+ },
+ {
+  "name": "marble_grey_veined",
+  "size_m": 2.0,
+  "colour": [
+   0.2709,
+   0.2995,
+   0.3353
+  ],
+  "roughness": 0.302,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project",
+  "note": "Veins run along U."
+ },
+ {
+  "name": "marble_cornice",
+  "size_m": 3.0,
+  "colour": [
+   0.548,
+   0.4879,
+   0.3739
+  ],
+  "roughness": 0.542,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project"
+ },
+ {
+  "name": "marble_bigio",
+  "size_m": 2.0,
+  "colour": [
+   0.1082,
+   0.1083,
+   0.1121
+  ],
+  "roughness": 0.371,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project",
+  "note": "Flecks stand upright along V."
+ },
+ {
+  "name": "marble_fior_pesco",
+  "size_m": 1.6,
+  "colour": [
+   0.6206,
+   0.5502,
+   0.5086
+  ],
+  "roughness": 0.181,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project"
+ },
+ {
+  "name": "jasper_sicilian",
+  "size_m": 1.2,
+  "colour": [
+   0.2939,
+   0.1727,
+   0.0917
+  ],
+  "roughness": 0.162,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project"
+ },
+ {
+  "name": "attic_scagliola",
+  "size_m": 2.4,
+  "colour": [
+   0.4497,
+   0.3148,
+   0.2496
+  ],
+  "roughness": 0.245,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project"
+ },
+ {
+  "name": "marble_giallo_pale",
+  "size_m": 2.4,
+  "colour": [
+   0.6702,
+   0.5397,
+   0.3471
+  ],
+  "roughness": 0.248,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project"
+ },
+ {
+  "name": "marble_giallo_dark",
+  "size_m": 1.2,
+  "colour": [
+   0.2402,
+   0.1518,
+   0.0919
+  ],
+  "roughness": 0.336,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project"
+ },
+ {
+  "name": "glass_leaded",
+  "size_m": 1.08,
+  "colour": [
+   0.0796,
+   0.1081,
+   0.1443
+  ],
+  "roughness": 0.153,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project",
+  "note": "Diamonds 0.18 m wide along U and 0.27 m high along V."
+ },
+ {
+  "name": "porphyry_plain",
+  "size_m": 1.2,
+  "colour": [
+   0.1041,
+   0.0371,
+   0.043
+  ],
+  "roughness": 0.259,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project"
+ },
+ {
+  "name": "bronze_door",
+  "size_m": 1.5,
+  "colour": [
+   0.0275,
+   0.0305,
+   0.0285
+  ],
+  "roughness": 0.446,
+  "metallic": 0.8,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project"
+ },
+ {
+  "name": "marble_giallo_shaft",
+  "size_m": 2.4,
+  "colour": [
+   0.6063,
+   0.4066,
+   0.2289
+  ],
+  "roughness": 0.229,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project",
+  "note": "Veins run along V."
+ },
+ {
+  "name": "brick_yellow",
+  "size_m": 2.0,
+  "colour": [
+   0.3066,
+   0.184,
+   0.09
+  ],
+  "roughness": 0.852,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project",
+  "note": "31 courses per repeat, like brick_roman."
+ },
+ {
+  "name": "marble_giallo_senese",
+  "size_m": 2.0,
+  "colour": [
+   0.5132,
+   0.2699,
+   0.0798
+  ],
+  "roughness": 0.244,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project",
+  "note": "Streaks run along U."
+ },
+ {
+  "name": "marble_giallo_rosa",
+  "size_m": 2.0,
+  "colour": [
+   0.514,
+   0.2228,
+   0.1071
+  ],
+  "roughness": 0.229,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project",
+  "note": "Brown bands run along U."
+ },
+ {
+  "name": "granite_floor",
+  "size_m": 0.8,
+  "colour": [
+   0.141,
+   0.15,
+   0.162
+  ],
+  "roughness": 0.261,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project"
+ },
+ {
+  "name": "marble_pavonazzetto",
+  "size_m": 3.0,
+  "colour": [
+   0.7159,
+   0.6863,
+   0.6239
+  ],
+  "roughness": 0.167,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project"
+ },
+ {
+  "name": "marble_pavonazzetto_shaft",
+  "size_m": 2.4,
+  "colour": [
+   0.4996,
+   0.3713,
+   0.2521
+  ],
+  "roughness": 0.233,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project",
+  "note": "Veins run along V."
+ },
+ {
+  "name": "granite_centre",
+  "size_m": 0.8,
+  "colour": [
+   0.158,
+   0.123,
+   0.115
+  ],
+  "roughness": 0.265,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project"
+ },
+ {
+  "name": "mosaic_semidome",
+  "size_m": 13.2,
+  "colour": [
+   0.1822,
+   0.1298,
+   0.0514
+  ],
+  "roughness": 0.349,
+  "metallic": 0.5,
+  "source": "https://commons.wikimedia.org/wiki/File:Pantheon_gold_mosaic_ceiling.jpg",
+  "licence": "CC0 1.0",
+  "author": "Wilfredo Rodriguez (Wilfredor)",
+  "aspect": 2.0,
+  "repeats": false,
+  "note": "One picture of the whole semidome, not tileable. In 0..1 UVs: 0.5 + x / size_m, 0.5 + y * aspect / size_m, where (x, y) is the equidistant projection of scripts/semidome_mosaic.py. Use it through semidome() of parts/interior_lower.py."
+ },
+ {
+  "name": "marble_africano_panel",
+  "size_m": 2.0,
+  "colour": [
+   0.1666,
+   0.1308,
+   0.1446
+  ],
+  "roughness": 0.205,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project"
+ },
+ {
+  "name": "marble_breccia_dark",
+  "size_m": 1.2,
+  "colour": [
+   0.0541,
+   0.0607,
+   0.081
+  ],
+  "roughness": 0.2,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project"
+ },
+ {
+  "name": "marble_breccia_violet",
+  "size_m": 1.6,
+  "colour": [
+   0.1499,
+   0.127,
+   0.141
+  ],
+  "roughness": 0.218,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project"
+ },
+ {
+  "name": "marble_green_grey",
+  "size_m": 1.8,
+  "colour": [
+   0.1662,
+   0.2116,
+   0.1809
+  ],
+  "roughness": 0.332,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project"
+ },
+ {
+  "name": "moire_ochre",
+  "size_m": 0.96,
+  "colour": [
+   0.5498,
+   0.3297,
+   0.1202
+  ],
+  "roughness": 0.632,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project",
+  "note": "Webs of 0.12 m hang along V."
+ },
+ {
+  "name": "damask_gold",
+  "size_m": 0.3,
+  "colour": [
+   0.45,
+   0.3006,
+   0.0998
+  ],
+  "roughness": 0.786,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project"
+ },
+ {
+  "name": "damask_crimson",
+  "size_m": 0.4,
+  "colour": [
+   0.3001,
+   0.03,
+   0.0599
+  ],
+  "roughness": 0.564,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project",
+  "note": "Palmettes point up along V."
+ },
+ {
+  "name": "wood_polychrome",
+  "size_m": 0.6,
+  "colour": [
+   0.4202,
+   0.29,
+   0.12
+  ],
+  "roughness": 0.451,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project",
+  "note": "Grain and cracks run along V."
+ },
+ {
+  "name": "belt_blue",
+  "size_m": 0.1,
+  "colour": [
+   0.015,
+   0.0275,
+   0.096
+  ],
+  "roughness": 0.606,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project",
+  "note": "Ribs run along U."
+ },
+ {
+  "name": "felt_green",
+  "size_m": 0.2,
+  "colour": [
+   0.02,
+   0.0712,
+   0.0378
+  ],
+  "roughness": 0.911,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project"
+ },
+ {
+  "name": "panel_wine",
+  "size_m": 0.6,
+  "colour": [
+   0.1275,
+   0.011,
+   0.0203
+  ],
+  "roughness": 0.357,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project"
+ },
+ {
+  "name": "paint_red",
+  "size_m": 0.2,
+  "colour": [
+   0.3913,
+   0.0119,
+   0.0118
+  ],
+  "roughness": 0.308,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project"
+ },
+ {
+  "name": "paint_blue",
+  "size_m": 0.2,
+  "colour": [
+   0.0119,
+   0.0582,
+   0.2384
+  ],
+  "roughness": 0.308,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project"
+ },
+ {
+  "name": "petal_yellow",
+  "size_m": 0.12,
+  "colour": [
+   0.7173,
+   0.5538,
+   0.056
+  ],
+  "roughness": 0.503,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project",
+  "note": "Veins run along V."
+ },
+ {
+  "name": "petal_red",
+  "size_m": 0.12,
+  "colour": [
+   0.3947,
+   0.017,
+   0.0294
+  ],
+  "roughness": 0.567,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project",
+  "note": "Veins run along V."
+ },
+ {
+  "name": "rose_blue",
+  "size_m": 0.12,
+  "colour": [
+   0.0929,
+   0.1423,
+   0.1976
+  ],
+  "roughness": 0.637,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project",
+  "note": "Veins run along V."
+ },
+ {
+  "name": "leaf_dry_gold",
+  "size_m": 0.1,
+  "colour": [
+   0.3808,
+   0.2442,
+   0.0651
+  ],
+  "roughness": 0.419,
+  "metallic": 0.4,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project",
+  "note": "Veins run along V."
+ },
+ {
+  "name": "carpet_grey",
+  "size_m": 0.256,
+  "colour": [
+   0.1844,
+   0.1869,
+   0.1863
+  ],
+  "roughness": 0.942,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project"
+ },
+ {
+  "name": "leaf_green",
+  "size_m": 0.12,
+  "colour": [
+   0.0239,
+   0.0759,
+   0.0233
+  ],
+  "roughness": 0.236,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project",
+  "note": "Veins run along V."
+ },
+ {
+  "name": "damask_grey_green",
+  "size_m": 0.4,
+  "colour": [
+   0.3765,
+   0.4261,
+   0.3716
+  ],
+  "roughness": 0.627,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project",
+  "note": "Palmettes point up along V, 0.2 m repeat."
+ },
+ {
+  "name": "plastic_green",
+  "size_m": 0.2,
+  "colour": [
+   0.014,
+   0.0689,
+   0.0399
+  ],
+  "roughness": 0.348,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project"
+ },
+ {
+  "name": "plastic_white",
+  "size_m": 0.2,
+  "colour": [
+   0.8134,
+   0.7976,
+   0.7513
+  ],
+  "roughness": 0.434,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project"
+ },
+ {
+  "name": "paint_grey",
+  "size_m": 0.2,
+  "colour": [
+   0.2583,
+   0.2705,
+   0.2788
+  ],
+  "roughness": 0.368,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project"
+ },
+ {
+  "name": "wax",
+  "size_m": 0.3,
+  "colour": [
+   0.778,
+   0.7211,
+   0.5168
+  ],
+  "roughness": 0.41,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project"
+ },
+ {
+  "name": "paper_print",
+  "size_m": 0.4,
+  "colour": [
+   0.7845,
+   0.7311,
+   0.5557
+  ],
+  "roughness": 0.839,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project"
+ },
+ {
+  "name": "lamp_lens",
+  "size_m": 0.2,
+  "colour": [
+   0.7787,
+   0.7647,
+   0.7225
+  ],
+  "roughness": 0.141,
+  "metallic": 0.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project"
+ },
+ {
+  "name": "iron_dark",
+  "size_m": 0.5,
+  "colour": [
+   0.0438,
+   0.0419,
+   0.0402
+  ],
+  "roughness": 0.469,
+  "metallic": 1.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project"
+ },
+ {
+  "name": "gilt_wood",
+  "size_m": 0.6,
+  "colour": [
+   0.7026,
+   0.4266,
+   0.1103
+  ],
+  "roughness": 0.285,
+  "metallic": 1.0,
+  "source": "procedural, scripts/make_interior_pbr.py",
+  "licence": "CC0 1.0",
+  "author": "this project"
+ },
+ {
+  "name": "stucco_white",
+  "size_m": 2.0,
+  "colour": [
+   0.7072,
+   0.6638,
+   0.6081
+  ],
+  "roughness": 0.764,
+  "metallic": 0.0,
+  "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_stucco/white_stucco_diff_2k.jpg",
+  "licence": "CC0 1.0",
+  "author": "Amal Kumar (Poly Haven)"
+ },
+ {
+  "name": "terracotta_aged",
+  "size_m": 1.2,
+  "colour": [
+   0.3701,
+   0.1851,
+   0.115
+  ],
+  "roughness": 0.833,
+  "metallic": 0.0,
+  "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/red_plaster_weathered/red_plaster_weathered_diff_2k.jpg",
+  "licence": "CC0 1.0",
+  "author": "Amal Kumar (Poly Haven)"
+ },
+ {
+  "name": "wood_oak",
+  "size_m": 1.8,
+  "colour": [
+   0.2243,
+   0.118,
+   0.052
+  ],
+  "roughness": 0.343,
+  "metallic": 0.0,
+  "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/oak_veneer_01/oak_veneer_01_diff_2k.jpg",
+  "licence": "CC0 1.0",
+  "author": "Jenelle van Heerden (Poly Haven)",
+  "note": "Grain runs along U."
+ },
+ {
+  "name": "velvet_red",
+  "size_m": 0.28,
+  "colour": [
+   0.1153,
+   0.0085,
+   0.013
+  ],
+  "roughness": 0.825,
+  "metallic": 0.0,
+  "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/velour_velvet/velour_velvet_diff_2k.jpg",
+  "licence": "CC0 1.0",
+  "author": "colormass, Rico Cilliers (Poly Haven)"
+ },
+ {
+  "name": "velvet_blue",
+  "size_m": 0.28,
+  "colour": [
+   0.0125,
+   0.0185,
+   0.056
+  ],
+  "roughness": 0.825,
+  "metallic": 0.0,
+  "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/velour_velvet/velour_velvet_diff_2k.jpg",
+  "licence": "CC0 1.0",
+  "author": "colormass, Rico Cilliers (Poly Haven)"
+ },
+ {
+  "name": "linen_white",
+  "size_m": 0.27,
+  "colour": [
+   0.72,
+   0.6952,
+   0.6347
+  ],
+  "roughness": 0.874,
+  "metallic": 0.0,
+  "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_linen/rough_linen_diff_2k.jpg",
+  "licence": "CC0 1.0",
+  "author": "colormass, Rico Cilliers (Poly Haven)"
+ },
+ {
+  "name": "wood_cherry",
+  "size_m": 1.2,
+  "colour": [
+   0.1704,
+   0.0375,
+   0.0118
+  ],
+  "roughness": 0.302,
+  "metallic": 0.0,
+  "source": "https://ambientcg.com/get?file=Wood026_2K-JPG.zip",
+  "licence": "CC0 1.0",
+  "author": "Lennart Demes (ambientCG)",
+  "note": "Grain runs along U."
+ },
+ {
+  "name": "wood_choir",
+  "size_m": 1.2,
+  "colour": [
+   0.2122,
+   0.0795,
+   0.032
+  ],
+  "roughness": 0.326,
+  "metallic": 0.0,
+  "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/smoked_walnut_veneer/smoked_walnut_veneer_diff_2k.jpg",
+  "licence": "CC0 1.0",
+  "author": "Jenelle van Heerden (Poly Haven)",
+  "note": "Grain runs along U; book-matched about V = 0 and V = 0.5."
+ },
+ {
+  "name": "wood_walnut",
+  "size_m": 1.2,
+  "colour": [
+   0.1072,
+   0.0445,
+   0.019
+  ],
+  "roughness": 0.356,
+  "metallic": 0.0,
+  "source": "https://ambientcg.com/get?file=Wood027_2K-JPG.zip",
+  "licence": "CC0 1.0",
+  "author": "Lennart Demes (ambientCG)",
+  "note": "Grain runs along U."
+ },
+ {
+  "name": "leather_dark",
+  "size_m": 0.45,
+  "colour": [
+   0.052,
+   0.028,
+   0.018
+  ],
+  "roughness": 0.505,
+  "metallic": 0.0,
+  "source": "https://ambientcg.com/get?file=Leather030_2K-JPG.zip",
+  "licence": "CC0 1.0",
+  "author": "Lennart Demes (ambientCG)"
+ },
+ {
+  "name": "plastic_black",
+  "size_m": 0.3,
+  "colour": [
+   0.0234,
+   0.0234,
+   0.0241
+  ],
+  "roughness": 0.543,
+  "metallic": 0.0,
+  "source": "https://ambientcg.com/get?file=Plastic012A_2K-JPG.zip",
+  "licence": "CC0 1.0",
+  "author": "Lennart Demes (ambientCG)"
+ },
+ {
+  "name": "alabaster",
+  "size_m": 1.2,
+  "colour": [
+   0.4299,
+   0.2549,
+   0.112
+  ],
+  "roughness": 0.195,
+  "metallic": 0.0,
+  "source": "https://ambientcg.com/get?file=Onyx007_2K-JPG.zip",
+  "licence": "CC0 1.0",
+  "author": "Lennart Demes (ambientCG)",
+  "note": "Bands run along U."
+ },
+ {
+  "name": "gilt_bronze",
+  "size_m": 0.6,
+  "colour": [
+   0.771,
+   0.5089,
+   0.1981
+  ],
+  "roughness": 0.287,
+  "metallic": 1.0,
+  "source": "https://ambientcg.com/get?file=Metal007_2K-JPG.zip",
+  "licence": "CC0 1.0",
+  "author": "Lennart Demes (ambientCG)"
+ },
+ {
+  "name": "gilt_bronze_aged",
+  "size_m": 0.6,
+  "colour": [
+   0.3683,
+   0.2624,
+   0.1067
+  ],
+  "roughness": 0.447,
+  "metallic": 0.9,
+  "source": "https://ambientcg.com/get?file=Metal007_2K-JPG.zip",
+  "licence": "CC0 1.0",
+  "author": "Lennart Demes (ambientCG)"
+ },
+ {
+  "name": "brass",
+  "size_m": 0.6,
+  "colour": [
+   0.7942,
+   0.582,
+   0.2719
+  ],
+  "roughness": 0.197,
+  "metallic": 1.0,
+  "source": "https://ambientcg.com/get?file=Metal048B_2K-JPG.zip",
+  "licence": "CC0 1.0",
+  "author": "Lennart Demes (ambientCG)"
+ },
+ {
+  "name": "bronze_dark",
+  "size_m": 0.8,
+  "colour": [
+   0.1407,
+   0.0864,
+   0.0485
+  ],
+  "roughness": 0.4,
+  "metallic": 1.0,
+  "source": "https://ambientcg.com/get?file=Metal008_2K-JPG.zip",
+  "licence": "CC0 1.0",
+  "author": "Lennart Demes (ambientCG)"
+ },
+ {
+  "name": "steel_brushed",
+  "size_m": 0.5,
+  "colour": [
+   0.5,
+   0.5049,
+   0.5099
+  ],
+  "roughness": 0.315,
+  "metallic": 1.0,
+  "source": "https://ambientcg.com/get?file=Metal009_2K-JPG.zip",
+  "licence": "CC0 1.0",
+  "author": "Lennart Demes (ambientCG)",
+  "note": "Brush lines run along U."
+ }
+]

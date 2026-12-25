@@ -1057,6 +1057,7 @@ def build_oculus_rim():
 
 
 BUTTRESS_FACE_Y = 29.25
+BUTTRESS_ROOT_Y = 26.50
 BUTTRESS_BODY_TOP = 11.05
 BUTTRESS_NICHE = kit.Arch(0, 2.6, 0.75, 6.2, segments=32)
 
@@ -1128,7 +1129,7 @@ def buttress_body(mb, rng):
         fill_hole(mb, buttress_surface(-0.06), hole, BRICK, brick_offset(rng))
     for x, direction in ((half, 1), (-half, -1)):
         side = kit.plane_map((x, 0, 0), (0, direction, 0))
-        limits = sorted((26.0 * direction, BUTTRESS_FACE_Y * direction))
+        limits = sorted((BUTTRESS_ROOT_Y * direction, BUTTRESS_FACE_Y * direction))
         mb.wall(side, *limits, ground, top, BRICK, uv_offset=brick_offset(rng))
     buttress_niche(mb, rng)
     brick_arch(mb, buttress_surface, (0, BUTTRESS_NICHE.z_spring), 2.6, 3.5, 2, rng)
@@ -1137,7 +1138,7 @@ def buttress_body(mb, rng):
 def buttress_top(mb, rng):
     half = dims.BUTTRESS_HALF_WIDTH
     xs = jittered(-half, half, 0.55, rng)
-    ys = [26.0, 28.1, 28.5, 28.9, BUTTRESS_FACE_Y]
+    ys = [BUTTRESS_ROOT_Y, 28.1, 28.5, 28.9, BUTTRESS_FACE_Y]
     limit = dims.Z_BUTTRESS_TOP
     fall = [0.0, 0.05, 0.22, 0.45]
     wave = decay(rng)

@@ -113,7 +113,7 @@ export class SkySystem {
       uMoonIlluminance: uniform(new Vector3()),
       uLightSin: uniform(new Vector2()),
       uAirglow: uniform(new Vector3()),
-      uCityGlow: uniform(new Vector3()),
+      uHorizonGlow: uniform(new Vector3()),
       uCloudMapA: uniform(this.cloudTargets[0].texture),
       uCloudMapB: uniform(this.cloudTargets[1].texture),
       uCloudBlend: uniform(0),
@@ -155,7 +155,7 @@ export class SkySystem {
       uSkyAerosol: uniform(this.cloudSkyTarget.textures[1]),
       uProbe: uniform(this.cloudProbeTarget.texture),
       uHistory: uniform(this.cloudTargets[1].texture), uHistoryShift: uniform(new Vector4(0, 0, 1, 1)), uCloudMapSize: this.shared.uCloudMapSize,
-      uSunDir: uniform(new Vector3()), uMoonDir: uniform(new Vector3()), uAirglow: uniform(new Vector3()), uCityGlow: uniform(new Vector3()),
+      uSunDir: uniform(new Vector3()), uMoonDir: uniform(new Vector3()), uAirglow: uniform(new Vector3()), uHorizonGlow: uniform(new Vector3()),
       uLight: uniform(new Vector3()), uLightDir: uniform(new Vector3(0, 1, 0)), uCloudGround: uniform(new Vector3()),
       uAir: uniform(new Vector4()), uJitter: uniform(0), uRainShaft: uniform(new Vector4()),
     };
@@ -343,7 +343,7 @@ export class SkySystem {
     const lamps = smoothstep(0.06, -0.08, sunY);
     const moonLight = luminance(this.moonColor.toArray()) / 0.03;
     shared.uAirglow.value.set(0.00034, 0.00062, 0.00135).multiplyScalar(1.0);
-    shared.uCityGlow.value.set(0.0038, 0.0028, 0.0024).multiplyScalar(lamps * (0.6 + weather.haze * 0.8 + weather.fog));
+    shared.uHorizonGlow.value.set(0.0021, 0.0017, 0.0016).multiplyScalar(lamps * (0.6 + weather.haze * 0.8 + weather.fog));
     shared.uNight.value = night * 0.0017 * (1 - 0.6 * saturate(moonLight));
     shared.uTime.value = env.time;
     shared.uStarLimit.value = mix(-2.2, 6.6, smoothstep(-0.02, -0.27, sunY)) - 1.3 * saturate(moonLight) - weather.haze * 1.2;
@@ -376,7 +376,7 @@ export class SkySystem {
     const ambientLevel = mix(1, 0.6 * clouds.gloom, clouds.overcast);
     const channel = (name) => this.sunColor[name] * sunLevel + this.moonColor[name] * moonLevel
       + mix(clearAmbient[name], grey * tint[name], clouds.overcast * 0.85) * ambientLevel;
-    const lamps = shared.uCityGlow.value;
+    const lamps = shared.uHorizonGlow.value;
     shared.uFog.value.set(channel('r') * 0.92 + lamps.x * 0.7, channel('g') * 0.95 + lamps.y * 0.7, channel('b') + lamps.z * 0.7, weather.fog ** 1.5 * 2.6);
     const glow = (1 - clouds.overcast) * 0.55;
     shared.uFogSun.value.set(this.sunColor.r * glow, this.sunColor.g * glow, this.sunColor.b * glow);
@@ -385,11 +385,11 @@ export class SkySystem {
   }
 
   updateGround(env) {
-    const albedo = [0.27, 0.25, 0.21];
+    const albedo = [0.13, 0.14, 0.08];
     const top = this.lobes[2];
     const sunLevel = Math.max(env.sunDir.y, 0) * this.sunCloudTransmission / Math.PI;
     const moonLevel = Math.max(env.moonDir.y, 0) * this.sunCloudTransmission / Math.PI;
-    const lamps = this.shared.uCityGlow.value.toArray();
+    const lamps = this.shared.uHorizonGlow.value.toArray();
     const ground = ['r', 'g', 'b'].map((c, i) => albedo[i] * (this.sunColor[c] * sunLevel + this.moonColor[c] * moonLevel + top[c]) + lamps[i] * 1.4);
     this.shared.uSkyGround.value.fromArray(ground);
     this.lobes[3].setRGB(...ground);
@@ -480,7 +480,7 @@ export class SkySystem {
     u.uSunDir.value.copy(env.sunDir);
     u.uMoonDir.value.copy(env.moonDir);
     u.uAirglow.value.copy(shared.uAirglow.value);
-    u.uCityGlow.value.copy(shared.uCityGlow.value);
+    u.uHorizonGlow.value.copy(shared.uHorizonGlow.value);
     u.uLightDir.value.copy(this.cloudLightIsSun ? env.sunDir : env.moonDir);
     u.uLight.value.copy(this.cloudLightIsSun ? shared.uSunIlluminance.value : shared.uMoonIlluminance.value);
     u.uLight.value.multiplyScalar(clouds.gloom);

@@ -27,7 +27,7 @@ env (plain object, owned by the lead)
   { time (s, for animation), sunDir, moonDir (unit Vector3, y up), moonPhase 0..1 (illuminated fraction), siderealAngle (rad), latitude (rad, 41.9 north; north is +Z, west is +X),
     weather: { cloudCover 0..1, cloudDensity 0..1, cloudType 0 stratus..1 cumulus/cumulonimbus, haze 0..1, fog 0..1, rain 0..1, snow 0..1, storm 0..1, wind 0..1, windDir (rad) } }   all values change smoothly
 QUALITY GOALS
-  Atmosphere: Hillaire 2020 style tables (transmittance, multi-scattering, sky view) with ozone; believable gold and blue hour, belt of Venus, aerosol glow round the sun, haze that raises the milky horizon. Night: dark blue, not black; airglow; city glow near the horizon.
+  Atmosphere: Hillaire 2020 style tables (transmittance, multi-scattering, sky view) with ozone; believable gold and blue hour, belt of Venus, aerosol glow round the sun, haze that raises the milky horizon. Night: dark blue, not black; airglow; a faint glow near the horizon.
   Clouds: ray-marched with 3D noise that you generate at start on the GPU (Perlin-Worley, 128^3 or 96^3, plus detail), Beer-powder light, silver lining, dual-lobe phase, sun colour from the transmittance table, ambient from the sky, cirrus layer above. Rendered into a hemisphere map
     (denser near the horizon) a few tiles per frame, double-buffered with cross-fade, so that the cost is constant. No visible tile borders, no banding, no swimming. Must look photographic at sunset. Clear weather still has a few small cumuli and cirrus veils.
   Overcast, rain, storm, fog and snow skies must look different from each other. Lightning lights clouds from inside and shows a branching bolt now and then.

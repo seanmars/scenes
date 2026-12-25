@@ -1,18 +1,19 @@
 import * as THREE from 'three';
-import { View, insideRotunda, insidePassage } from './view.js';
+import { View, INNER_ZONES, OUTSIDE_ZONES, insideRotunda, insidePassage } from './view.js';
 import { SunShadow } from './shadow.js';
 import * as PASS from './passes.js';
 
 const HALF = THREE.HalfFloatType;
 const PROBE_POSITION = new THREE.Vector3(0, 9, 0);
 const BLOOM_LEVELS = 7;
+const MIN_PIXELS = 0.8;
 const FULLSCREEN_VERTEX = 'out vec2 vUv; void main() { vUv = position.xy * 0.5 + 0.5; gl_Position = vec4(position.xy, 0.0, 1.0); }';
 
 export const QUALITY = {
-  low: { shadow: 2048, scale: 0.66, mirror: 0, probe: 64, taps: 6, volumeSteps: 10, pixelError: 3, maxPixels: 1280 * 720 },
-  medium: { shadow: 2048, scale: 0.8, mirror: 0.4, probe: 128, taps: 8, volumeSteps: 16, pixelError: 2, maxPixels: 1920 * 1080 },
-  high: { shadow: 4096, scale: 1, mirror: 0.5, probe: 128, taps: 12, volumeSteps: 24, pixelError: 1.2, maxPixels: 2560 * 1440 },
-  ultra: { shadow: 8192, scale: 1, mirror: 0.75, probe: 256, taps: 20, volumeSteps: 36, pixelError: 0.7, maxPixels: 3840 * 2160 },
+  low: { textures: 0.5, shadow: 2048, scale: 0.66, mirror: 0, probe: 64, taps: 6, volumeSteps: 10, pixelError: 3, maxPixels: 1280 * 720 },
+  medium: { textures: 0.7, shadow: 2048, scale: 0.8, mirror: 0.4, probe: 128, taps: 8, volumeSteps: 16, pixelError: 2, maxPixels: 1920 * 1080 },
+  high: { textures: 1, shadow: 4096, scale: 1, mirror: 0.5, probe: 128, taps: 12, volumeSteps: 24, pixelError: 1.2, maxPixels: 2560 * 1440 },
+  ultra: { textures: 1, shadow: 8192, scale: 1, mirror: 0.75, probe: 256, taps: 20, volumeSteps: 36, pixelError: 0.7, maxPixels: 3840 * 2160 },
 };
 
 class Quad {
@@ -67,8 +68,8 @@ export class Pipeline {
     this.backdrop = new THREE.Scene();
     this.backdrop.add(sky.background);
     this.shadow = new SunShadow(renderer, model, uniforms, this.quality.shadow);
-    this.mainView = new View('gbuffer', { pixelError: this.quality.pixelError });
-    this.mirrorView = new View('forward', { pixelError: this.quality.pixelError * 2.5 });
+    this.mainView = new View('gbuffer', { pixelError: this.quality.pixelError, minPixels: MIN_PIXELS });
+    this.mirrorView = new View('forward', { pixelError: this.quality.pixelError * 2.5, minPixels: MIN_PIXELS * 4 });
     this.probeView = new View('forward', { forceLevel: 2 });
     this.mirrorCamera = new THREE.PerspectiveCamera();
     this.probeCamera = new THREE.PerspectiveCamera(90, 1, 0.2, 200);
@@ -104,7 +105,7 @@ export class Pipeline {
       uG0: { value: null }, uG1: { value: null }, uG2: { value: null }, uOcclusion: { value: null },
       uProbe: { value: null }, uProbePosition: { value: PROBE_POSITION }, uProbeLevels: { value: 7 },
       uMirror: { value: null }, uMirrorMatrix: { value: new THREE.Matrix4() }, uMirrorEye: { value: new THREE.Vector3() }, uMirrorInfo: { value: new THREE.Vector3() },
-      uFlatLight: { value: new THREE.Color() }, uFlash: { value: 0 }, uFlashDir: { value: new THREE.Vector3(0, 1, 0) }, uShadowTaps: { value: this.quality.taps }, uOpened: { value: 0 },
+      uFlatLight: { value: new THREE.Color() }, uFlash: { value: 0 }, uFlashDir: { value: new THREE.Vector3(0, 1, 0) }, uShadowTaps: { value: this.quality.taps }, uOpened: { value: 0 }, uNearLamps: { value: 0 },
     }), { depthTest: true, depthWrite: true, depthFunc: THREE.AlwaysDepth });
     this.volumePass = pass(PASS.VOLUME, link({
       uDust: { value: 0.006 }, uHazeDensity: { value: 0.0001 }, uFogDensity: { value: 0 }, uFogHeight: { value: 40 }, uEyeInner: { value: 0 },
@@ -196,7 +197,8 @@ export class Pipeline {
     const seesInside = eyeInner || (camera.position.z > 24 && camera.position.y < 24) || camera.position.y > 44;
     this.stats.triangles = 0;
 
-    this.shadow.update(this.scene, state.lightDir, `${state.hidden}${seesInside ? '' : ' interior'}`);
+    const unseen = seesInside || state.open ? [] : INNER_ZONES;
+    this.shadow.update(this.scene, state.lightDir, [state.hidden, ...unseen].join(' '));
     this.#renderProbe(state, eyeInner || seesInside);
     this.#renderMirror(camera, state, eyeInner);
 
@@ -265,6 +267,7 @@ export class Pipeline {
     own.uFlatLight.value.copy(state.flatLight);
     own.uFlash.value = state.flash;
     own.uOpened.value = state.opened;
+    own.uNearLamps.value = state.nearLamps;
     own.uFlashDir.value.copy(state.flashDir);
     renderer.setRenderTarget(this.color);
     renderer.clear(true, true, false);
@@ -371,7 +374,7 @@ export class Pipeline {
     mirrorCamera.updateMatrixWorld(true);
     this.uniforms.uClipY.value = level + 0.02;
     this.#hidden(mirrorView, state);
-    for (const zone of eyeInner ? ['exterior', 'city'] : ['interior', 'passage']) mirrorView.hidden.add(zone);
+    for (const zone of eyeInner ? OUTSIDE_ZONES : [...INNER_ZONES, 'grass']) mirrorView.hidden.add(zone);
     mirrorView.aim(mirrorCamera, this.mirror.height, true);
     this.stats.triangles += this.model.select(mirrorView);
     renderer.setRenderTarget(this.mirror);
@@ -391,6 +394,8 @@ export class Pipeline {
   }
 
   #renderProbe(state, useful) {
+    if (this.probeHidden !== state.hidden) this.invalidateProbe();
+    this.probeHidden = state.hidden;
     if (!useful || this.probeQueue.length === 0) return;
     const face = this.probeQueue.shift();
     const { renderer, probeCamera, probeView } = this;
@@ -399,7 +404,7 @@ export class Pipeline {
     probeCamera.up.copy(up);
     probeCamera.lookAt(direction.clone().add(PROBE_POSITION));
     probeCamera.updateMatrixWorld(true);
-    probeView.hidden = new Set(['city', 'exterior']);
+    probeView.hidden = new Set([...OUTSIDE_ZONES, ...state.hidden.split(' ')]);
     probeView.aim(probeCamera, this.quality.probe, true);
     this.model.select(probeView);
     renderer.setRenderTarget(this.probe, face);

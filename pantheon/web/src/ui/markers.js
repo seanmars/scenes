@@ -2,8 +2,8 @@ import { h, button } from './dom.js';
 import { HOTSPOTS } from '../content/index.js';
 
 const INDOOR_PLACES = new Set(['rotunda', 'exedra']);
-const INDOOR_GROUPS = new Set(['圓廳', '穹頂']);
-const MODERN_ONLY = new Set(['fountain']);
+const INDOOR_GROUPS = new Set(['圓廳', '祭壇與陵墓', '穹頂']);
+const IN_PIAZZA = new Set(['fountain']);
 const AIM_RADIUS = 90;
 const MAX_DISTANCE = 130;
 const CUT_MARGIN = 1.5;
@@ -13,7 +13,8 @@ function isCutAway({ position }, { on, axis, offset }) {
 }
 
 function belongsHere(point, app) {
-  if (MODERN_ONLY.has(point.id) && app.state.era === 'antiquity') return false;
+  if (point.era && point.era !== app.state.era) return false;
+  if (IN_PIAZZA.has(point.id) && (app.state.era === 'antiquity' || app.state.section.on || !app.state.layers.surroundings)) return false;
   if (isCutAway(point, app.state.section)) return false;
   if (app.state.section.on || app.camera.place === 'passage' || app.camera.place === 'portico') return true;
   return INDOOR_PLACES.has(app.camera.place) === INDOOR_GROUPS.has(point.group);

@@ -3,6 +3,7 @@
 # dependencies = ["numpy", "scipy", "open3d"]
 # ///
 """Bake local ambient occlusion per vertex by least squares and dump every mesh for tools/pack-model.mjs.
+The building is shaded without its furnishings, because the tour hides them in AD 126.
 
 uv run tools/occlusion.py <in.glb> <out folder> [radius]
 """
@@ -19,7 +20,7 @@ import scipy.sparse as sparse
 from scipy.sparse.linalg import cg
 
 sys.path.insert(0, str(Path(__file__).parent))
-from glb import Glb, transform, world_soup
+from glb import Glb, is_furnishing, transform, world_soup
 
 RAYS = 48
 DARK = {
@@ -98,7 +99,8 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     started = time.time()
     glb = Glb(source)
-    scene = ray_scene(world_soup(glb))
+    bare = ray_scene(world_soup(glb, lambda name: not is_furnishing(name)))
+    furnished = ray_scene(world_soup(glb)) if any(is_furnishing(mesh["name"]) for mesh in glb.json["meshes"]) else bare
     print(f"scene {time.time() - started:.1f}s", flush=True)
     placements = {}
     for name, mesh, matrix in glb.instances():
@@ -107,7 +109,9 @@ def main():
     rng = np.random.default_rng(7)
     fits, manifest = [], []
     for mesh, nodes in placements.items():
-        entry = dict(name=glb.json["meshes"][mesh]["name"], nodes=[dict(name=n, matrix=np.asarray(m, float).T.ravel().round(6).tolist()) for n, m in nodes], primitives=[])
+        title = glb.json["meshes"][mesh]["name"]
+        scene = furnished if is_furnishing(title) else bare
+        entry = dict(name=title, nodes=[dict(name=n, matrix=np.asarray(m, float).T.ravel().round(6).tolist()) for n, m in nodes], primitives=[])
         manifest.append(entry)
         for k, primitive in enumerate(glb.primitives(mesh)):
             points, normals, index, weights = surface_samples(primitive, rng)

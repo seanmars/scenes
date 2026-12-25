@@ -1,0 +1,823 @@
+[
+ {
+  "id": "floor_grid_pitch",
+  "topic": "floor",
+  "model_now": "dims.FLOOR_GRID_PITCH 4.44, FLOOR_PANEL 3.00: bands 1.44 m wide, about 9 panels across the rotunda.",
+  "reality": "The bands are much narrower. Panel 9 pieds 0 2/3 pouces = 2.942 m (10 Roman feet), band 2 pieds 8 1/2 pouces = 0.880 m (3 Roman feet), pitch 3.822 m, 11 panels on each main axis (centre panel plus 5 on each side). Two photographs give the same ratio by homography (band / panel = 0.299).",
+  "correction": "Set FLOOR_GRID_PITCH = 3.822 and FLOOR_PANEL = 2.942 (band 0.880). Keep one panel centred on the origin and the grid parallel to the main axis. The outermost panels (i or j = +-5, centre at 19.11 m) are cut by the wall, the columns and the pilaster bases. The crossing and band slabs stay in marble_pavonazzetto, 1 to 2 slabs per band side.",
+  "importance": 5,
+  "sources": [
+   "https://archive.org/details/gri_33125012870172 (Desgodetz 1682, pl. I; pied 0.32484 m, pouce 0.02707 m)",
+   "https://commons.wikimedia.org/wiki/File:Panteón_de_Agripa,_Roma,_Italia,_2022-09-15,_DD_26.jpg (camera solved by least squares; error about 3 to 5 cm on the walls)",
+   "https://commons.wikimedia.org/wiki/File:Pantheon_(3).jpg (homography: gap 0.88 m for a 2.942 m panel)"
+  ],
+  "images": [
+   "shell_desgodetz_plan.jpg",
+   "shell_floor_disc.jpg",
+   "shell_floor_axis.jpg",
+   "shell_ctx_south.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "floor_disc_colours",
+  "topic": "floor",
+  "model_now": "floor.panel(): disc GRANITE if ((i + j) // 2) % 2 else PORPHYRY, so equal colours run along the diagonal x + y = const.",
+  "reality": "The other diagonal is right. The disc at the centre of the rotunda is an exception: speckled, dark pinkish-grey granite with a thin reddish cross of joints and two drain slots. Around it: (0,-2) and (0,+2) are grey granite; (-1,-1) and (+1,+1) are porphyry; (+1,-1) and (-1,+1) are granite (i toward +X = west, j toward +Y = apse). (checked in three photographs). Equal colours run along x - y = const, porphyry and granite diagonals alternate. The chessboard of discs (i + j even) and framed squares (i + j odd) is right.",
+  "correction": "Use: mat = GRANITE if ((i - j) // 2) % 2 else PORPHYRY, but for i == j == 0 granite_grey tinted warm (sRGB about (110,98,95)), cut in 4 to 6 pieces by a cross of joints. Python floor division works for negative odd halves because i - j is even on disc panels.",
+  "importance": 5,
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Panteón_de_Agripa,_Roma,_Italia,_2022-09-15,_DD_26.jpg (camera solved by least squares; error about 3 to 5 cm on the walls)",
+   "https://commons.wikimedia.org/wiki/File:Pantheon_floor_drainage.jpg",
+   "https://commons.wikimedia.org/wiki/File:Pantheon,_Rome,_floor,_2013-03-07.jpg",
+   "https://archive.org/details/gri_33125012870172 (Desgodetz 1682, pl. I (text: les ronds de porphyre et de granite alternativement poses); pied 0.32484 m, pouce 0.02707 m)"
+  ],
+  "images": [
+   "shell_floor_centre.jpg",
+   "shell_floor_centre_2013.jpg",
+   "shell_ctx_south.jpg",
+   "shell_floor_disc.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "aedicule_shafts",
+  "topic": "aedicules",
+  "model_now": "AEDICULE_SHAFTS: 22.5 and 337.5 giallo; 157.5 and 202.5 porphyry; 67.5 and 292.5 porphyry; 112.5 and 247.5 granite.",
+  "reality": "Triangular pediments (22.5, 157.5, 202.5, 337.5): fluted giallo antico shafts; those at 157.5 and 202.5 are 1720s replacements with very fine flutes. Segmental pediments: the pair nearest the entrance (67.5 and 292.5) has plain grey granite, the pair nearest the apse (112.5 and 247.5) plain red porphyry. The model has granite and porphyry exchanged and the apse pair wrong.",
+  "correction": "AEDICULE_SHAFTS = {22.5: marble_giallo, 157.5: marble_giallo, 202.5: marble_giallo, 337.5: marble_giallo (all flutes=24); 67.5: granite_grey, 292.5: granite_grey, 112.5: porphyry_red, 247.5: porphyry_red (flutes=0)}.",
+  "importance": 5,
+  "sources": [
+   "http://www.tesoridiroma.net/monumenti_roma/pantheon_2.html (Nibby 1839)",
+   "Marder and Wilson Jones (eds.), The Pantheon from Antiquity to the Present, Cambridge 2015, https://doi.org/10.1017/CBO9781139015974, ch. 9 and 11 (granite closest to the entrance; new fluted giallo shafts beside the tribune)",
+   "https://archive.org/details/gri_33125012870172 (Desgodetz 1682, pl. XX (text); pied 0.32484 m, pouce 0.02707 m)"
+  ],
+  "images": [
+   "shell_pier_292.jpg",
+   "shell_pier_247.jpg",
+   "shell_pier_112.jpg",
+   "shell_pier_067.jpg",
+   "shell_pier_022.jpg",
+   "shell_pier_202.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "aedicule_order_sizes",
+  "topic": "aedicules",
+  "model_now": "Z_PODIUM 1.25, columns 5.00 m high and 0.52 m thick at x +-1.32, y -0.85; entablature 0.79 high; pediment rise 0.88; total width 3.75.",
+  "reality": "Desgodetz, confirmed by the solved photograph within 5 cm. From the floor: pedestal 0 to 1.78; block under the column 0.186; base 0.223; shaft 3.536 (lower diameter 0.447, upper 0.387); capital 0.494; column top at z 6.22. Entablature 1.049 (architrave 0.319, frieze 0.305, cornice 0.424) to z 7.27. Triangular apex 0.92 higher (z 8.19), segmental crown 0.99 higher (z 8.26). Column axes 2.973 m apart, 0.90 m in front of the wall. Cornice 0.570 m beyond the column axis, so 4.11 m wide.",
+  "correction": "Z_PODIUM = 1.78; add a block 0.65 x 0.65 x 0.186 in marble_green under each column; column_mesh height 4.253, diameter 0.447, foot at z 1.967; AEDICULE_COLUMN_X = 1.487; AEDICULE_COLUMN_Y = -0.90; AEDICULE_COURSES = (0.319, 0.305, 0.424); PEDIMENT_RISE 0.92 (triangle) and 0.99 (segment); cornice half width 2.057; dims.AEDICULE_WIDTH = 4.11, AEDICULE_PROJECTION = 1.47.",
+  "importance": 5,
+  "sources": [
+   "https://archive.org/details/gri_33125012870172 (Desgodetz 1682, pl. XX, XXI, XXIII; pied 0.32484 m, pouce 0.02707 m)",
+   "https://commons.wikimedia.org/wiki/File:Panteón_de_Agripa,_Roma,_Italia,_2022-09-15,_DD_26.jpg (camera solved by least squares; error about 3 to 5 cm on the walls)"
+  ],
+  "images": [
+   "shell_desgodetz_aedicule.jpg",
+   "shell_desgodetz_aedicule_entablature.jpg",
+   "shell_desgodetz_aedicule_pedestal.jpg",
+   "shell_pier_202.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "pier_panels",
+  "topic": "marble cladding",
+  "model_now": "pier_strip(): giallo / pavonazzetto with an oval porphyry roundel / giallo / pavonazzetto panels in green or giallo borders of 0.09 to 0.13 m; string course only at 9.05; dado 1.20 m white.",
+  "reality": "On each side of an aedicule, between the pilaster and the column, there is one ground of verde antico with three stacked panels 0.96 m wide (arc 1.89 to 2.85 m from the pier axis), each edged by a white marble fillet of 5 to 6 cm: giallo z 2.21 to 3.01, africano z 3.21 to 5.08, giallo z 5.28 to 6.08. All stones are flush; the only relief is the thin fillet. There are no porphyry ovals.",
+  "correction": "Ground slab marble_green from z 2.10 to 6.22 between pilaster and aedicule. Panels (z0, z1, material): (2.21, 3.01, marble_giallo), (3.21, 5.08, marble_africano), (5.28, 6.08, marble_giallo); each with a marble_white edge 0.055 wide, 4 mm proud. marble_africano is registered in textures/interior.json. Check it against the photographs: black-purple breccia with grey, pink and white clasts, median sRGB (91, 80, 81) in shade and (137, 131, 138) in light, slabs book-matched. Delete the ovals.",
+  "importance": 5,
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Panteón_de_Agripa,_Roma,_Italia,_2022-09-15,_DD_26.jpg (camera solved by least squares; error about 3 to 5 cm on the walls)",
+   "https://archive.org/details/gri_33125012870172 (Desgodetz 1682, pl. XX; pied 0.32484 m, pouce 0.02707 m)",
+   "Marder and Wilson Jones (eds.), The Pantheon from Antiquity to the Present, Cambridge 2015, https://doi.org/10.1017/CBO9781139015974, ch. 11 (African marble slabs, Clement XI)",
+   "https://commons.wikimedia.org/wiki/File:Pantheon_chiesa,_Roma_fc06.jpg"
+  ],
+  "images": [
+   "shell_pier_202.jpg",
+   "shell_pier_022.jpg",
+   "shell_pier_292.jpg",
+   "shell_pier_112.jpg",
+   "shell_desgodetz_aedicule.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "pier_wall_entablature",
+  "topic": "marble cladding",
+  "model_now": "The aedicule entablature stops at the aedicule. The pier wall has slabs at this height.",
+  "reality": "The three courses of the aedicule entablature run on across the pier to both pilasters, almost flat: architrave z 6.22 to 6.54 with three fasciae in veined white marble (projection 1.5 to 2 cm), frieze z 6.54 to 6.84 in dark green, cornice z 6.84 to 7.27 reduced to one flat band of veined white marble (0.32 high, 1 cm proud) with a small cyma on top (projection 0.08).",
+  "correction": "On both sides of every aedicule sweep: architrave 0.319 high, out 0.02, marble_pavonazzetto or marble_white; plain band 0.305 marble_green; plain band 0.317 marble_pavonazzetto; cyma 0.107 high, out 0.08, marble_white. End against the pilaster. The same three courses continue at the same height round the exedrae at 90 and 270.",
+  "importance": 5,
+  "sources": [
+   "https://archive.org/details/gri_33125012870172 (Desgodetz 1682, pl. XX, XXI (entablement mutile regnant aux costes); pied 0.32484 m, pouce 0.02707 m)",
+   "https://commons.wikimedia.org/wiki/File:Panteón_de_Agripa,_Roma,_Italia,_2022-09-15,_DD_26.jpg (camera solved by least squares; error about 3 to 5 cm on the walls)"
+  ],
+  "images": [
+   "shell_desgodetz_aedicule_entablature.jpg",
+   "shell_pier_202.jpg",
+   "shell_pier_292.jpg",
+   "shell_pier_022.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "exedra_brick",
+  "topic": "exedrae",
+  "model_now": "The four trapezoidal exedrae share one mesh with full marble cladding, three framed niches and discs.",
+  "reality": "The exedrae at 135 and 225 have lost their marble. The back wall is bare Roman brick from the floor to the architrave: smooth yellowish brick with relieving arches and clamp holes above z about 6, darker rough brick (modern repair) below. Three openings: the middle one about 2.35 m wide, flat segmental brick head with its crown at z 5.7, orange-painted back at 225, holds an altar with the crucifix (225) or the Madonna fresco (135); the two side recesses, from arc 2.0 to about 4.2 m on each side of the axis, segmental heads at z 4.75, empty and dark. Only the four fluted giallo corner half-pilasters with capitals, the inner white architrave (z 10.54 to 11.33) and stone blocks are left. Side walls: reddish plaster with busts and monuments.",
+  "correction": "Split the mesh: a brick variant for 135 and 225. Walls brick_roman (upper median sRGB (146,106,79), lower (113,77,60)); model a relieving semicircular arch band 0.6 m deep over each opening (outer radius about 1.5 m, crown z 7.9 over the middle) and one wide flat arch near the top; 60 to 80 square clamp holes of 6 to 10 cm; ragged step of 5 cm at z 5.8 to 6.1 between old and new brick. Openings: middle half width 1.18, springing 5.45, crown 5.70, depth 0.75; sides arc 2.0 to 4.2, springing 4.45, crown 4.75, depth 0.6. Remove all marble registers, discs, small entablature and crown mouldings there. Keep the corner pilasters.",
+  "importance": 5,
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Intérieur_Panthéon_-_Rome_(IT62)_-_2021-08-30_-_14.jpg",
+   "https://commons.wikimedia.org/wiki/File:Pantheon_—_Behind_the_facade_(14625427238).jpg",
+   "https://archive.org/details/gri_33125012870172 (Desgodetz 1682, pl. I, VII; pied 0.32484 m, pouce 0.02707 m)",
+   "https://commons.wikimedia.org/wiki/File:Panteón_de_Agripa,_Roma,_Italia,_2022-09-15,_DD_26.jpg (camera solved by least squares; error about 3 to 5 cm on the walls)",
+   "https://commons.wikimedia.org/wiki/File:Pantheon,_side_altar,_2013-03-07-6.jpg"
+  ],
+  "images": [
+   "shell_exedra_225.jpg",
+   "shell_exedra_225_front.jpg",
+   "shell_exedra_225_upper.jpg",
+   "shell_exedra_225_brick.jpg",
+   "shell_ctx_south.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "apse_semidome_pattern",
+  "topic": "apse",
+  "model_now": "mosaic_apse texture: small dark crosses in a regular grid on gold.",
+  "reality": "Gold mosaic of Clement XI (1711 to 1724) that imitates deep coffers. Gold ribs with brown shadow lines enclose blue-grey fields: on the axis at the bottom a Latin cross with lilies, left and right of it large octagons (about 1.5 m) with two palm branches and an eight-pointed star; next tier an octagon with laurel wreath and star on the axis, crosses at both sides, then octagons with wreaths; above two smaller octagons, then a small cross and small lozenges near the crown; elongated hexagons with acanthus scrolls fill the gaps. A dark red line 0.12 m wide edges the whole field.",
+  "correction": "Replace the mosaic_apse texture. textures/art.json already registers art_semidome_mosaic; use it if it shows this pattern, otherwise rectify shell_apse_semidome.jpg (CC0) with the existing equidistant mapping: the surface is a quarter sphere of radius 4.73 m, bottom cross centred at azimuth 0 and elevation about 18 degrees, central wreath octagon at elevation about 45 degrees. Colours: gold sRGB (150,110,25) with bright specks, fields (70,100,115), ornament (190,160,95). Paint the depth; keep the geometry smooth. Add a red strip 0.12 m (porphyry_red) along the arch and the cornice.",
+  "importance": 5,
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Above_main_altar,_Pantheon,_Rome,_Italy.jpg",
+   "Marder and Wilson Jones (eds.), The Pantheon from Antiquity to the Present, Cambridge 2015, https://doi.org/10.1017/CBO9781139015974, ch. 11 (the apse was decorated with a new mosaic)"
+  ],
+  "images": [
+   "shell_apse_semidome.jpg",
+   "shell_apse_front.jpg",
+   "shell_ctx_south.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "attic_windows",
+  "topic": "attic",
+  "model_now": "14 windows with bronze lattice grilles 0.50 m deep and void_dark behind; opening 1.90 m wide, z 15.20 to 18.60.",
+  "reality": "There are no bronze grilles. Posi's openings are 2.03 m wide and 3.9 m high (z 14.70 to 18.60). Blind windows over the piers at 22.5, 67.5, 157.5, 202.5, 247.5, 292.5, 337.5 and also at 90: shallow recess, about 0.65 m deep, closed by a slab of grey marble with wavy horizontal veins (cipollino type), a thin raised frame and a small iron ring in the middle. Over the exedrae: 45 and 315 glazed brown wooden windows (thick mullion and transom, four casements, 4 panes wide and about 7 high); 225 and 270 open, dark brick chamber behind. 112.5 and 135 belong to the restored part.",
+  "correction": "WINDOW = Rect(-1.015, 1.015, 14.70, 18.60). Blind type: back panel at depth 0.65 in marble_bardiglio (registered in textures/interior.json) with the veins horizontal, median sRGB (143,158,175); frame strip 0.08 m; ring at mid height. Glazed type (45, 315): wood_beam frame at depth 0.6 with a cross 0.09 m wide and glazing bars 0.02 m, void_dark behind. Open type (225, 270): no grille, see exedra_upper_chamber. Remove bronze_grille() from window_mesh().",
+  "importance": 5,
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Panteón_de_Agripa,_Roma,_Italia,_2022-09-15,_DD_26.jpg (camera solved by least squares; error about 3 to 5 cm on the walls)",
+   "https://commons.wikimedia.org/wiki/File:Panteón_de_Agripa,_Roma,_Italia,_2022-09-15,_DD_21-23_HDR.jpg (camera solved)",
+   "https://commons.wikimedia.org/wiki/File:Rome_Pantheon_interior_panorama.jpg"
+  ],
+  "images": [
+   "shell_attic_posi.jpg",
+   "shell_dome_coffers.jpg",
+   "shell_window_glazed.jpg",
+   "shell_pier_247.jpg",
+   "shell_ctx_east.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "attic_posi_colours",
+  "topic": "attic",
+  "model_now": "Plinth band of white-purple marble_pavonazzetto z 12.90 to 14.30, giallo ground, panels on white-purple pavonazzetto; panel texture orange with a chain border.",
+  "reality": "Posi's attic (1756-57) is one calm, pale, pinkish ground: imitation of giallo antico brecciato with purple-brown veins, median sRGB (171,160,159). At the foot a dark grey-purple band, only 0.8 m high above the main cornice (z 13.05 to 13.85). Each panel: dark grey-purple field 4.15 m wide, z 14.30 to 19.35 (sRGB (98,101,114)); white carved frame 3.86 m wide, z 14.45 to 19.10, 0.45 m wide, with a leaf row outside and bead-and-reel inside; verde antico inlay 0.12 m; pinkish field 2.60 x 3.34 m (z 15.03 to 18.37). Above: white string z 19.35 to 19.67, then a relief of white scrolls on verde antico in a white frame, z 19.67 to 20.45.",
+  "correction": "Attic ground and panel fields: marble_giallo desaturated and lightened to the value above with fine purple veins (separate tint or a new material attic_scagliola). Replace the plinth band by a dark band z 13.05 to 13.85 (marble_africano or marble_bardiglio, not white pavonazzetto) and remove the moulding at z 14.30. PANEL_HALF_WIDTH = 2.07, PANEL_Z = (14.30, 19.35), plate material dark grey-purple; frame inner edge at half width 1.42; inlay marble_green 0.12; remove the chain pattern of panel_attic. FRIEZE_PANEL_Z = (19.67, 20.45).",
+  "importance": 5,
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Panteón_de_Agripa,_Roma,_Italia,_2022-09-15,_DD_26.jpg (camera solved by least squares; error about 3 to 5 cm on the walls)",
+   "Marder and Wilson Jones (eds.), The Pantheon from Antiquity to the Present, Cambridge 2015, https://doi.org/10.1017/CBO9781139015974, ch. 1 and 11",
+   "https://commons.wikimedia.org/wiki/File:Pantheon,_Rome,_side_altar,_2013-03-07.jpg"
+  ],
+  "images": [
+   "shell_attic_posi.jpg",
+   "shell_pier_247.jpg",
+   "shell_ctx_south.jpg",
+   "shell_exedra_270_front.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "floor_disc_size",
+  "topic": "floor",
+  "model_now": "DISC_R 1.32 (diameter 88 % of the panel), FRAME_WIDTH 0.42.",
+  "reality": "The discs leave a wide giallo border: diameter 2.11 m at the centre and about 2.2 m elsewhere (homography 2.11 to 2.32 m), 1.87 to 2.37 m in Desgodetz (mostly 6 pieds 6 pouces = 2.11 m). The discs differ a little from panel to panel. Porphyry frames of the squares are 0.44 m wide in the photograph, 0.385 to 0.39 m in Desgodetz. Many giallo corners are patched giallo senese.",
+  "correction": "DISC_R = 1.10 with a random variation of +-0.06 per panel; FRAME_WIDTH = 0.43. Inner square of the framed panels 2.08 m, marble_pavonazzetto. The giallo surround is cut in 4 to 7 rectangular slabs, not in four mitred spandrels.",
+  "importance": 4,
+  "sources": [
+   "https://archive.org/details/gri_33125012870172 (Desgodetz 1682, pl. I; pied 0.32484 m, pouce 0.02707 m)",
+   "https://commons.wikimedia.org/wiki/File:Pantheon_(3).jpg",
+   "Marder and Wilson Jones (eds.), The Pantheon from Antiquity to the Present, Cambridge 2015, https://doi.org/10.1017/CBO9781139015974, ch. 1 (two thirds of the floor are modern or relaid, with giallo senese repairs)"
+  ],
+  "images": [
+   "shell_floor_disc.jpg",
+   "shell_floor_centre.jpg",
+   "shell_desgodetz_plan.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "pier_roundels",
+  "topic": "marble cladding",
+  "model_now": "Two giallo panels z 7.22 to 9.03 with porphyry roundels of radius 0.46 in raised white rings, a pavonazzetto panel between them, green borders.",
+  "reality": "Register z 7.28 to 9.15 on a verde antico ground: square giallo field on each side (arc 1.23 to 2.79 m from the axis, z 7.45 to 8.90) with an africano disc of 1.25 m diameter (centre at arc 2.02, z 8.27) and a thin flush white ring; between them one plain giallo rectangle 2.2 m wide, top at z 8.90, whose lower part disappears behind the pediment. A small giallo / white moulding z 9.15 to 9.24 closes the register.",
+  "correction": "Discs marble_africano, radius 0.62, ring marble_white 0.05 wide and flush; fields and centre rectangle marble_giallo with a 0.05 white fillet; ground marble_green; closing moulding 0.09 high, out 0.05. In the exedra at 270 the middle disc is porphyry_red with a gilt Chi-Rho.",
+  "importance": 4,
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Panteón_de_Agripa,_Roma,_Italia,_2022-09-15,_DD_26.jpg (camera solved by least squares; error about 3 to 5 cm on the walls)",
+   "https://archive.org/details/gri_33125012870172 (Desgodetz 1682, pl. XX; pied 0.32484 m, pouce 0.02707 m)"
+  ],
+  "images": [
+   "shell_pier_202.jpg",
+   "shell_pier_022.jpg",
+   "shell_pier_112.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "capital_zone_panels",
+  "topic": "marble cladding",
+  "model_now": "capital_register(): framed alternating panels, porphyry and green between giallo, z 9.32 to 10.56.",
+  "reality": "Seven flush upright slabs fill the wall between the pilaster capitals from z 9.24 to 10.54 without any frame: africano, giallo, africano, giallo, africano, giallo, africano. Widths from the middle outward: giallo 0.68, africano 0.86, giallo 0.90, africano to the pilaster (0.85). Clement XI replaced the antique porphyry with africano. Only the chapel at 315 still shows dark red slabs with veined white ones. No green slabs.",
+  "correction": "Per pier: slabs with edges at arc 0, +-0.34, +-1.20, +-2.10, +-2.95 m; marble_giallo in the middle, then marble_africano, marble_giallo, marble_africano; no borders, joints 2 mm. The same alternation runs round the exedrae at 45, 90 and 270 (slabs about 0.85 to 0.9 m); at 315 use marble_rosso and marble_pavonazzetto.",
+  "importance": 4,
+  "sources": [
+   "Marder and Wilson Jones (eds.), The Pantheon from Antiquity to the Present, Cambridge 2015, https://doi.org/10.1017/CBO9781139015974, ch. 11 (the porphyry slabs of the band below the entablature were replaced by African marble)",
+   "https://commons.wikimedia.org/wiki/File:Panteón_de_Agripa,_Roma,_Italia,_2022-09-15,_DD_26.jpg (camera solved by least squares; error about 3 to 5 cm on the walls)"
+  ],
+  "images": [
+   "shell_pier_202.jpg",
+   "shell_pier_022.jpg",
+   "shell_exedra_045_ceiling.jpg",
+   "shell_exedra_315.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "exedra_clad_walls",
+  "topic": "exedrae",
+  "model_now": "exedra_registers(): the clad back walls have three identical framed niches 1.50 m wide, six kinds of panels, green / porphyry discs. The semicircular exedrae have the same three niches.",
+  "reality": "Antique plan (Desgodetz): a trapezoidal exedra has two wide shallow recesses 2.60 m wide and 0.6 m deep at the sides of the back wall, one door-like niche 1.9 m wide and 0.73 m deeper in the middle, and one recess 2.27 m wide in each side wall. A semicircular exedra has a plain curved wall with one rectangular niche (about 2 m wide) on its axis. Today: 45 = giallo and africano panels in verde antico with a white-framed central niche (Annunciation fresco) and large canvases at the sides; 315 = altar with paintings and gilt frames; 90 and 270 = smooth curved wall with the royal tombs, dado of pavonazzetto, giallo panels between green strips, three discs, continuous entablature with green frieze z 6.22 to 7.27.",
+  "correction": "Semicircular exedrae: delete the two side niches and their pediment mouldings; plain curved wall; registers from below: white base 0.49, marble_pavonazzetto dado to 1.78, giallo panels edged white with marble_green strips 0.12 wide to 6.22, entablature (see pier_wall_entablature) to 7.27, giallo panels with three discs (radius 0.62, at -50, 0 and +50 degrees) to 9.15, africano / giallo slabs to 10.54. Exedra 45: middle niche 1.90 m wide with a marble_pavonazzetto architrave frame; above z 7.3 three marble_africano panels in marble_giallo borders on marble_green; no discs. Leave the space for the altars and tombs of the other areas.",
+  "importance": 4,
+  "sources": [
+   "https://archive.org/details/gri_33125012870172 (Desgodetz 1682, pl. I, XVII; pied 0.32484 m, pouce 0.02707 m)",
+   "https://commons.wikimedia.org/wiki/File:20160422_079_Roma_-_Pantheon_(26616630851).jpg",
+   "https://commons.wikimedia.org/wiki/File:Pantheon_architecture_(45507169355).jpg"
+  ],
+  "images": [
+   "shell_exedra_270_upper.jpg",
+   "shell_exedra_270_front.jpg",
+   "shell_exedra_045_front.jpg",
+   "shell_exedra_045_upper.jpg",
+   "shell_exedra_045_ceiling.jpg",
+   "shell_exedra_090_vault.jpg",
+   "shell_exedra_315.jpg",
+   "shell_desgodetz_plan.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "exedra_upper_chamber",
+  "topic": "exedrae",
+  "model_now": "exedra_crown(): inside each exedra a second full entablature (architrave, porphyry frieze, cornice) and a flat white ceiling with giallo squares at Z_EXEDRA_CEILING 12.40.",
+  "reality": "Inside, only the white architrave runs round the back wall (z 10.54 to 11.33). Above it the space goes on: a brick wall to z about 13.9, then a quarter vault that rises to z 18.5 behind the attic wall (attic wall 1.05 m thick). The attic windows over the exedrae open into this chamber and light the chapel from above. State today: 135, 225 and 270 open dark brick chamber; 90 a stucco half-dome with nested rectangular coffers directly above the architrave; 45 a painted board ceiling (angel with the cross); 315 white stucco coffers.",
+  "correction": "Delete the inner frieze, the inner cornice and the ceiling. Add behind the main entablature a chamber: back wall at the exedra radius from z 11.33 to 13.9 in brick_roman, quarter-ellipse vault from there to z 18.5 at r = 22.85, inner face of the attic wall at r = 22.85. Cut the attic windows at 225 and 270 through to it. At 90 a half-dome from z 11.4 with 3 nested steps per coffer in dome_concrete; at 45 and 315 a flat curved ceiling at z 11.9. The soffit of the column beam keeps three sunk panels, all marble_white (not porphyry_red), each with a small iron hook.",
+  "importance": 4,
+  "sources": [
+   "https://archive.org/details/gri_33125012870172 (Desgodetz 1682, pl. VII; pied 0.32484 m, pouce 0.02707 m)",
+   "https://commons.wikimedia.org/wiki/File:Pantheon_architecture_(45507169355).jpg",
+   "https://commons.wikimedia.org/wiki/File:Pantheon_interior_columns_2.jpg"
+  ],
+  "images": [
+   "shell_desgodetz_section.jpg",
+   "shell_exedra_270_upper.jpg",
+   "shell_exedra_225_upper.jpg",
+   "shell_exedra_090_vault.jpg",
+   "shell_exedra_045_ceiling.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "attic_restored_layout",
+  "topic": "attic",
+  "model_now": "ATTIC_RESTORED_AZIMUTH_RANGE (107, 141); windows 1.75 x 2.40 m (z 15.20 to 17.60); pilasters 0.42 m, z 14.90 to 20.00; white parapet; panels bright porphyry and green on giallo.",
+  "reality": "Terenzio's section (1929 to 1934), measured: parapet from azimuth 107.4 to 140.6, outer pilaster edges 107.9 and 140.4, windows centred on 112.5 and 135. Window opening 2.04 m wide, z 15.26 to 18.38 to 18.50, frame 0.43 m, small cornice z 19.05 to 19.25, no pediment. Six pilasters 0.47 m wide, flat, dull porphyry, shaft from z 16.05 to 20.0, small brown (giallo) capitals to z 20.50, on giallo blocks z 15.45 to 15.95. Between the inner pilasters three bays about 1.35 m wide.",
+  "correction": "RESTORED_WINDOW = Rect(-1.02, 1.02, 15.26, 18.45); RESTORED_WINDOW_FRAME = 0.43; RESTORED_PILASTER = 0.47; Z_RESTORED_BASE = 15.45 (block marble_giallo 0.45, then base 0.22); Z_RESTORED_TOP = 20.50; pilaster edges at azimuth 140.4 to 139.1, 132.0 to 130.7, 127.2 to 125.9, 122.5 to 121.2, 117.7 to 116.4, 109.0 to 107.9. Capitals marble_giallo darkened, not white. Range (107.4, 140.6).",
+  "importance": 4,
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Panteón_de_Agripa,_Roma,_Italia,_2022-09-15,_DD_26.jpg (camera solved by least squares; error about 3 to 5 cm on the walls)",
+   "https://archive.org/details/gri_33125012870172 (Desgodetz 1682, pl. XVIII; pied 0.32484 m, pouce 0.02707 m)",
+   "Marder and Wilson Jones (eds.), The Pantheon from Antiquity to the Present, Cambridge 2015, https://doi.org/10.1017/CBO9781139015974, ch. 1, pl. VII"
+  ],
+  "images": [
+   "shell_attic_restored_front.jpg",
+   "shell_attic_restored.jpg",
+   "shell_pier_112.jpg",
+   "shell_desgodetz_attic.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "attic_restored_panels",
+  "topic": "attic",
+  "model_now": "Middle bay: roundel, green panel, roundel; outer bays: green, porphyry, green; over the windows porphyry squares and a disc; diagonal white lattice grilles; plain white parapet with base moulding.",
+  "reality": "Ground of all bays grey-green (verde antico). Every bay has three panels, each with a white fillet and a giallo border: outer bays small africano oblong (z 19.35 to 20.2), tall africano panel (z 16.75 to 19.2), small africano oblong (z 16.0 to 16.6); middle bay a disc at the top, tall africano panel, a disc at the bottom (disc africano with a white ring in a pinkish square). Over each window: small square, disc, small square (z 19.4 to 20.2). No porphyry fields: the tall panels are purple-brown breccia. Transennae: white marble slabs, 3 columns x 2 rows of openings filled with fish-scale (imbricated semicircle) tracery, dark behind. Parapet: grey streaked base strip z 13.05 to 13.95, cream-veined slabs to z 15.15, giallo-brown cap moulding to 15.45 projecting 0.10.",
+  "correction": "Change materials: bay ground marble_green; borders marble_giallo 0.12 with marble_white fillet 0.05; fields marble_africano. Middle bay: disc (z 19.35 to 20.2), tall panel (16.75 to 19.2), disc (16.0 to 16.6). Replace lattice_grille() by a slab with 6 windows of imbricated semicircles (radius about 0.11 m, bar 0.03 m), at depth 0.45. Parapet: 0.9 m strip marble_bardiglio, die marble_pavonazzetto (pale cream), cap marble_giallo.",
+  "importance": 4,
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Panteón_de_Agripa,_Roma,_Italia,_2022-09-15,_DD_26.jpg (camera solved by least squares; error about 3 to 5 cm on the walls)",
+   "https://archive.org/details/gri_33125012870172 (Desgodetz 1682, pl. XVIII (colour list in the text); pied 0.32484 m, pouce 0.02707 m)",
+   "https://www.romaonline.net/la-guida-turistica-di-rol/monumenti/templi/pantheon/architettura/ (quotes C. Maes on the antique attic)"
+  ],
+  "images": [
+   "shell_attic_restored_front.jpg",
+   "shell_attic_restored.jpg",
+   "shell_pier_112.jpg",
+   "shell_desgodetz_attic.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "large_order_marbles",
+  "topic": "large order",
+  "model_now": "Columns: giallo at the trapezoidal exedrae, pavonazzetto at the semicircular ones; ALL large pilasters marble_giallo; apse columns giallo.",
+  "reality": "Columns of the six exedrae are right. The pilasters follow the opening they flank: pavonazzetto beside the entrance, beside 90 and 270 and in the apse; giallo antico beside 45, 135, 225 and 315 and in their inner corners. So every pier has one pavonazzetto and one giallo pilaster. Today both stones look similar: the pavonazzetto was cleaned with acid and is ivory with thin grey-violet veins.",
+  "correction": "large_pilaster(material) with the material of the adjoining opening: marble_pavonazzetto for the pilasters next to 0, 90, 180 and 270, marble_giallo next to 45, 135, 225 and 315. Give the shafts of the large order a calmer pavonazzetto (ivory ground sRGB about (175,160,150), thin veins, no strong white and purple patches) than the floor and dado slabs.",
+  "importance": 4,
+  "sources": [
+   "http://www.tesoridiroma.net/monumenti_roma/pantheon_2.html (Nibby 1839)",
+   "Marder and Wilson Jones (eds.), The Pantheon from Antiquity to the Present, Cambridge 2015, https://doi.org/10.1017/CBO9781139015974, ch. 1 and its note 27",
+   "https://commons.wikimedia.org/wiki/File:Pantheon_chiesa,_Roma_fc06.jpg"
+  ],
+  "images": [
+   "shell_pier_292.jpg",
+   "shell_ctx_east.jpg",
+   "shell_pier_247.jpg",
+   "shell_pier_022.jpg",
+   "shell_entrance.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "apse_free_columns",
+  "topic": "apse",
+  "model_now": "marble_giallo shafts with the same 24 flutes as the exedra columns, at (+-5.05, 19.80).",
+  "reality": "Pavonazzetto, ivory-grey with violet veins (read from the photographs; Desgodetz and Nibby describe the shape but do not name the stone of this pair). Their fluting differs: a round bead replaces the flat fillet between two flutes. Desgodetz: 26 pieds 8 pouces between the shafts, so axes at x = +-4.89; 1.015 m between pilaster face and shaft, so y = 19.5. The solved photograph gives x = +-4.8 and y = 19.1 to 19.5.",
+  "correction": "Shaft material marble_pavonazzetto; column variant with a half-round bead (width of the fillet, about 0.03 m) on each fillet; APSE_FLANK_COLUMN_X = 4.88, APSE_FLANK_COLUMN_Y = 19.50. The projecting entablature block stays 0.98 m wide.",
+  "importance": 4,
+  "sources": [
+   "https://archive.org/details/gri_33125012870172 (Desgodetz 1682, pl. I (plan and text); pied 0.32484 m, pouce 0.02707 m)",
+   "http://www.tesoridiroma.net/monumenti_roma/pantheon_2.html (Nibby 1839)",
+   "https://commons.wikimedia.org/wiki/File:Panteón_de_Agripa,_Roma,_Italia,_2022-09-15,_DD_26.jpg (camera solved by least squares; error about 3 to 5 cm on the walls)"
+  ],
+  "images": [
+   "shell_apse_front.jpg",
+   "shell_apse_wall.jpg",
+   "shell_desgodetz_plan.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "apse_wall_cladding",
+  "topic": "apse",
+  "model_now": "Pilasters 0.72 m wide in giallo at s = +-2.55; giallo panels in pavonazzetto borders in two registers (split at 3.20); framed small porphyry and green panels between the capitals; string at 9.05.",
+  "reality": "Three bays between two full-size fluted pavonazzetto pilasters (about 1.05 m wide, axes at x = +-2.1) and the corner pilasters. Each bay is one tall giallo surface of patched vertical slabs (sRGB about (153,131,120)), with a verde antico strip 0.17 m wide along the pilasters. Between the capitals a plain giallo band with a verde antico strip above and two below (z 9.05 to 10.54), separated by a small giallo moulding at z 9.2. In the middle bay the icon in a dark breccia frame 1.6 x 1.8 m, centre z about 6.9. The choir hides the wall below z about 4.3. The porphyry frieze of the apse is patched from upright pieces of different reds.",
+  "correction": "APSE_PILASTER_W = 1.05, 9 flutes, marble_pavonazzetto, inner_s = 2.18; bays: one marble_giallo field from the dado to z 9.05 without a horizontal split, vertical marble_green strips 0.17 beside every pilaster; capital zone: marble_green 0.15 / marble_giallo 0.95 / marble_green 0.15 / moulding 0.08 / marble_green 0.12. Delete capital_register() in the apse. Frieze: slabs 0.4 to 0.6 m wide with a different tint each.",
+  "importance": 4,
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Panteón_de_Agripa,_Roma,_Italia,_2022-09-15,_DD_26.jpg (camera solved by least squares; error about 3 to 5 cm on the walls)",
+   "https://commons.wikimedia.org/wiki/File:Pantheon_(Rome)_2020_08.jpg"
+  ],
+  "images": [
+   "shell_apse_wall.jpg",
+   "shell_apse_front.jpg",
+   "shell_ctx_south_panorama.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "aedicule_podium",
+  "topic": "aedicules",
+  "model_now": "Two separate pedestals, a recessed centre, two steps and a small altar block with a porphyry front in each aedicule.",
+  "reality": "Since the Renaissance the space between the pedestals is closed: one continuous block in front of the wall, as wide as the two pedestals (about 3.9 m) and as deep as the columns need. White base (plain socle 0 to 0.355, moulding to 0.487), die of large marble_pavonazzetto slabs to 1.67, cap moulding 0.112 to 1.78. The pier dado beside it has the same levels, same slabs, 0.9 m farther back. No steps, no altar table, no porphyry. Exceptions: 247.5 has the glazed arched opening of Raphael's tomb in the middle of the die; 67.5 has a brown patch.",
+  "correction": "Replace aedicule_podium() by one moulded_block x -1.95 to 1.95, y -1.36 to 0, z 0 to 1.78: base (0.487, 0.15), cap (0.112, 0.13), front and returns in 4 to 5 slabs of marble_pavonazzetto without inner frames. Pier dado: Z_DADO = 1.78 with the same base and cap, field marble_pavonazzetto (now marble_white); above it a plain band of marble_pavonazzetto z 1.78 to 2.10. Delete steps and altar blocks.",
+  "importance": 4,
+  "sources": [
+   "https://archive.org/details/gri_33125012870172 (Desgodetz 1682, pl. XX, XXIII (text); pied 0.32484 m, pouce 0.02707 m)",
+   "https://commons.wikimedia.org/wiki/File:Pantheon,_side_altar,_2013-03-07-2.jpg",
+   "https://commons.wikimedia.org/wiki/File:Intérieur_Panthéon_-_Rome_(IT62)_-_2021-08-30_-_14.jpg"
+  ],
+  "images": [
+   "shell_pier_067.jpg",
+   "shell_exedra_225.jpg",
+   "shell_pier_112.jpg",
+   "shell_desgodetz_aedicule_pedestal.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "aedicule_colours",
+  "topic": "aedicules",
+  "model_now": "Frieze green (triangular) and porphyry (segmental); tympanum white; responds pavonazzetto, unfluted; panel above the niche porphyry; giallo soffit panel.",
+  "reality": "All eight friezes are dark green (verde antico at the triangular, almost black-green at the segmental ones) and all eight tympana are dark green too. Cornices and pediments are Carrara marble, darkened to grey-beige; the architrave is the whitest course. Responds: fluted giallo behind the giallo columns, plain dark red porphyry behind the granite and the porphyry columns. Between niche frame and architrave a band of verde antico (z 5.70 to 6.22). Soffit plain white with a sunk panel.",
+  "correction": "aedicule_entablature(): frieze marble_green in both templates; tympanum face marble_green, set back 0.10; responds marble_giallo with flutes=7 for the triangular, porphyry_red with flutes=0 for the segmental aedicules; panel above the niche marble_green without a frame; soffit marble_white. The cornice carries egg-and-dart and leaf rows but no modillions.",
+  "importance": 4,
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Pantheon_chiesa,_Roma_fc06.jpg",
+   "https://archive.org/details/gri_33125012870172 (Desgodetz 1682, pl. XX to XXIII; pied 0.32484 m, pouce 0.02707 m)",
+   "https://commons.wikimedia.org/wiki/File:Panteón_de_Agripa,_Roma,_Italia,_2022-09-15,_DD_26.jpg (camera solved by least squares; error about 3 to 5 cm on the walls)"
+  ],
+  "images": [
+   "shell_pier_292.jpg",
+   "shell_pier_067.jpg",
+   "shell_pier_022.jpg",
+   "shell_pier_247.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "aedicule_niches",
+  "topic": "aedicules",
+  "model_now": "The same niche in all aedicules: 1.48 m wide, z 1.50 to 5.34, 0.60 m deep, back marble_pavonazzetto with a green border.",
+  "reality": "Niche for a statue: opening 1.77 m wide, z 1.86 to 5.42 (measured at 202.5), 0.73 m deep. Frame: moulded architrave 0.30 m wide in golden giallo antico (jambs partly pavonazzetto), outer size 2.31 m, top z 5.70. Back and reveals plain grey stone or plaster. By azimuth: 112.5, 157.5, 202.5, 247.5 and 292.5 statue niches (dark grey back at 112.5, 247.5 and 292.5; light grey at 157.5 and 202.5); 22.5 and 337.5 a large canvas fills the frame, no depth visible; 67.5 a shallow niche with the damaged fresco of the Coronation, lower half bare grey plaster. A white sill with two small mouldings joins the two green blocks under the columns.",
+  "correction": "c.niche(): half_width 0.885, z0 1.86, z1 5.42, depth 0.73, frame width 0.30 in marble_giallo, back and reveals marble_bardiglio darkened (sRGB about (90,90,92)), lighter at 157.5 and 202.5; remove the green inner border and the pavonazzetto field. For 22.5 and 337.5 depth 0.05 (canvas from the other areas), for 67.5 depth 0.25.",
+  "importance": 4,
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Panteón_de_Agripa,_Roma,_Italia,_2022-09-15,_DD_26.jpg (camera solved by least squares; error about 3 to 5 cm on the walls)",
+   "https://archive.org/details/gri_33125012870172 (Desgodetz 1682, pl. XX (niche 6 pieds 6 pouces wide, 2 pieds 3 pouces deep); pied 0.32484 m, pouce 0.02707 m)"
+  ],
+  "images": [
+   "shell_pier_202.jpg",
+   "shell_pier_292.jpg",
+   "shell_pier_067.jpg",
+   "shell_pier_022.jpg",
+   "shell_pier_337.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "entrance_passage_walls",
+  "topic": "entrance",
+  "model_now": "passage_side(): two giallo pilasters on each side, a porphyry panel z 1.24 to 5.87, a small entablature at 5.90, a giallo panel and three small panels above.",
+  "reality": "Only the corner pilaster at the rotunda is fluted (pavonazzetto, flutes on both faces). Behind it one tall giallo panel (reddish, patched; remains of a fresco at the left side) in a verde antico border, from the dado to the moulding at z 9.24; above it africano and giallo slabs. No middle entablature. Dado pavonazzetto. Then the plain white-grey marble jamb of the door, 1.1 m wide on each side, full height.",
+  "correction": "Remove the second pilaster and the string at 5.90. Panel: marble_giallo, z 1.95 to 9.05, border marble_green 0.15. Capital zone: two marble_africano slabs with one marble_giallo between. passage_front(): cladding marble_weathered (plain, grey-white), not marble_pavonazzetto. The corner pilaster is marble_pavonazzetto with 9 flutes on the passage face too.",
+  "importance": 4,
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Pantheon_Entrance_(5986624969).jpg",
+   "https://commons.wikimedia.org/wiki/File:Intérieur_Panthéon_-_Rome_(IT62)_-_2021-08-30_-_18.jpg"
+  ],
+  "images": [
+   "shell_entrance_arch.jpg",
+   "shell_entrance.jpg",
+   "shell_entrance_door.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "entrance_vault",
+  "topic": "entrance",
+  "model_now": "passage_vault(): white coffered barrel vault, 9 x 4 coffers.",
+  "reality": "No coffers. Behind the white archivolt the soffit is a plain band of veined giallo-coloured marble (about 0.9 m), then bare Roman brick (about 1.5 m), a second veined marble transverse rib (about 0.7 m wide, 0.15 m proud), then brick again up to the wall above the door. The lunette over the door entablature is brick and rough plaster with two small openings at its foot. An entablature crosses above the door at the height of the main one: architrave 0.80 m with egg-and-dart at its top, plain frieze 0.66, cornice 0.76, all plain weathered marble.",
+  "correction": "Replace coffered_barrel() by a smooth barrel: marble_giallo (pale, veined) band y -21.0 to -21.9, brick_roman to about -23.4, rib marble_giallo to -24.1 (0.15 lower), brick_roman to -27.0. Lunette brick_roman with two holes 0.5 x 0.5 m. passage_front(): add architrave 0.80, frieze 0.66, cornice 0.76 (projection 0.65) in marble_weathered from z 10.54 up across the whole width.",
+  "importance": 4,
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Pantheon_Entrance_(5986624969).jpg",
+   "https://archive.org/details/gri_33125012870172 (Desgodetz 1682, pl. XVII (entablement traversant le dessus de la porte); pied 0.32484 m, pouce 0.02707 m)"
+  ],
+  "images": [
+   "shell_entrance_vault.jpg",
+   "shell_entrance_vault_detail.jpg",
+   "shell_entrance_arch.jpg",
+   "shell_desgodetz_profiles.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "oval_bust_niches",
+  "topic": "marble cladding",
+  "model_now": "None.",
+  "reality": "On the piers at 247.5 and 292.5 the africano panels on both sides of the aedicule carry oval niches (outer oval about 0.90 x 1.30 m, white moulded frame, small bracket at the bottom, plain cream inside). Left ones hold busts (Raphael at 247.5, Peruzzi at 292.5), right ones are empty. The small lower panels there carry inscriptions.",
+  "correction": "At 247.5 and 292.5 cut an oval opening 0.62 x 0.98 m, 0.30 m deep, centre z 4.20, arc +-2.37 m from the axis; frame marble_white 0.14 wide, 0.06 proud; inside marble_white, warm. Busts and texts come from the other areas.",
+  "importance": 3,
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Pantheon_chiesa,_Roma_fc06.jpg",
+   "https://commons.wikimedia.org/wiki/File:20160422_085_Roma_-_Pantheon_(26682718245).jpg"
+  ],
+  "images": [
+   "shell_pier_292.jpg",
+   "shell_pier_247.jpg",
+   "shell_oval_niche.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "door_from_inside",
+  "topic": "entrance",
+  "model_now": "Bronze frame with three grilles of diagonal lattice (4 cells) above the transom z 7.95 to 8.70.",
+  "reality": "The grille over the door has six tall openings side by side, separated by five flat bronze mullions (0.35 m), each opening about 0.55 m wide and 2.1 m high (z 9.1 to 11.2), filled with fish-scale (imbricated semicircle) tracery, not diagonal bars. Below it a deep bronze entablature (z 7.6 to 9.0). The two leaves stand open inward at about 85 degrees with their studded front faces toward the opening; the bronze is very dark, green-black.",
+  "correction": "grille(): six bays instead of three, imbricated semicircles of radius about 0.09 m, bar 0.02 m, mullions 0.35 m. Z_TRANSOM = (7.60, 9.00). Darken bronze_patina inside to sRGB about (45,48,46).",
+  "importance": 3,
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Intérieur_Panthéon_-_Rome_(IT62)_-_2021-08-30_-_19.jpg"
+  ],
+  "images": [
+   "shell_entrance_door.jpg",
+   "shell_entrance.jpg"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "large_pilaster_flutes",
+  "topic": "large order",
+  "model_now": "orders.pilaster_mesh(..., flutes=7), width 0.98, depth 0.15.",
+  "reality": "The large interior pilasters have nine flutes on each face (Desgodetz notes that this makes them as narrow as those of the columns). Width 1.10 m, the same at the foot and at the top. The faces toward the exedra and the passage are fluted too. Capital 1.267 m high.",
+  "correction": "large_pilaster(): width 1.10, flutes=9, no taper. Returns into the exedrae also 9 flutes.",
+  "importance": 3,
+  "sources": [
+   "https://archive.org/details/gri_33125012870172 (Desgodetz 1682, pl. XVI, I; pied 0.32484 m, pouce 0.02707 m)",
+   "https://commons.wikimedia.org/wiki/File:Panteón_de_Agripa,_Roma,_Italia,_2022-09-15,_DD_26.jpg (camera solved by least squares; error about 3 to 5 cm on the walls) (1.15 m measured, incl. fillet)"
+  ],
+  "images": [
+   "shell_desgodetz_plan.jpg",
+   "shell_pier_022.jpg",
+   "shell_oval_niche.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "large_base_and_cabling",
+  "topic": "large order",
+  "model_now": "INNER_COLUMN_H 10.60, INNER_COLUMN_D 1.12 with a normal square plinth; cables in the lower third of the flutes.",
+  "reality": "Total 10.54 m: base 0.467, shaft 8.805, capital 1.267; lower diameter 1.110, upper 0.962. The plinth is almost lost in the floor: only 2 to 4 cm show, so the lower torus seems to stand on the pavement. The flutes are filled with flat cables up to 2.93 m above the base (z 3.40); a visible horizontal joint lies there on many shafts, and the lower drum is often yellower.",
+  "correction": "column_mesh for the interior: visible plinth 0.04 instead of the normal 0.17 to 0.19, base height 0.467 without it changing the total; cable top at z 3.40; add a joint line and a slight tint change of the shaft material below it.",
+  "importance": 3,
+  "sources": [
+   "https://archive.org/details/gri_33125012870172 (Desgodetz 1682, pl. XIV, XVII; pied 0.32484 m, pouce 0.02707 m)",
+   "https://commons.wikimedia.org/wiki/File:Intérieur_Panthéon_-_Rome_(IT62)_-_2021-08-30_-_14.jpg"
+  ],
+  "images": [
+   "shell_desgodetz_order.jpg",
+   "shell_exedra_225.jpg",
+   "shell_exedra_225_upper.jpg",
+   "shell_capital.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "main_entablature",
+  "topic": "entablature",
+  "model_now": "10.60 to 12.90: architrave 0.74, porphyry frieze 0.60, cornice 0.96 with an ornament strip; modillions 0.22 wide every 0.52 m; white throughout.",
+  "reality": "Height 2.506 m: architrave 0.784 (three fasciae, white), frieze 0.777, plain porphyry in long slabs, cornice 0.943. Cornice from below: bead, leaf cyma 0.11, PLAIN band 0.177 (no dentils), bead-and-reel, egg-and-dart 0.10, modillions 0.185 wide and 0.167 high with an acanthus leaf, one every 0.59 m, square coffers with a rosette between them in the soffit, corona 0.08, cyma 0.09. Projection 0.82 m beyond the architrave. Architrave clean white; cornice stained grey-brown, median sRGB (125,111,101).",
+  "correction": "FRIEZE_Z = 0.784, CORNICE_Z = 1.561, total 2.506 (or scale by 0.918 if z 12.90 is kept). Split ornament_cornice into two carved rows: leaf row under and egg-and-dart above a plain band of 0.177. MODILLION_SPACING = 0.59, MODILLION_SIZE width 0.185. Add sunk square coffers 0.26 m with a rosette between the modillions. Cornice material marble_weathered; architrave marble_white.",
+  "importance": 3,
+  "sources": [
+   "https://archive.org/details/gri_33125012870172 (Desgodetz 1682, pl. XIV, VII; pied 0.32484 m, pouce 0.02707 m)",
+   "https://commons.wikimedia.org/wiki/File:Pantheon_(Roman_Catholic_Church_of_St._Mary_%26_the_Martyrs)_(48424349617).jpg"
+  ],
+  "images": [
+   "shell_main_cornice.jpg",
+   "shell_desgodetz_order.jpg",
+   "shell_exedra_045_ceiling.jpg",
+   "shell_exedra_045_capitals.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "attic_cornice",
+  "topic": "attic",
+  "model_now": "Upper cornice z 20.72 to 21.70 with 640 small dentils; porphyry band 20.45 to 20.72.",
+  "reality": "No dentils. The cornice is 0.758 m high: leaf row, plain band, bead-and-reel, large egg-and-dart (eggs about 0.11 m apart), bright white corona, second small leaf row, cyma; projection about 0.75 m. Colour warm beige-brown except the corona and the top edge. The antique frieze below is porphyry (0.62 m high; 0.35 to 0.4 m visible above Posi's mouldings).",
+  "correction": "Delete attic_dentils(). Use two ornament strips (egg-and-dart 0.13 high, leaf 0.09 high) with a plain band of 0.14 between. Heights in the survey frame: architrave moulding 20.50 to 20.73, porphyry_red 20.73 to 21.13, cornice 21.13 to 21.89. Cornice marble_weathered, corona marble_white.",
+  "importance": 3,
+  "sources": [
+   "https://archive.org/details/gri_33125012870172 (Desgodetz 1682, pl. XVIII; pied 0.32484 m, pouce 0.02707 m)",
+   "https://commons.wikimedia.org/wiki/File:Panteón_de_Agripa,_Roma,_Italia,_2022-09-15,_DD_21-23_HDR.jpg (camera solved)",
+   "https://commons.wikimedia.org/wiki/File:Above_main_altar,_Pantheon,_Rome,_Italy.jpg"
+  ],
+  "images": [
+   "shell_dome_hatch_cornice.jpg",
+   "shell_apse_semidome.jpg",
+   "shell_desgodetz_attic.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "arches_and_archivolts",
+  "topic": "attic",
+  "model_now": "Apse arch radius 4.50, archivolt 0.85; entrance arch radius 4.00, archivolt 0.75; a tall keystone joins the arch to the string course.",
+  "reality": "Apse arch: inner radius 4.73 m about z 13.05 (crown z 17.78), white archivolt 0.68 m wide with three fasciae and very little relief (crown z 18.45). Entrance archivolt 0.67 m. There is no keystone on the arch. Between the arch and the string course is plain giallo ground; a white bracket in the form of a small Ionic capital sits only in the frieze register, z 19.35 to 20.60, 0.75 m wide. Spandrels: triangular field with a white leaf moulding, verde antico border 0.15 and giallo inside; beside them upright verde antico strips in white frames on a dark field (x 5.2 to 6.2 m, z 14.2 to 19.3) with a small white tablet above.",
+  "correction": "APSE_HALF_WIDTH and the arch radius: 4.73 at the wall plane (the apse wall behind stays 4.5 to 4.6); archivolt widths 0.68 and 0.67, projection 0.05 to 0.10 instead of 0.16 to 0.34. Remove keystone() from the arch and place a bracket 0.75 wide, z 19.35 to 20.60, out 0.35. Narrow panels: dark ground, marble_green field, x 5.20 to 6.20.",
+  "importance": 3,
+  "sources": [
+   "https://archive.org/details/gri_33125012870172 (Desgodetz 1682, pl. XIX; pied 0.32484 m, pouce 0.02707 m)",
+   "https://commons.wikimedia.org/wiki/File:Panteón_de_Agripa,_Roma,_Italia,_2022-09-15,_DD_26.jpg (camera solved by least squares; error about 3 to 5 cm on the walls)"
+  ],
+  "images": [
+   "shell_apse_semidome.jpg",
+   "shell_ctx_south.jpg",
+   "shell_entrance.jpg",
+   "shell_desgodetz_arch_oculus.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "albani_emblems",
+  "topic": "apse",
+  "model_now": "None.",
+  "reality": "On each of the two projecting entablature blocks beside the apse stands the emblem of Clement XI Albani: a grey plinth 0.85 x 0.35 m high, three white round-topped mounts (two below, one above, group 0.72 m wide and 1.2 m high) and on a thin rod a dark bronze star with many points, 0.55 m across.",
+  "correction": "Two groups at x = +-4.85, y = 19.4, foot at z 13.05 (12.90 in the model): plinth marble_weathered 0.85 x 0.55 x 0.35; mounts marble_white, cylinders of 0.33 m diameter with a hemispherical top; rod 0.02 m; star bronze_patina, spiky polyhedron with about 14 points, centre 2.5 m above the cornice.",
+  "importance": 3,
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Above_main_altar,_Pantheon,_Rome,_Italy.jpg",
+   "https://commons.wikimedia.org/wiki/File:Panteón_de_Agripa,_Roma,_Italia,_2022-09-15,_DD_26.jpg (camera solved by least squares; error about 3 to 5 cm on the walls)"
+  ],
+  "images": [
+   "shell_apse_front.jpg",
+   "shell_apse_semidome.jpg",
+   "shell_ctx_south.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "coffer_elevations",
+  "topic": "dome",
+  "model_now": "COFFER_ROWS_ELEVATION_DEG = (5.0, 14.8), (17.6, 26.8), (29.5, 37.7), (40.2, 47.4), (49.7, 55.7); COFFER_WIDTH_RATIO 0.80.",
+  "reality": "Solved from the upward photograph and checked on Desgodetz's section (difference below 1 degree): (3.1, 13.2), (15.2, 25.4), (27.7, 36.9), (39.2, 47.2), (49.6, 55.9). The three lower rows sit about 2 degrees (0.75 m) too high in the model. Half width 5.1 degrees in rows 1 to 3, 4.9 in row 4, 4.7 in row 5. A coffer is centred on the entrance axis and on the apse axis: right. The number of steps (4, 4, 4, 4, 3) is right.",
+  "correction": "Set COFFER_ROWS_ELEVATION_DEG to the values above and the width ratio per row to (0.795, 0.79, 0.785, 0.76, 0.73).",
+  "importance": 3,
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Panteón_de_Agripa,_Roma,_Italia,_2022-09-15,_DD_21-23_HDR.jpg (camera solved)",
+   "https://archive.org/details/gri_33125012870172 (Desgodetz 1682, pl. VII; pied 0.32484 m, pouce 0.02707 m)",
+   "https://doi.org/10.5194/isprsarchives-XL-5-W4-291-2015 (28 sectors, deviation up to 1 degree)"
+  ],
+  "images": [
+   "shell_dome_up.jpg",
+   "shell_dome_coffers.jpg",
+   "shell_desgodetz_section.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dome_surface",
+  "topic": "dome",
+  "model_now": "dome_concrete brown-grey with white specks; the coffer panels read darker and orange-brown.",
+  "reality": "One even, light, warm grey over ribs, steps, coffer panels and the smooth zone: median sRGB (174,168,159), panels (180,170,157). Only faint horizontal board marks, grey-violet stains and small pits. The contrast in photographs comes from shadow alone.",
+  "correction": "Lighten dome_concrete to sRGB (174,168,159), reduce the specks, use the same texture and tint in the coffer panels.",
+  "importance": 3,
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Panteón_de_Agripa,_Roma,_Italia,_2022-09-15,_DD_26.jpg (camera solved by least squares; error about 3 to 5 cm on the walls)",
+   "https://commons.wikimedia.org/wiki/File:Panteón_de_Agripa,_Roma,_Italia,_2022-09-15,_DD_21-23_HDR.jpg (camera solved)",
+   "Marder and Wilson Jones (eds.), The Pantheon from Antiquity to the Present, Cambridge 2015, https://doi.org/10.1017/CBO9781139015974, ch. 11 (whitewash of 1756)"
+  ],
+  "images": [
+   "shell_dome_coffers.jpg",
+   "shell_ctx_south.jpg",
+   "shell_dome_up.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "floor_drain_holes",
+  "topic": "floor",
+  "model_now": "QUINCUNX: five slots at each of the four band crossings round the centre disc, two slots in the disc (22 in total).",
+  "reality": "The holes are not in the bands. Two short slots sit in the middle of the centre disc, 0.04 m apart. The framed square next to it on the entrance side (0,-1) has a group of four oval holes at its centre: a square of 0.17 m, each oval about 0.06 x 0.035 m, long axis pointing to the middle of the group. Sources give 22 holes in all; the place of the other 16 is not shown in the photographs found.",
+  "correction": "Delete the slots in crossing(). In framed_panel for (i, j) = (0,-1), and by analogy (0,1), (1,0), (-1,0), cut four ovals at (+-0.085, +-0.085) from the panel centre, turned 45 degrees, rim worn round. In the centre disc two slots 0.03 x 0.05 m at x = +-0.02. A joint of the pavonazzetto field runs between the two pairs of holes.",
+  "importance": 3,
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Pantheon_floor_drainage_2.jpg",
+   "https://commons.wikimedia.org/wiki/File:Water_outlet_in_Pantheon,_Rome.jpg",
+   "https://it.wikipedia.org/wiki/Pantheon_(Roma) (22 holes)"
+  ],
+  "images": [
+   "shell_floor_drain.jpg",
+   "shell_floor_drain_detail.jpg",
+   "shell_floor_centre.jpg"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "passage_floor",
+  "topic": "floor",
+  "model_now": "passage(): giallo rectangles 2.05 x 1.40 m in 3 columns and 2 rows with a pavonazzetto lattice.",
+  "reality": "One row of three panels lies across the passage (Desgodetz): in the middle a square of 2.95 m with a disc of 1.99 m diameter, at each side a panel 2.95 m deep and about 2.1 m wide with an inner rectangle of 2.1 x 1.4 m. A plain strip of 0.88 m follows toward the door and one of 1.54 m toward the rotunda. The stones of these three panels are not named and are not readable in the photographs found.",
+  "correction": "Replace giallo_field() in passage(): from the rotunda side strip 1.54, panel row 2.95 deep, strip 0.88, all strips marble_pavonazzetto. Middle panel like the rotunda disc panels (disc radius 0.99); side panels like the framed squares (frame porphyry_red, field marble_pavonazzetto). Colours are an assumption by analogy.",
+  "importance": 2,
+  "sources": [
+   "https://archive.org/details/gri_33125012870172 (Desgodetz 1682, pl. I; pied 0.32484 m, pouce 0.02707 m)"
+  ],
+  "images": [
+   "shell_desgodetz_plan.jpg",
+   "shell_entrance_door.jpg"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "exedra_floor_steps",
+  "topic": "floor",
+  "model_now": "The floors of the exedrae are flush with the rotunda and have giallo and pavonazzetto patterns.",
+  "reality": "Behind the columns the chapels have a low platform: one or two steps of white marble (about 0.15 m each) between and behind the columns at 225 and 315; at 315 worn brick or red tile paving lies in front of the altar. The royal tombs at 90 and 270 have a raised floor with grey and red marble in front of the tomb.",
+  "correction": "Exedrae at 45, 135, 225 and 315: platform +0.15 to +0.30 m from 0.6 m behind the column axis to the back wall, edges marble_white, surface marble_weathered in large slabs; no pattern. Fit it to the altar steps of the other areas.",
+  "importance": 2,
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Pantheon,_side_altar,_2013-03-07.jpg",
+   "https://commons.wikimedia.org/wiki/File:Intérieur_Panthéon_-_Rome_(IT62)_-_2021-08-30_-_14.jpg"
+  ],
+  "images": [
+   "shell_exedra_315.jpg",
+   "shell_exedra_225.jpg"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "dome_hatch",
+  "topic": "dome",
+  "model_now": "None.",
+  "reality": "One dark square access opening in the smooth foot of the dome, centred under the coffer at azimuth 334.3 (to the right of the entrance arch for a viewer in the rotunda who faces the door). Width 0.68 m, upper edge at elevation 3.3 degrees; its lower part disappears behind the attic cornice. Below nearly every rib there are also two small iron stubs.",
+  "correction": "Cut a rectangular hole 0.68 m wide, z 21.89 to 23.15, at azimuth 334.3; depth 0.8 m, void_dark inside. Optional: pairs of iron stubs 0.10 m long at the foot of the ribs, elevation 3 to 5 degrees.",
+  "importance": 2,
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Panteón_de_Agripa,_Roma,_Italia,_2022-09-15,_DD_21-23_HDR.jpg (camera solved)",
+   "https://commons.wikimedia.org/wiki/File:Rome_Pantheon_interior_panorama.jpg",
+   "https://archive.org/details/gri_33125012870172 (Desgodetz 1682, pl. VII (shows openings on the entrance side); pied 0.32484 m, pouce 0.02707 m)"
+  ],
+  "images": [
+   "shell_dome_hatch_cornice.jpg",
+   "shell_dome_up.jpg",
+   "shell_ctx_east.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "cracks_and_repairs",
+  "topic": "surface",
+  "model_now": "Clean geometry, only the floor discs are cracked.",
+  "reality": "Clear dark cracks run through the attic cornice at azimuth 111.8 and 234.0. The main architrave has open vertical joints at 140.3, 148.2, 211.6, 219.9 and 229.1. The marble slabs are patched in many places.",
+  "correction": "Add jagged dark cracks 1 to 2 cm wide through the attic cornice at 111.8 and 234.0 and thin joint lines in the architrave at the listed azimuths (one over almost every column, one over every pilaster).",
+  "importance": 2,
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Panteón_de_Agripa,_Roma,_Italia,_2022-09-15,_DD_26.jpg (camera solved by least squares; error about 3 to 5 cm on the walls)"
+  ],
+  "images": [
+   "shell_ctx_south.jpg",
+   "shell_attic_restored.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "height_frame",
+  "topic": "dimensions",
+  "model_now": "Z_INNER_CORNICE_TOP and Z_ARCH_SPRINGING 12.90, Z_SPRINGING 21.70, ROTUNDA_R 21.70.",
+  "reality": "Survey frame of this file: column top 10.54, top of the main cornice and arch springing 13.05, attic 8.845 high, springing of the dome 21.89, radius between wall faces 21.785 (diameter 43.57 m).",
+  "correction": "Best: INNER_COLUMN_H = 10.54, Z_INNER_CORNICE_BOTTOM = 10.54, Z_INNER_CORNICE_TOP = Z_ARCH_SPRINGING = 13.05, Z_SPRINGING = 21.89, ROTUNDA_R = 21.785. If the constants stay, convert the attic heights given here: z_model = 12.90 + (z - 13.05) * 0.9955. Heights below 10.54 need no change.",
+  "importance": 2,
+  "sources": [
+   "https://archive.org/details/gri_33125012870172 (Desgodetz 1682, pl. VII, XIV; pied 0.32484 m, pouce 0.02707 m)",
+   "Marder and Wilson Jones (eds.), The Pantheon from Antiquity to the Present, Cambridge 2015, https://doi.org/10.1017/CBO9781139015974, ch. 5, note 31 (43.57 m from wall to wall)"
+  ],
+  "images": [
+   "shell_desgodetz_section.jpg"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "floor_convexity",
+  "topic": "floor",
+  "model_now": "FLOOR_RISE_AT_CENTRE 0.0.",
+  "reality": "The floor is said to be slightly convex: highest point about 0.30 m above the edge and about 2 m north-west of the centre, with a shallow dip in the middle that leads the rain to the drains. Only Italian Wikipedia gives these numbers and it names no survey. No contour plan was found.",
+  "correction": "z(r) = 0.30 * (1 - (r / 21.7)^2), centre of the parabola at x = +1.4, y = -1.4 (toward the entrance and west), minus a dip of 0.03 * exp(-(r / 3)^2) at the true centre. Keep z = 0 at the columns, or keep the floor flat if furniture is placed at z = 0; the rise is hard to see.",
+  "importance": 1,
+  "sources": [
+   "https://it.wikipedia.org/wiki/Pantheon_(Roma) (single source)"
+  ],
+  "images": [
+   "shell_floor_centre.jpg",
+   "shell_floor_axis.jpg"
+  ],
+  "confidence": "low"
+ },
+ {
+  "id": "aedicule_capitals_292",
+  "topic": "aedicules",
+  "model_now": "The same Corinthian capital and Attic base everywhere.",
+  "reality": "The aedicule at 292.5 has older reused capitals of another type: volutes on tall plain leaves, a stem with rosettes in the middle, no second leaf row. Bases at 67.5 and 292.5 are Attic; the other six have the richer composite profile with two scotiae and a double astragal.",
+  "correction": "At 292.5 use a simplified capital with one leaf row and a flat bell with a rosette; bases of the other six aedicules: torus, scotia, two beads, scotia, torus.",
+  "importance": 1,
+  "sources": [
+   "https://archive.org/details/gri_33125012870172 (Desgodetz 1682, pl. XXIII; pied 0.32484 m, pouce 0.02707 m)",
+   "Marder and Wilson Jones (eds.), The Pantheon from Antiquity to the Present, Cambridge 2015, https://doi.org/10.1017/CBO9781139015974, ch. 9"
+  ],
+  "images": [
+   "shell_pier_292.jpg",
+   "shell_desgodetz_aedicule_pedestal.jpg"
+  ],
+  "confidence": "high"
+ }
+]

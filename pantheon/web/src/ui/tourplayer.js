@@ -3,7 +3,7 @@ import { icon } from './icons.js';
 import { TOURS } from '../content/index.js';
 import { readPath } from './bindings.js';
 
-const RESTORED = ['era', 'section.on', 'section.axis', 'section.offset', 'overlays.sphere', 'overlays.dims', 'overlays.axes', 'overlays.sunpath', 'lights.flood', 'lights.interior', 'playing', 'timeScale', 'weather'];
+const RESTORED = ['era', 'section.on', 'section.axis', 'section.offset', 'overlays.sphere', 'overlays.dims', 'overlays.axes', 'overlays.sunpath', 'lights.flood', 'lights.interior', 'lights.auto', 'playing', 'timeScale', 'weather'];
 
 export function createTourPlayer(app, commands, { onChange }) {
   let tour = null;
@@ -52,6 +52,7 @@ export function createTourPlayer(app, commands, { onChange }) {
       stop();
       return;
     }
+    const reached = next < index ? tour.steps.slice(0, next + 1) : [tour.steps[next]];
     index = next;
     elapsed = 0;
     const step = tour.steps[index];
@@ -61,7 +62,7 @@ export function createTourPlayer(app, commands, { onChange }) {
     caption.classList.remove('is-fresh');
     void caption.offsetWidth;
     caption.classList.add('is-fresh');
-    commands.applyAll(step.set);
+    commands.applyAll(Object.assign({}, ...reached.map(({ set }) => set)));
     paused = false;
     pause.replaceChildren(icon('pause'));
     node.classList.remove('is-paused');

@@ -83,11 +83,18 @@ def transform(points, matrix):
     return (points @ matrix[:3, :3].T + matrix[:3, 3]).astype(np.float32)
 
 
-def world_soup(glb):
-    """All drawn triangles in world space: positions (n, 3, 3)."""
+def is_furnishing(name):
+    """Objects of today's church, hidden when the tour shows AD 126."""
+    return name.startswith("Fit_")
+
+
+def world_soup(glb, drawn=lambda name: True):
+    """All drawn triangles in world space: positions (n, 3, 3). `drawn` selects meshes by name."""
     parts = {}
     triangles = []
     for _, mesh, matrix in glb.instances():
+        if not drawn(glb.json["meshes"][mesh]["name"]):
+            continue
         if mesh not in parts:
             parts[mesh] = np.concatenate([p["position"][p["index"]] for p in glb.primitives(mesh)])
         local = parts[mesh]

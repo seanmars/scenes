@@ -1,10 +1,11 @@
 import * as THREE from 'three';
 import { sunAt, moonAt, daylight, headingOf, LATITUDE } from './astro.js';
 import { insideRotunda, insidePassage } from './view.js';
+import { ROTUNDA_R, Z_INNER_CORNICE_TOP } from '../dims.json';
 
 const DEFAULT_STATE = {
   hour: 17.8, day: 172, playing: false, timeScale: 6, weather: 'clear', mode: 'fly', noclip: false, speed: 9, fov: 60, sensitivity: 1, invertY: false, era: 'today',
-  section: { on: false, axis: 'x', offset: 0 }, overlays: { sphere: false, dims: false, axes: false, sunpath: false }, layers: { city: true, hotspots: true }, lights: { flood: 1, interior: 1, auto: true },
+  section: { on: false, axis: 'x', offset: 0 }, overlays: { sphere: false, dims: false, axes: false, sunpath: false }, layers: { surroundings: true, hotspots: true }, lights: { flood: 1, interior: 1, auto: true },
   quality: 'auto', exposure: 0, bloom: 0.5, volumetric: 1, volume: 0.6, muted: false, tour: null, pointerLocked: false, photo: false,
 };
 
@@ -135,7 +136,7 @@ export class App {
 }
 
 function placeOf(p) {
-  if (insideRotunda(p)) return Math.hypot(p.x, p.z) > 21.9 && p.y < 13 ? 'exedra' : 'rotunda';
+  if (insideRotunda(p)) return Math.hypot(p.x, p.z) > ROTUNDA_R + 0.2 && p.y < Z_INNER_CORNICE_TOP ? 'exedra' : 'rotunda';
   if (insidePassage(p)) return 'passage';
   if (Math.abs(p.x) < 17.5 && p.z > 24 && p.z < 50 && p.y < 21) return 'portico';
   if (Math.hypot(p.x, p.z) < 32 && p.y > 24 && p.y < 60) return 'roof';

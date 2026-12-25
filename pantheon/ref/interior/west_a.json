@@ -1,0 +1,2480 @@
+[
+ {
+  "id": "aedicule_225",
+  "azimuth": 22.5,
+  "kind": "structure",
+  "name": {
+   "it": "Edicola di San Nicola (edicola 22,5)",
+   "en": "Aedicule of St Nicholas, present state",
+   "zh": "聖尼古拉龕 (方位角 22.5)"
+  },
+  "author": "ancient Roman, reworked in the 15th-18th centuries; the altar was restored by Bartolomeo de Leon of Toledo (died 1725)",
+  "date": "2nd century, painting 1686",
+  "materials": [
+   "giallo antico (fluted columns and pilasters)",
+   "pavonazzetto (niche frame, base, borders)",
+   "verde antico (field behind the columns, column plinths)",
+   "dark purple-grey pavonazzetto breccia (panels)",
+   "white marble (capitals, architrave, cornice)",
+   "black-green marble (frieze, tympanum)"
+  ],
+  "shape": "There is NO free-standing altar table and NO porphyry: the two free columns are FLUTED giallo antico (yellow to rose, purple veins) with white Corinthian capitals, and two flat fluted giallo pilasters stand behind them. Order from bottom to top: (1) one step or bench of grey-white marble with a simple ogee on its upper edge; (2) base block of the full aedicule width, faced with book-matched pavonazzetto slabs (cream white, blue-grey to violet veins); (3) thin moulded shelf of yellowish white marble that also runs left and right along the pier as a ledge; (4) low square plinths of dark verde antico under the columns, between them a sill with a red-brown and a green strip; (5) columns; (6) white architrave with three fasciae, black-green frieze, white cornice with egg-and-dart; (7) TRIANGULAR pediment, raking cornice with egg-and-dart, tympanum of dark green marble. Niche: rectangular, closed by an architrave-type frame of pavonazzetto with yellow ground, three fasciae and an outer ogee, mitred corners; the field between frame and pilasters is verde antico. The canvas closes the niche, 5 cm black gap at both sides with small brass clips visible. Pier wall at both sides, from bottom to top: horizontal giallo panel with book-matched veins and white-violet border; tall panel of dark purple breccia, book-matched, with white border; small giallo panel; pavonazzetto string course; above the pediment a verde antico field with a dark breccia roundel in a giallo square left and right and a long giallo rectangle in the middle; frieze of alternating dark breccia and giallo rectangles under the main architrave.",
+  "size_m": {
+   "w": 3.7,
+   "h": 8.6,
+   "d": 1.1
+  },
+  "position": "base step 0.43 m high, base top about 1.75 m above the floor, columns start at about 2.05 m. The floor in front is the normal porphyry-framed square; the floor slabs of Aurelio Rufino (1548) and Bartolomeo de Leon (1725) that Forcella copied here in 1869 are not visible today",
+  "size_basis": "measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error) for the twin aedicule 67.5; total height estimate",
+  "images": [
+   "west_a_aedicule_225_1.jpg",
+   "west_a_aedicule_225_2.jpg",
+   "west_a_madonna_cintola_1.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL",
+   "https://archive.org/details/iscrizionidelle01forcgoog",
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "madonna_cintola_san_nicola",
+  "azimuth": 22.5,
+  "kind": "painting",
+  "name": {
+   "it": "Madonna della Cintola e San Nicola di Bari",
+   "en": "Madonna della Cintola with St Nicholas of Bari",
+   "zh": "腰帶聖母與巴里的聖尼古拉"
+  },
+  "author": "unknown painter",
+  "date": "1686",
+  "materials": [
+   "oil on canvas"
+  ],
+  "shape": "Tall upright canvas. Upper left: Christ in a red tunic and blue mantle sits on clouds and holds a closed book. Upper right: the Virgin, brown veil, rose dress, blue mantle, pale halo on an orange sky, stands on clouds and hands down a long embroidered band. The band is the omophorion of St Nicholas, not a belt: the scene is Christ and Mary returning book and stole to the bishop in prison; the title 'cintola' is the traditional one. Cherubs in the upper corners, a small angel right. Lower left: St Nicholas, white beard, brown-red chasuble with gold, white omophorion with red crosses, long processional staff in his right hand. Lower right: three naked boys; behind them a blue sea with a sailing ship. On the red and white floor a mitre and a blue book with three gold balls.",
+  "size_m": {
+   "w": 1.5,
+   "h": 3.3,
+   "d": 0.04
+  },
+  "position": "fills the niche, lower edge on the sill about 2.1 m above the floor. No gilt frame",
+  "size_basis": "width measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error); height by measured from photo against its own width",
+  "images": [
+   "west_a_art_madonna_cintola.jpg",
+   "west_a_madonna_cintola_1.jpg",
+   "west_a_aedicule_225_2.jpg",
+   "west_a_aedicule_225_1.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL",
+   "https://christianiconography.info/pantheon/nicholasMary.html",
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "notice_board_avvisi",
+  "azimuth": 22.5,
+  "kind": "furniture",
+  "name": {
+   "it": "Bacheca degli avvisi sacri",
+   "en": "Parish notice board",
+   "zh": "教堂公告板"
+  },
+  "author": "",
+  "date": "20th century",
+  "materials": [
+   "light oak or beech wood",
+   "green felt",
+   "glass"
+  ],
+  "shape": "Free-standing board on two splayed wooden feet with castors. Two posts, dark green head board with gilt capitals and two small gilt ornaments, below it a glazed double sliding case lined with dark green felt with about eight white and coloured sheets, below that an open gap and a sloping wooden panel.",
+  "size_m": {
+   "w": 1.87,
+   "h": 1.95,
+   "d": 0.6
+  },
+  "position": "about 1.5 m in front of the base of aedicule 22.5, slightly left of its axis; it covers the lower 10 cm of the painting for a visitor in the centre",
+  "size_basis": "measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error)",
+  "inscription": "CHIESA S. MARIA AD MARTYRES\nAVVISI SACRI",
+  "images": [
+   "west_a_aedicule_225_1.jpg",
+   "west_a_aedicule_225_2.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "visitor_furniture_225",
+  "azimuth": 22.5,
+  "kind": "furniture",
+  "name": {
+   "it": "Pannelli, audioguida, acquasantiera ed espositore",
+   "en": "Info panels, audio-guide post, holy-water stoup and glass case",
+   "zh": "解說牌, 語音導覽機, 聖水盆與玻璃櫃"
+  },
+  "author": "",
+  "date": "20th-21st century (stoup older)",
+  "materials": [
+   "black steel",
+   "white marble",
+   "dark wood and glass"
+  ],
+  "shape": "Left of the notice board: black square audio-guide post with sloping top, screen and two handsets on curly cords, 1.5 m high, on a flat black foot; round-foot black sign 'La porta del Pantheon' (panel 0.6 x 1.2 m, white print); red fire extinguisher on a stand. Right: white A3 sign on two thin steel legs; a second round-foot sign; against pilaster 11 a holy-water stoup of white-grey marble (shallow round bowl on a baluster foot); beyond it, in the corner to the door passage, a dark brown wood and glass booth, about 1.0 x 1.0 x 2.0 m. The set changes; since 2023 there are also black totem panels with QR code (see lectern_1).",
+  "size_m": {
+   "w": 0.98,
+   "h": 0.98,
+   "d": 0.6
+  },
+  "position": "row between azimuth 30 and 9, all on the floor in front of the pier; the size given is that of the stoup (height measured)",
+  "size_basis": "stoup height measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error); others estimate",
+  "images": [
+   "west_a_aedicule_225_1.jpg",
+   "west_a_lectern_1.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "papal_arms_medallion",
+  "azimuth": 10,
+  "kind": "relief",
+  "name": {
+   "it": "Stemma pontificio ovale",
+   "en": "Oval papal coat of arms",
+   "zh": "橢圓形教宗牧徽"
+  },
+  "author": "",
+  "date": "21st century",
+  "materials": [
+   "painted plate"
+  ],
+  "shape": "Flat white oval plate with the painted arms of Pope Francis (blue shield, golden sun, star and nard, mitre and keys, motto ribbon). After April 2025 it may have been exchanged.",
+  "size_m": {
+   "w": 0.6,
+   "h": 0.8,
+   "d": 0.03
+  },
+  "position": "on the side of pilaster 11 that faces the door passage, centre about 2.9 m above the floor",
+  "size_basis": "estimate",
+  "images": [
+   "west_a_aedicule_225_1.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "station_04",
+  "azimuth": 78.7,
+  "kind": "relief",
+  "name": {
+   "it": "Via Crucis, stazione IV",
+   "en": "Stations of the Cross, station IV",
+   "zh": "苦路浮雕, 第 4 站"
+  },
+  "author": "Federico Severino (Brescia)",
+  "date": "about 2010 (book 2010; on photographs of 2011; not 2018 as one guide says)",
+  "materials": [
+   "patinated bronze"
+  ],
+  "shape": "Square plate in high relief with raised rim, a heavy timber cross runs over the whole field and breaks the rim. IV: diagonal cross, crown of thorns ring with a face at the crossing, mourning figure lower right, star upper right, small tree, a small lamb on the lower rim. Under the plate a small bronze tag with the Roman number. Fourteen plates hang on the twelve exedra pilasters and the two entrance pilasters, I at azimuth 146.3 to XIV at 213.7 over the entrance.",
+  "size_m": {
+   "w": 0.83,
+   "h": 0.78,
+   "d": 0.12
+  },
+  "position": "one on the front of each fluted pilaster, lower edge 3.0 m above the floor, number tag directly below",
+  "size_basis": "measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error)",
+  "inscription": "IV",
+  "images": [
+   "west_a_station_04_1.jpg",
+   "west_a_aedicule_675_1.jpg",
+   "west_a_exedra_90_1.jpg"
+  ],
+  "sources": [
+   "https://cultura.gov.it/evento/la-via-crucis-al-pantheon-larte-incontra-la-fede",
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL",
+   "https://www.themoscowtimes.com/2013/10/27/italian-philosopher-shows-sculptures-in-moscow-a28972"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "station_05",
+  "azimuth": 56.3,
+  "kind": "relief",
+  "name": {
+   "it": "Via Crucis, stazione V",
+   "en": "Stations of the Cross, station V",
+   "zh": "苦路浮雕, 第 5 站"
+  },
+  "author": "Federico Severino (Brescia)",
+  "date": "about 2010 (book 2010; on photographs of 2011; not 2018 as one guide says)",
+  "materials": [
+   "patinated bronze"
+  ],
+  "shape": "Square plate in high relief with raised rim, a heavy timber cross runs over the whole field and breaks the rim. V: diagonal cross with a crowded figure group at one end; read only from oblique views. Under the plate a small bronze tag with the Roman number. Fourteen plates hang on the twelve exedra pilasters and the two entrance pilasters, I at azimuth 146.3 to XIV at 213.7 over the entrance.",
+  "size_m": {
+   "w": 0.83,
+   "h": 0.78,
+   "d": 0.12
+  },
+  "position": "one on the front of each fluted pilaster, lower edge 3.0 m above the floor, number tag directly below",
+  "size_basis": "measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error)",
+  "inscription": "V",
+  "images": [
+   "west_a_aedicule_675_1.jpg",
+   "west_a_aedicule_675_2.jpg"
+  ],
+  "sources": [
+   "https://cultura.gov.it/evento/la-via-crucis-al-pantheon-larte-incontra-la-fede",
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL",
+   "https://www.themoscowtimes.com/2013/10/27/italian-philosopher-shows-sculptures-in-moscow-a28972"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "station_06",
+  "azimuth": 33.7,
+  "kind": "relief",
+  "name": {
+   "it": "Via Crucis, stazione VI",
+   "en": "Stations of the Cross, station VI",
+   "zh": "苦路浮雕, 第 6 站"
+  },
+  "author": "Federico Severino (Brescia)",
+  "date": "about 2010 (book 2010; on photographs of 2011; not 2018 as one guide says)",
+  "materials": [
+   "patinated bronze"
+  ],
+  "shape": "Square plate in high relief with raised rim, a heavy timber cross runs over the whole field and breaks the rim. VI: upright cross, crown of thorns ring with the veil at the crossing, sun disc upper right, small figure hanging below the left arm, plants in both lower corners, rim with rough foam texture. Under the plate a small bronze tag with the Roman number. Fourteen plates hang on the twelve exedra pilasters and the two entrance pilasters, I at azimuth 146.3 to XIV at 213.7 over the entrance.",
+  "size_m": {
+   "w": 0.83,
+   "h": 0.78,
+   "d": 0.12
+  },
+  "position": "one on the front of each fluted pilaster, lower edge 3.0 m above the floor, number tag directly below",
+  "size_basis": "measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error)",
+  "inscription": "VI",
+  "images": [
+   "west_a_station_06_1.jpg",
+   "west_a_angel_right_5.jpg",
+   "west_a_aedicule_225_1.jpg"
+  ],
+  "sources": [
+   "https://cultura.gov.it/evento/la-via-crucis-al-pantheon-larte-incontra-la-fede",
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL",
+   "https://www.themoscowtimes.com/2013/10/27/italian-philosopher-shows-sculptures-in-moscow-a28972"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "station_07",
+  "azimuth": 11.3,
+  "kind": "relief",
+  "name": {
+   "it": "Via Crucis, stazione VII",
+   "en": "Stations of the Cross, station VII",
+   "zh": "苦路浮雕, 第 7 站"
+  },
+  "author": "Federico Severino (Brescia)",
+  "date": "about 2010 (book 2010; on photographs of 2011; not 2018 as one guide says)",
+  "materials": [
+   "patinated bronze"
+  ],
+  "shape": "Square plate in high relief with raised rim, a heavy timber cross runs over the whole field and breaks the rim. VII: cross fallen from upper left to lower right, thick crumpled figure that breaks the rim in the lower right corner, plants lower left. No ray cross below this plate. Under the plate a small bronze tag with the Roman number. Fourteen plates hang on the twelve exedra pilasters and the two entrance pilasters, I at azimuth 146.3 to XIV at 213.7 over the entrance.",
+  "size_m": {
+   "w": 0.83,
+   "h": 0.78,
+   "d": 0.12
+  },
+  "position": "one on the front of each fluted pilaster, lower edge 3.0 m above the floor, number tag directly below",
+  "size_basis": "measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error)",
+  "inscription": "VII",
+  "images": [
+   "west_a_aedicule_225_1.jpg",
+   "west_a_aedicule_225_2.jpg"
+  ],
+  "sources": [
+   "https://cultura.gov.it/evento/la-via-crucis-al-pantheon-larte-incontra-la-fede",
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL",
+   "https://www.themoscowtimes.com/2013/10/27/italian-philosopher-shows-sculptures-in-moscow-a28972"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ray_cross_787",
+  "azimuth": 78.7,
+  "kind": "relief",
+  "name": {
+   "it": "Croce raggiata (pilastro 78,7)",
+   "en": "Consecration cross with rays (pilaster 78.7)",
+   "zh": "放射光芒的祝聖十字 (壁柱 78.7)"
+  },
+  "author": "",
+  "date": "18th century (estimate)",
+  "materials": [
+   "carved wood or metal, silver-grey and gilt"
+  ],
+  "shape": "Greek cross with scroll-shaped trefoil ends, between the arms four fan bundles of straight pointed rays, each bundle about nine rays, so the outline is a star. Colour dull gold to silver-grey. Not on pilaster 11.",
+  "size_m": {
+   "w": 0.7,
+   "h": 0.72,
+   "d": 0.1
+  },
+  "position": "on the same pilasters directly below the station, centre 2.6 m above the floor",
+  "size_basis": "measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error)",
+  "images": [
+   "west_a_ray_cross_1.jpg",
+   "west_a_angel_right_5.jpg",
+   "west_a_aedicule_675_1.jpg",
+   "west_a_exedra_90_6.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ray_cross_563",
+  "azimuth": 56.3,
+  "kind": "relief",
+  "name": {
+   "it": "Croce raggiata (pilastro 56,3)",
+   "en": "Consecration cross with rays (pilaster 56.3)",
+   "zh": "放射光芒的祝聖十字 (壁柱 56.3)"
+  },
+  "author": "",
+  "date": "18th century (estimate)",
+  "materials": [
+   "carved wood or metal, silver-grey and gilt"
+  ],
+  "shape": "Greek cross with scroll-shaped trefoil ends, between the arms four fan bundles of straight pointed rays, each bundle about nine rays, so the outline is a star. Colour dull gold to silver-grey. Not on pilaster 11.",
+  "size_m": {
+   "w": 0.7,
+   "h": 0.72,
+   "d": 0.1
+  },
+  "position": "on the same pilasters directly below the station, centre 2.6 m above the floor",
+  "size_basis": "measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error)",
+  "images": [
+   "west_a_ray_cross_1.jpg",
+   "west_a_angel_right_5.jpg",
+   "west_a_aedicule_675_1.jpg",
+   "west_a_exedra_90_6.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ray_cross_337",
+  "azimuth": 33.7,
+  "kind": "relief",
+  "name": {
+   "it": "Croce raggiata (pilastro 33,7)",
+   "en": "Consecration cross with rays (pilaster 33.7)",
+   "zh": "放射光芒的祝聖十字 (壁柱 33.7)"
+  },
+  "author": "",
+  "date": "18th century (estimate)",
+  "materials": [
+   "carved wood or metal, silver-grey and gilt"
+  ],
+  "shape": "Greek cross with scroll-shaped trefoil ends, between the arms four fan bundles of straight pointed rays, each bundle about nine rays, so the outline is a star. Colour dull gold to silver-grey. Not on pilaster 11.",
+  "size_m": {
+   "w": 0.7,
+   "h": 0.72,
+   "d": 0.1
+  },
+  "position": "on the same pilasters directly below the station, centre 2.6 m above the floor",
+  "size_basis": "measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error)",
+  "images": [
+   "west_a_ray_cross_1.jpg",
+   "west_a_angel_right_5.jpg",
+   "west_a_aedicule_675_1.jpg",
+   "west_a_exedra_90_6.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "exedra_45_walls",
+  "azimuth": 45,
+  "kind": "structure",
+  "name": {
+   "it": "Cappella dell'Annunciazione, pareti",
+   "en": "Chapel of the Annunciation, wall system",
+   "zh": "聖母領報小堂牆面"
+  },
+  "author": "ancient Roman shell, decoration 18th century",
+  "date": "2nd / 18th century",
+  "materials": [
+   "painted imitation marble (dado and breccia panels)",
+   "giallo antico, orange (fields)",
+   "verde antico (bands)",
+   "pavonazzetto on yellow ground (frames, entablature)",
+   "grey-white marble (skirting, bases)"
+  ],
+  "shape": "No antique brick is visible in this exedra (the brick walls are in 135 and 225). Plan: flat back wall, two oblique walls with the side canvases, two return walls behind the free columns; corners closed by fluted pilaster strips. Order from bottom to top: (1) skirting of grey-white marble with a stepped moulding, about 0.5 m; (2) dado painted to look like pavonazzetto: ivory ground, slanting grey-violet veins, book-matched, paint worn; (3) moulded ledge, brown-grey, top about 2.2 m; (4) main zone: verde antico field with raised orange giallo panels in white-violet borders; the side canvases hang in front of the panels of the oblique walls, so 15-25 cm orange shows left and right; the return walls have one tall orange panel with two oval niches each; (5) entablature of yellow pavonazzetto, three fasciae, dark verde antico band above and below; (6) three wide panels on the axis zone, breccia of grey-violet stones with black joints, in broad yellow frames; (7) band of alternating black breccia and yellow squares, about eleven fields; (8) white cornice; (9) painted ceiling. The three niches: only the middle one is open and holds the fresco; the two others are the panels behind the canvases, no recess visible.",
+  "size_m": {
+   "w": 8.6,
+   "h": 11.5,
+   "d": 3.6
+  },
+  "position": "between pilasters 33.7 and 56.3",
+  "size_basis": "estimate from the model, dado and ledge measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error)",
+  "images": [
+   "west_a_exedra_45_1.jpg",
+   "west_a_exedra_45_5.jpg",
+   "west_a_exedra_45_2.jpg",
+   "west_a_exedra_45_4.jpg",
+   "west_a_exedra_45_3.jpg",
+   "west_a_exedra_45_6.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "annunciation_niche_frame",
+  "azimuth": 45,
+  "kind": "structure",
+  "name": {
+   "it": "Mostra marmorea dell'affresco",
+   "en": "Marble frame of the Annunciation niche",
+   "zh": "壁畫龕大理石框"
+  },
+  "author": "",
+  "date": "18th century (estimate)",
+  "materials": [
+   "pavonazzetto with yellow ground"
+  ],
+  "shape": "Door-like architrave frame, two fasciae and an outer ogee, mitred upper corners, no pediment; at the foot a plain block 0.35 m high on each side. The fresco lies about 0.35 m back; the side gaps are black, the soffit shows a painted strip with four rosettes.",
+  "size_m": {
+   "w": 2.52,
+   "h": 4.2,
+   "d": 0.35
+  },
+  "position": "on the axis, foot on the upper gradine of the altar, inner width 1.84 m",
+  "size_basis": "width measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error); height measured from photo against the fresco width",
+  "images": [
+   "west_a_annunciation_1.jpg",
+   "west_a_exedra_45_2.jpg",
+   "west_a_exedra_45_4.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "annunciation_fresco",
+  "azimuth": 45,
+  "kind": "painting",
+  "name": {
+   "it": "Annunciazione",
+   "en": "Annunciation",
+   "zh": "聖母領報壁畫"
+  },
+  "author": "attributed to Melozzo da Forli (Pantheon tradition); Zeri archive: Antoniazzo Romano",
+  "date": "late 15th century (Zeri) or about 1510 (Commons caption); uncovered again about 1904",
+  "materials": [
+   "fresco"
+  ],
+  "shape": "Painted architecture: grey entablature on three pilasters with Corinthian capitals, between them flat fields yellow, dark blue-green, green, dark red; above a round arch with three mouldings and two rosettes in yellow spandrels. In the arch: red sky, God the Father half length on a cloud, blessing, left of the axis; rays go down to the dove. Left: Gabriel kneels to the right, red robe, white fluttering belt, black-red-green wings with gold scales, lily in the hand. Right: Mary stands, dark blue mantle with green lining over a red dress, arms crossed, behind her a small yellow wooden desk. Below, a painted step with grey mouldings.",
+  "size_m": {
+   "w": 1.77,
+   "h": 3.55,
+   "d": 0.0
+  },
+  "position": "back of the middle niche, lower edge behind the tabernacle about 2.0 m above the floor. The texture shows 1.77 x 3.0 m; add 0.2 m painted soffit strip above and 0.35 m grey painted steps below (see annunciation_1)",
+  "size_basis": "width measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error); height measured from photo against width",
+  "images": [
+   "west_a_art_annunciation.jpg",
+   "west_a_annunciation_1.jpg",
+   "west_a_annunciation_2.jpg",
+   "west_a_annunciation_3.jpg",
+   "west_a_exedra_45_4.jpg"
+  ],
+  "sources": [
+   "https://catalogo.fondazionezeri.unibo.it/scheda/opera/23072/Aquili%20Antonio%2C%20Annunciazione",
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "maioli_lorenzo_agnese",
+  "azimuth": 51.6,
+  "kind": "painting",
+  "name": {
+   "it": "San Lorenzo e Sant'Agnese",
+   "en": "St Lawrence and St Agnes",
+   "zh": "聖勞倫斯與聖雅妮"
+  },
+  "author": "Clemente Maioli",
+  "date": "1645-1650",
+  "materials": [
+   "oil on canvas",
+   "thin varnished wooden strip frame, orange-brown"
+  ],
+  "shape": "St Lawrence sits left in a yellow dalmatic over white alb, looks up, arms open, his feet on the grey gridiron; St Agnes stands right, red mantle, white sleeves, hands crossed on the breast, a lamb at her feet. Above, three putti on dark clouds with a palm branch and crowns before a gold sky; landscape with blue hills. Frame only 5 cm wide, flat.",
+  "size_m": {
+   "w": 1.85,
+   "h": 3.75,
+   "d": 0.06
+  },
+  "position": "LEFT oblique wall (azimuth above 45), lower edge about 2.35 m above the floor, top leans about 5 cm forward",
+  "size_basis": "canvas 1.77 x 3.67 measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error) plus frame",
+  "images": [
+   "west_a_art_maioli_lorenzo_agnese.jpg",
+   "west_a_maioli_1.jpg",
+   "west_a_maioli_2.jpg",
+   "west_a_exedra_45_4.jpg"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "bonzi_incredulita_tommaso",
+  "azimuth": 38.4,
+  "kind": "painting",
+  "name": {
+   "it": "Incredulita di San Tommaso",
+   "en": "Incredulity of St Thomas",
+   "zh": "聖多馬的懷疑"
+  },
+  "author": "Pietro Paolo Bonzi, called il Gobbo dei Carracci",
+  "date": "1633",
+  "materials": [
+   "oil on canvas",
+   "thin varnished wooden strip frame, red-brown"
+  ],
+  "shape": "Very dark upper half. Right: the risen Christ stands, white loin cloth and grey-white mantle; left: St Thomas bends in a red robe and yellow mantle and puts his finger to the wound; behind him five heads of apostles, one in green.",
+  "size_m": {
+   "w": 1.9,
+   "h": 3.75,
+   "d": 0.06
+  },
+  "position": "RIGHT oblique wall (azimuth below 45), lower edge about 2.35 m above the floor, twin of the Maioli canvas",
+  "size_basis": "width measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error); height as its twin",
+  "images": [
+   "west_a_art_bonzi_tommaso.jpg",
+   "west_a_bonzi_1.jpg",
+   "west_a_bonzi_2.jpg",
+   "west_a_angel_right_1.jpg",
+   "west_a_exedra_45_1.jpg"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "altar_annunciation",
+  "azimuth": 45,
+  "kind": "altar",
+  "name": {
+   "it": "Altare dell'Annunciazione",
+   "en": "Altar of the Annunciation",
+   "zh": "聖母領報祭壇"
+  },
+  "author": "",
+  "date": "18th century (late baroque polychrome type; an altar of the Sacrament was consecrated in 1775)",
+  "materials": [
+   "verde antico (ground)",
+   "alabastro fiorito, cream-brown bands (frontal fields)",
+   "giallo antico (scroll frames, cornices)",
+   "breccia with white and violet stones (borders)",
+   "red-white jasper or Sicilian marble (side fields)",
+   "nero antico, black with white veins (lower gradine)",
+   "yellow-red breccia, book-matched (upper gradine)",
+   "grey-violet marble (foot)"
+  ],
+  "shape": "Four parts from front to back: (a) altar block: foot of grey-violet marble, yellow cyma base, frontal of verde antico with a flat oval composition: round medallion in the middle, yellow ring, dark red ring, green ground, yellow cross with trefoil ends; left and right one alabaster field with wavy bands, corners cut, bordered by breccia; the whole framed by yellow S-scrolls with small shells in the four corners and a palmette on top. (b) lower, wider body behind it, 0.75 m further out on each side: verde antico with one eight-sided red marble field per side, yellow base and cornice; same height. (c) lower gradine with quarter-round front, black marble with white veins, 0.25 m high; upper gradine of yellow-red breccia with book-matched pointed figures, white strip below and white-violet slab on top, 0.40 m high. (d) tabernacle in the middle of the gradines, see its own entry.",
+  "size_m": {
+   "w": 3.2,
+   "h": 1.05,
+   "d": 1.75
+  },
+  "position": "on the axis, against the back wall, on the two-step platform. Altar block alone about 1.95 x 0.95 x 0.75 m; upper gradine 2.95 m wide",
+  "size_basis": "gradines and tabernacle measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error); block measured from photo against the fresco width 1.77 m",
+  "images": [
+   "west_a_altar_annunciation_1.jpg",
+   "west_a_altar_annunciation_3.jpg",
+   "west_a_altar_annunciation_2.jpg",
+   "west_a_art_altar_frontal.jpg",
+   "west_a_art_altar_gradine.jpg",
+   "west_a_altar_annunciation_4.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL",
+   "https://archive.org/details/iscrizionidelle01forcgoog"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "altar_annunciation_tabernacle",
+  "azimuth": 45,
+  "kind": "altar",
+  "name": {
+   "it": "Tabernacolo",
+   "en": "Tabernacle",
+   "zh": "聖體櫃"
+  },
+  "author": "",
+  "date": "18th century, door later",
+  "materials": [
+   "verde antico",
+   "red and yellow breccia",
+   "white-violet marble",
+   "gilt bronze door"
+  ],
+  "shape": "Small upright box: foot of yellow-violet breccia, body verde antico framed by breccia pilaster strips, thin moulded cover slab that projects a little above the gradine. Door: gilt, round arch in a rectangular frame, relief with chalice, large host and a fan of rays.",
+  "size_m": {
+   "w": 0.42,
+   "h": 0.68,
+   "d": 0.35
+  },
+  "position": "centre of the gradines, stands on the mensa level",
+  "size_basis": "measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error)",
+  "images": [
+   "west_a_art_tabernacle_door.jpg",
+   "west_a_altar_annunciation_1.jpg",
+   "west_a_altar_annunciation_3.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "altar_annunciation_candles",
+  "azimuth": 45,
+  "kind": "furniture",
+  "name": {
+   "it": "Candelieri e tovaglia",
+   "en": "Candlesticks and altar cloth",
+   "zh": "燭台與祭壇布"
+  },
+  "author": "",
+  "date": "modern",
+  "materials": [
+   "brass",
+   "white plastic or wax candles",
+   "linen"
+  ],
+  "shape": "Today normally two, at feasts four, brass baluster candlesticks: round stepped foot, ball, slim neck, flat drip pan; plain white candles. Cloth: gold-beige damask with diamond pattern (2021 and later) or white linen with a lace hem of 10 cm; it hangs 0.15 m at the front and 0.45 m at the ends.",
+  "size_m": {
+   "w": 0.2,
+   "h": 0.45,
+   "d": 0.2
+  },
+  "position": "on the mensa, 1.2 m apart, 10 cm in front of the black gradine; candles 0.65 m long",
+  "size_basis": "measured from photo against the gradines",
+  "images": [
+   "west_a_altar_annunciation_2.jpg",
+   "west_a_altar_annunciation_1.jpg",
+   "west_a_exedra_45_2.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "altar_annunciation_steps",
+  "azimuth": 45,
+  "kind": "structure",
+  "name": {
+   "it": "Predella e gradini",
+   "en": "Altar platform",
+   "zh": "祭壇台階"
+  },
+  "author": "",
+  "date": "18th century with later floor",
+  "materials": [
+   "white-grey marble",
+   "grey-brown brick-shaped stone tiles"
+  ],
+  "shape": "Two steps. The upper one is a platform with rounded front corners and a round nosing, white-grey marble edge about 0.35 m wide, centre field paved with worn grey-brown tiles in running bond. The lower step follows the same outline 0.3 m further out and is only of white marble.",
+  "size_m": {
+   "w": 3.3,
+   "h": 0.32,
+   "d": 1.9
+  },
+  "position": "from the altar foot to the line of the two columns",
+  "size_basis": "estimate from frontal view against the altar",
+  "images": [
+   "west_a_exedra_45_2.jpg",
+   "west_a_altar_annunciation_2.jpg",
+   "west_a_exedra_45_6.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "angel_left_cornucopia",
+  "azimuth": 53.5,
+  "kind": "statue",
+  "name": {
+   "it": "Angelo con cornucopia portacero",
+   "en": "Angel with a candle horn (left)",
+   "zh": "持角狀燭台的天使 (左)"
+  },
+  "author": "unknown, circle of Bernini",
+  "date": "1696; moved here after 1741",
+  "materials": [
+   "white marble",
+   "horn of carved wood, brown-gilt"
+  ],
+  "shape": "Adolescent angel on a heap of curled clouds. Weight on the left leg, right knee bent; head thrown back and turned up to his right, mouth open, curly hair. His left forearm crosses the breast. The right arm is stretched down and out and holds a twisted horn that stands upright: thin curled tip at knee height, spiral ribs, wide leaf cup with round plate for a candle at head height. Long robe with belt, open at the right shin, a big fold blows out to his right. Wings half open, right wing behind the horn, left wing high; the back is rough and has scratched graffiti.",
+  "size_m": {
+   "w": 1.35,
+   "h": 1.85,
+   "d": 0.75
+  },
+  "position": "LEFT of the altar, behind the left column, turned to the altar; on a plain grey-white block 0.73 x 0.52 x 0.6 m",
+  "size_basis": "measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error)",
+  "inscription": "QVAE SIGNA ANNO MDCXCVI EQVES BARTHOLOMAEVS THOMATI AD ARAM D. IOSE-\nPHI DONVM STATVERAT ANNVENTIBVS CAROLO ET PETRO FILYS ET VNIVERSA D.\nIOSEPHI SOCIETATE CANONICI HVC TRANSFERRI CVRARVNT IN ELEGANTIOREM FOR-\nMAM CAPITVLI AERE REDACTA ANNO MDCCXLI.\n(Forcella I, no. 1165, on the pedestal of one angel in 1869; not seen on the present blocks. The donor is therefore the knight Bartolomeo Tomati, not a 'Cardinal Tomasi')",
+  "images": [
+   "west_a_angel_left_1.jpg",
+   "west_a_angel_left_2.jpg",
+   "west_a_angel_left_3.jpg",
+   "west_a_exedra_45_1.jpg"
+  ],
+  "sources": [
+   "https://archive.org/details/iscrizionidelle01forcgoog",
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL",
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "angel_right_crossed_arm",
+  "azimuth": 36.5,
+  "kind": "statue",
+  "name": {
+   "it": "Angelo (destro)",
+   "en": "Angel with hand on the breast (right)",
+   "zh": "手按胸前的天使 (右)"
+  },
+  "author": "unknown, circle of Bernini",
+  "date": "1696; moved here after 1741",
+  "materials": [
+   "white marble, cream patina"
+  ],
+  "shape": "Pendant of the left angel. Head turned down to his right, soft smile, short curls. The right arm lies across the breast, the hand on the left shoulder edge; the left arm hangs down and forward, the hand closed with a drilled hole: the horn is LOST. Right shoulder covered, left shoulder bare; thick belt fold, deep diagonal folds, robe pinned by a small round button above the bare left knee, both feet bare. Wings: big, upper edge rolled like shells, long primaries down to the hip. Base of large curled clouds.",
+  "size_m": {
+   "w": 1.4,
+   "h": 1.85,
+   "d": 0.75
+  },
+  "position": "RIGHT of the altar, behind the right column, before the De Bellis slab; on a travertine block 0.73 x 0.52 x 0.6 m",
+  "size_basis": "measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error)",
+  "images": [
+   "west_a_angel_right_1.jpg",
+   "west_a_angel_right_2.jpg",
+   "west_a_angel_right_4.jpg",
+   "west_a_angel_right_3.jpg",
+   "west_a_angel_right_5.jpg",
+   "west_a_angel_right_6.jpg"
+  ],
+  "sources": [
+   "https://archive.org/details/iscrizionidelle01forcgoog",
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL",
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "bust_right_wall_inner",
+  "azimuth": 34.8,
+  "kind": "statue",
+  "name": {
+   "it": "Busto in nicchia ovale, parete destra - verso l'altare",
+   "en": "Bust in oval niche, right return wall - next to the altar",
+   "zh": "右側牆橢圓龕胸像 - 靠祭壇"
+  },
+  "author": "unknown sitters; Forcella lists busts of Iacopo Gamba (1661), James Alban Gibbes (1677), Camillo Rusconi (1735), Antonio Saldani (1765) without present place",
+  "date": "17th-18th century",
+  "materials": [
+   "white marble",
+   "grey marble rings"
+  ],
+  "shape": "Oval niche with a broad moulded grey ring, dark inside; the bust stands on a small foot over a fluted volute bracket that overlaps the lower ring. Old man, bare forehead, straight hair to the ears, pleated mantle with a long flat neck band.",
+  "size_m": {
+   "w": 0.87,
+   "h": 1.3,
+   "d": 0.45
+  },
+  "position": "side by side on the orange panel of the right return wall, brackets 3.4 m above the floor, centres 4.0 m, 1.05 m from axis to axis",
+  "size_basis": "measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error)",
+  "images": [
+   "west_a_busts_right_2.jpg",
+   "west_a_busts_right_1.jpg",
+   "west_a_angel_right_5.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL",
+   "https://archive.org/details/iscrizionidelle01forcgoog"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "bust_right_wall_outer",
+  "azimuth": 34.0,
+  "kind": "statue",
+  "name": {
+   "it": "Busto in nicchia ovale, parete destra - verso la rotonda",
+   "en": "Bust in oval niche, right return wall - next to the rotunda",
+   "zh": "右側牆橢圓龕胸像 - 靠圓廳"
+  },
+  "author": "unknown sitters; Forcella lists busts of Iacopo Gamba (1661), James Alban Gibbes (1677), Camillo Rusconi (1735), Antonio Saldani (1765) without present place",
+  "date": "17th-18th century",
+  "materials": [
+   "white marble",
+   "grey marble rings"
+  ],
+  "shape": "Oval niche with a broad moulded grey ring, dark inside; the bust stands on a small foot over a fluted volute bracket that overlaps the lower ring. Man of about fifty, moustache and chin beard, long wavy hair, small square collar, buttoned coat, one hand laid across the breast; niche 10 cm higher.",
+  "size_m": {
+   "w": 0.87,
+   "h": 1.3,
+   "d": 0.45
+  },
+  "position": "side by side on the orange panel of the right return wall, brackets 3.4 m above the floor, centres 4.0 m, 1.05 m from axis to axis",
+  "size_basis": "measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error)",
+  "images": [
+   "west_a_busts_right_2.jpg",
+   "west_a_busts_right_1.jpg",
+   "west_a_angel_right_5.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL",
+   "https://archive.org/details/iscrizionidelle01forcgoog"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "bust_left_wall_outer",
+  "azimuth": 56.0,
+  "kind": "statue",
+  "name": {
+   "it": "Busto in nicchia ovale, parete sinistra - verso la rotonda",
+   "en": "Bust in oval niche, left return wall - next to the rotunda",
+   "zh": "左側牆橢圓龕胸像 - 靠圓廳"
+  },
+  "author": "unknown sitters, see right wall",
+  "date": "17th-18th century",
+  "materials": [
+   "white marble",
+   "grey marble rings"
+  ],
+  "shape": "Oval niche with a broad moulded grey ring, dark inside; the bust stands on a small foot over a fluted volute bracket that overlaps the lower ring. Younger man with short thick curls, upright collar, ribbed mantle with vertical folds.",
+  "size_m": {
+   "w": 0.8,
+   "h": 1.2,
+   "d": 0.4
+  },
+  "position": "mirror position on the left return wall, brackets about 3.4 m above the floor",
+  "size_basis": "measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error)",
+  "images": [
+   "west_a_exedra_45_1.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL",
+   "https://archive.org/details/iscrizionidelle01forcgoog"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "bust_left_wall_inner",
+  "azimuth": 55.2,
+  "kind": "statue",
+  "name": {
+   "it": "Busto in nicchia ovale, parete sinistra - verso l'altare",
+   "en": "Bust in oval niche, left return wall - next to the altar",
+   "zh": "左側牆橢圓龕胸像 - 靠祭壇"
+  },
+  "author": "unknown sitters, see right wall",
+  "date": "17th-18th century",
+  "materials": [
+   "white marble",
+   "grey marble rings"
+  ],
+  "shape": "Oval niche with a broad moulded grey ring, dark inside; the bust stands on a small foot over a fluted volute bracket that overlaps the lower ring. Almost bald man, open turned-down shirt collar, plain coat with wide lapels.",
+  "size_m": {
+   "w": 0.8,
+   "h": 1.2,
+   "d": 0.4
+  },
+  "position": "mirror position on the left return wall, brackets about 3.4 m above the floor",
+  "size_basis": "measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error)",
+  "images": [
+   "west_a_exedra_45_1.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL",
+   "https://archive.org/details/iscrizionidelle01forcgoog"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "slab_de_bellis",
+  "azimuth": 37.6,
+  "kind": "inscription",
+  "name": {
+   "it": "Lapide della famiglia De Bellis",
+   "en": "Tomb slab of the De Bellis family",
+   "zh": "德貝利斯家族墓板"
+  },
+  "author": "",
+  "date": "1465",
+  "materials": [
+   "white marble"
+  ],
+  "shape": "Almost square white slab, thin engraved capitals in six lines in the upper third; in the middle a small low-relief shield with a lion; two iron plug holes left and right of it; right of the shield an engraved candlestick on a box foot between the letters C and B. Lower third empty.",
+  "size_m": {
+   "w": 0.69,
+   "h": 0.73,
+   "d": 0.03
+  },
+  "position": "in the dado under the Bonzi canvas, upper edge 0.46 m below the ledge, centre 1.25 m above the floor; half hidden by the right angel. In 1869 it still lay in the floor of this chapel, then called Madonna della Clemenza",
+  "size_basis": "measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error)",
+  "inscription": "SEPVLCRV NOBILIV HOIVM\nDE BELLIS HOIB' VIDEL' QVO\nDAM CECCHI ET ALIOR EX IPO\nDESCEDENTIV QVI OBIIT ANO\nDNI MCCCCLXV DIE XIII\nMARTII\nC B",
+  "images": [
+   "west_a_slab_de_bellis_1.jpg",
+   "west_a_art_slab_de_bellis.jpg",
+   "west_a_art_slab_de_bellis_left.jpg",
+   "west_a_bonzi_1.jpg",
+   "west_a_altar_annunciation_1.jpg"
+  ],
+  "sources": [
+   "https://archive.org/details/iscrizionidelle01forcgoog",
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "arms_inlay",
+  "azimuth": 55.5,
+  "kind": "relief",
+  "name": {
+   "it": "Stemma comitale a intarsio",
+   "en": "Inlaid coat of arms",
+   "zh": "鑲嵌大理石紋章"
+  },
+  "author": "",
+  "date": "17th-18th century, family not identified",
+  "materials": [
+   "pavonazzetto slab",
+   "inlay of red porphyry-like, yellow, white and grey marble"
+  ],
+  "shape": "Flat upright slab of pavonazzetto, set flush in the dado. Inlay: scroll cartouche in yellow and rose, crown with leaves and white pearls, small white bird on the helmet place; shield dark red with white saw-tooth border and three crescents (one above, two below); lower part brown with four crosses above four white spikes.",
+  "size_m": {
+   "w": 0.55,
+   "h": 1.25,
+   "d": 0.01
+  },
+  "position": "left return wall, dado, foot on the skirting about 0.6 m above the floor, behind the left angel",
+  "size_basis": "measured from photo against the skirting and the angel",
+  "images": [
+   "west_a_art_arms_inlay.jpg",
+   "west_a_arms_inlay_1.jpg",
+   "west_a_angel_left_1.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "ceiling_45_angel_cross",
+  "azimuth": 45,
+  "kind": "painting",
+  "name": {
+   "it": "Soffitto dipinto: angelo con la croce",
+   "en": "Painted ceiling: angel carrying the Cross",
+   "zh": "天花板畫: 扛十字架的天使"
+  },
+  "author": "unknown",
+  "date": "18th century (estimate)",
+  "materials": [
+   "tempera or oil on wooden planks",
+   "white marble or stucco border"
+  ],
+  "shape": "Flat ceiling of narrow planks that run from the front to the back (joints visible), white moulded border, annular sector plan. Illusion of open sky: an angel in blue and red with an orange mantle and grey-green wings rises on yellow clouds and carries a large brown cross that points to the rotunda; at the rotunda edge two swags of dark red curtain; along the back edge a curved balustrade with a big stone vase pedestal left and right. The model now has a dark ceiling here.",
+  "size_m": {
+   "w": 8.4,
+   "h": 0.05,
+   "d": 3.0
+  },
+  "position": "ceiling of the exedra, height of the architrave soffit; the feet of the angel point to the back wall",
+  "size_basis": "estimate from the model",
+  "images": [
+   "west_a_art_ceiling_45.jpg",
+   "west_a_ceiling_45_1.jpg",
+   "west_a_ceiling_45_2.jpg",
+   "west_a_ceiling_45_3.jpg",
+   "west_a_exedra_45_5.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "chapel_45_floor",
+  "azimuth": 45,
+  "kind": "structure",
+  "name": {
+   "it": "Pavimento della cappella",
+   "en": "Chapel floor",
+   "zh": "小堂地坪"
+  },
+  "author": "",
+  "date": "ancient and later",
+  "materials": [
+   "grey granite slabs",
+   "bardiglio, blue-grey",
+   "red-brown breccia",
+   "white marble"
+  ],
+  "shape": "Between the columns large slabs of worn blue-grey granite. Left and right of the altar platform one square each: dark grey bardiglio frame, in it a red-brown lozenge with cut corners and four white triangles; broad white marble bands around; along the return walls small dark rectangles with white squares. No tomb plaque lies in this floor today.",
+  "size_m": {
+   "w": 8.0,
+   "h": 0.0,
+   "d": 3.6
+  },
+  "position": "same level as the rotunda floor",
+  "size_basis": "estimate",
+  "images": [
+   "west_a_chapel_floor_1.jpg",
+   "west_a_angel_right_1.jpg",
+   "west_a_angel_right_4.jpg",
+   "west_a_exedra_45_2.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "chapel_45_furniture",
+  "azimuth": 45,
+  "kind": "furniture",
+  "name": {
+   "it": "Cassetta offerte, cartelli, cordoni",
+   "en": "Offertory box, silence signs, rope barrier",
+   "zh": "奉獻箱, 肅靜告示與繩欄"
+  },
+  "author": "",
+  "date": "modern",
+  "materials": [
+   "brown painted wood",
+   "aluminium",
+   "brass or bronze-coloured steel",
+   "dark blue velvet rope"
+  ],
+  "shape": "Offertory box: slim square brown post, stepped foot, green-white plate OFFERTE on the sloping top, 0.3 x 0.3 x 1.1 m. Silence sign: white board 0.48 x 0.70 m in a rounded aluminium frame on two thin legs, 1.6 m high, one before each column at some times. Small label on a thin black stand. Rope barrier: posts 1.0 m high with ball top and flat round foot, dark blue velvet rope with brass ends, line about 0.4 m in front of the columns.",
+  "size_m": {
+   "w": 0.48,
+   "h": 1.6,
+   "d": 0.35
+  },
+  "position": "rope from pilaster to pilaster in front of the columns; box and label stand between the columns; the size given is that of the sign",
+  "size_basis": "measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error) for the sign board",
+  "inscription": "BASILICA\nSANTA MARIA AD MARTYRES\nLUOGO SACRO\nMANTENERE IL SILENZIO\nSACRED PLACE\nSILENCE PLEASE\nPANTHEON",
+  "images": [
+   "west_a_altar_annunciation_1.jpg",
+   "west_a_exedra_45_6.jpg",
+   "west_a_exedra_45_3.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "aedicule_675",
+  "azimuth": 67.5,
+  "kind": "structure",
+  "name": {
+   "it": "Edicola di San Lorenzo, con Incoronazione della Vergine",
+   "en": "Aedicule of St Lawrence with the Coronation of the Virgin",
+   "zh": "聖勞倫斯龕, 內有聖母加冕壁畫"
+  },
+  "author": "ancient Roman; altar renewed by Ottaviano Crescenzi 1588",
+  "date": "2nd century, 1588",
+  "materials": [
+   "grey granite (columns)",
+   "rosso antico or porphyry, dark red (pilasters)",
+   "verde antico (plinths, field)",
+   "pavonazzetto (base, frame)",
+   "white marble",
+   "black-green marble (frieze, tympanum)"
+  ],
+  "shape": "Smooth unfluted GREY GRANITE columns with white bases and capitals, dark red unfluted pilasters behind them, SEGMENTAL pediment. Order from bottom to top: (1) white-grey step with moulded edge, 0.43 m; (2) base faced with pavonazzetto slabs, in the middle a brown stained inscription slab directly under the shelf; (3) moulded shelf of grey-yellow marble; (4) high plinth blocks of light green verde antico; (5) columns; (6) white architrave, black-green frieze, white cornice with egg-and-dart; (7) segmental pediment with dark tympanum. Niche open, 0.5 m deep, frame of worn yellow-white marble, back and sides not clad: see the fresco. No altar table, no candlesticks, no bust. A small white LED spot stands on the sill and a second light is hidden behind the architrave, so the niche glows warm yellow. Pier panels as at 22.5, but the tall panels are black breccia with white stones.",
+  "size_m": {
+   "w": 3.66,
+   "h": 8.6,
+   "d": 1.18
+  },
+  "position": "step 3.93 m wide and 0.43 m high, base 3.66 m wide, shelf top 1.75 m above the floor. Rope barrier 1 m in front",
+  "size_basis": "measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error); total height estimate",
+  "images": [
+   "west_a_aedicule_675_1.jpg",
+   "west_a_aedicule_675_2.jpg",
+   "west_a_aedicule_675_3.jpg",
+   "west_a_aedicule_675_4.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL",
+   "https://archive.org/details/iscrizionidelle01forcgoog"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "coronation_fresco",
+  "azimuth": 67.5,
+  "kind": "painting",
+  "name": {
+   "it": "Incoronazione della Vergine",
+   "en": "Coronation of the Virgin",
+   "zh": "聖母加冕壁畫"
+  },
+  "author": "Tuscan school, unknown",
+  "date": "15th century",
+  "materials": [
+   "fresco on plaster over Roman brick"
+  ],
+  "shape": "Only the upper half of the niche back keeps its plaster. Oval mandorla in the form of a pointed arch, grey-rose moulded band, in it on dark red ground two half figures: left the Virgin, dark veil, pale narrow face turned right; right Christ with a rayed halo, hand raised to her crown; both bodies almost gone, grey-brown. In the four corners small roundels on black-red triangles; red and grey border strip at the right. Several smooth beige repairs. A ragged edge ends the plaster; below it bare flat Roman bricks with whitish joints, turning from brown to light grey at the foot. White plaster strip above; two brown painted scraps remain on the soffit.",
+  "size_m": {
+   "w": 1.7,
+   "h": 3.2,
+   "d": 0.0
+  },
+  "position": "back wall of the niche, 2.1 m to 5.3 m above the floor; painted part from 3.7 m upward. Texture art_coronation covers the whole back wall",
+  "size_basis": "width measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error) less 5 cm; height measured from photo against width",
+  "images": [
+   "west_a_art_coronation.jpg",
+   "west_a_coronation_1.jpg",
+   "west_a_coronation_3.jpg",
+   "west_a_coronation_2.jpg",
+   "west_a_aedicule_675_2.jpg"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL",
+   "https://www.flickr.com/photos/184393744@N06/49351952318/"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "coronation_side_fragment",
+  "azimuth": 67.5,
+  "kind": "painting",
+  "name": {
+   "it": "Frammento di santo",
+   "en": "Fragment of a painted saint",
+   "zh": "聖人壁畫殘片"
+  },
+  "author": "unknown",
+  "date": "18th century according to the photographer, may be older",
+  "materials": [
+   "fresco"
+  ],
+  "shape": "Narrow scraps on the plaster of the niche side: head in profile and orange-red mantle of a saint who looks to the Coronation, rest lost; brown blot on beige plaster.",
+  "size_m": {
+   "w": 0.35,
+   "h": 1.0,
+   "d": 0.0
+  },
+  "position": "right cheek of the niche, upper half",
+  "size_basis": "estimate",
+  "images": [
+   "west_a_coronation_saint_1.jpg",
+   "west_a_coronation_1.jpg"
+  ],
+  "sources": [
+   "https://www.flickr.com/photos/93226994@N00/44148224/",
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "low"
+ },
+ {
+  "id": "inscription_altar_lorenzo_1588",
+  "azimuth": 67.5,
+  "kind": "inscription",
+  "name": {
+   "it": "Iscrizione dell'altare di San Lorenzo",
+   "en": "Inscription of the altar of St Lawrence",
+   "zh": "聖勞倫斯祭壇銘文"
+  },
+  "author": "set by Ottaviano Crescenzi",
+  "date": "1588, repeats the consecration text of 1209",
+  "materials": [
+   "white-grey marble, large brown stain"
+  ],
+  "shape": "Almost square slab, 19 lines of small engraved capitals, a gap after line 12. A dark brown stain covers the upper middle.",
+  "size_m": {
+   "w": 0.69,
+   "h": 0.58,
+   "d": 0.02
+  },
+  "position": "centre of the base front, upper edge directly under the shelf, centre 1.35 m above the floor; below it a plain white slab",
+  "size_basis": "measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error)",
+  "inscription": "IN NOIE D N IESV XPI AN INCAR EIVSD MCCIX AN VERO XI PONT\nD INNOC III PP MENSIS MAII DIE XVIII CONSEC EST ISTVD ALTARE\nAD HON DEI ET B LAVRENTII MARTIRIS PER MANVS D PETRI VEN\nPORTVEN EPI IN QVO PRETIOS RELIQ RECONDVNTVR SCILICET\nDE VEST ET SEPVLCRO D M DE PALLIO S ANGELI DE RELIQVIIS\nS LAVRENTII M DE RELIQ S LVCAE S SIXTI PP SS COSMAE ET DAM\nS SEBASTIANI SS MARCI ET MARCELLIANI SS XL MARTIRVM\nS CAESARII M S CIRIACI M B BLASII M SS TEODOLI ET EXVPERIAE\nS LVCILLAE S DAMASI PP S STEPHANI PP SS PRIMI ET FELICIANI M\nSS MARTIRVM AQVILAE ET PRISCILLAE SS M MARII ET MARTHAE\nS TIBVRTII M S TRANQVILLINI M S AVREAE DE VELO S AGATHAE\nVIRGINIS ET MARTIRIS ATQ3 S MAXIMAE INDICTIONE XII\n\nOCTAVIANVS CRESCENTIVS SACELL HOC LAVRAE VVLGAMINEAE\nMATRIS HAEREDITARIVM INSTAVRATVRVS SVPRASCRIP VENERAN\nRELIQVIAS PLVMBEA CAPSVLA INCLVSAS ET CVM SVA INSCRIPTIONE\nINTRA ARAE BASIM LOCATAS CV REPERISSET COMODIVS DECENTIVSQ3\nVNA CVM ALIIS RELIQVIIS LACTIS ET SANGVINIS INCERTORVM\nSANCTORVM IN SVPERFICIE ARAE PRIVS RECONDITIS REPOSVIT\nATQ3 IN FRONTE ALTARIS INSCRIPSIT AN M D LXXXVIII\n(middle points between the words; lines 1-4 are stained and completed after Forcella I, no. 1132)",
+  "images": [
+   "west_a_art_slab_1588_reconstruction.jpg",
+   "west_a_inscription_lorenzo_1.jpg",
+   "west_a_aedicule_675_1.jpg",
+   "west_a_coronation_1.jpg"
+  ],
+  "sources": [
+   "https://archive.org/details/iscrizionidelle01forcgoog",
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "slab_ascanio_vulcamineo",
+  "azimuth": 72.6,
+  "kind": "inscription",
+  "name": {
+   "it": "Lapide di Ascanio Vulcamineo",
+   "en": "Tomb slab of Ascanio Vulcamineo",
+   "zh": "阿斯卡尼奧墓板"
+  },
+  "author": "",
+  "date": "1530",
+  "materials": [
+   "grey-white marble"
+  ],
+  "shape": "Upright slab. In the upper quarter three round sunk medallions with crowned child heads in relief, below 15 lines of engraved capitals.",
+  "size_m": {
+   "w": 0.5,
+   "h": 1.07,
+   "d": 0.03
+  },
+  "position": "LEFT side face of the base of aedicule 67.5 (the side toward the royal tomb), upper edge under the shelf; next to it one pavonazzetto slab",
+  "size_basis": "measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error); width estimate",
+  "inscription": "ASCANIO VVLGAMINEO NOB\nROM MINORI ANNIS SVPRA\nAETATEM ANIMI VIGORE\nPRECLARO MARTIA BOCCACCIA\nMATER TVLLI OCTAVIANI AC IO\nBAPTISTE ETIA DVLCISS\nFILIOR AC IO AVGVSTINI\nVVLGAMINEI CONIVGIS CARISS\nPREDEFVNCTORVM OSSIBVS HVC\nTRANSLATIS AC VNA POSITIS\nRELIQVO SENECTVTIS SVE\nPRESIDIO ORBATA\nH M P VIX AN XXI MEN VIII\nD XIX OBIIT KL APR\nM D XXX",
+  "images": [
+   "west_a_exedra_90_1.jpg"
+  ],
+  "sources": [
+   "https://archive.org/details/iscrizionidelle01forcgoog",
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "exedra_90_walls",
+  "azimuth": 90,
+  "kind": "structure",
+  "name": {
+   "it": "Cappella della tomba reale, pareti",
+   "en": "Royal tomb exedra, wall system",
+   "zh": "王陵小堂牆面"
+  },
+  "author": "ancient shell; marble cladding with the tomb, Manfredo Manfredi",
+  "date": "1885-1888",
+  "materials": [
+   "pavonazzetto, white with dark violet veins (dado, floor)",
+   "giallo antico, pale yellow to orange (fields)",
+   "verde antico (bands)",
+   "dark brown-violet breccia (roundels, squares)",
+   "white marble (cornices)"
+  ],
+  "shape": "Semicircular wall WITHOUT open niches: the three niches are closed and clad; the bronze plate covers the middle bay. Order from bottom to top: (1) skirting zone of pavonazzetto 0.45 m with a yellow moulded ledge, top 0.51 m; (2) dado of tall pavonazzetto slabs, book-matched, very strong dark veins, 1.55 m; (3) moulded shelf of yellow-white marble, top 2.22 m; (4) verde antico band about 0.3 m; (5) one bay left, middle and right: fields of plain pale giallo slabs in white borders, divided by vertical verde antico strips 0.35 m wide beside the plate, up to about 6.4 m; (6) entablature: three-step white-yellow architrave, smooth dark green frieze about 0.35 m, white-yellow cornice; (7) register about 1.5 m high with five dark breccia roundels in giallo squares (white ring), between them plain giallo rectangles, all framed by verde antico; (8) band of alternating dark breccia and giallo squares; (9) white moulded cornice; (10) ceiling. The free columns of this exedra are PAVONAZZETTO-like giallo with grey-violet clouds, fluted, lower third of the flutes filled.",
+  "size_m": {
+   "w": 8.7,
+   "h": 11.3,
+   "d": 4.2
+  },
+  "position": "between pilasters 78.7 and 101.3",
+  "size_basis": "dado and ledge measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error); upper zones measured from photo against the bronze plate",
+  "images": [
+   "west_a_exedra_90_1.jpg",
+   "west_a_exedra_90_2.jpg",
+   "west_a_exedra_90_3.jpg",
+   "west_a_exedra_90_4.jpg",
+   "west_a_exedra_90_5.jpg",
+   "west_a_exedra_90_6.jpg",
+   "west_a_exedra_90_7.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL",
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "exedra_90_ceiling",
+  "azimuth": 90,
+  "kind": "structure",
+  "name": {
+   "it": "Soffitto della tomba reale",
+   "en": "Ceiling of the royal tomb",
+   "zh": "王陵小堂天花板"
+  },
+  "author": "",
+  "date": "19th century (estimate)",
+  "materials": [
+   "dark brown painted wood or stucco"
+  ],
+  "shape": "Flat semicircular ceiling, dark brown. Concentric stepped sunk panels, in the middle one long rectangular coffer with five steps, parallel to the columns; curved outer frames follow the wall.",
+  "size_m": {
+   "w": 7.6,
+   "h": 0.4,
+   "d": 3.8
+  },
+  "position": "above the upper cornice, about 11.3 m above the floor",
+  "size_basis": "estimate",
+  "images": [
+   "west_a_exedra_90_4.jpg",
+   "west_a_ve2_lamp_1.jpg",
+   "west_a_exedra_90_3.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "exedra_90_floor",
+  "azimuth": 90,
+  "kind": "structure",
+  "name": {
+   "it": "Pavimento della tomba reale",
+   "en": "Floor of the royal tomb",
+   "zh": "王陵小堂地坪"
+  },
+  "author": "",
+  "date": "1885-1888 with ancient parts",
+  "materials": [
+   "pavonazzetto",
+   "red-brown granite",
+   "grey granite"
+  ],
+  "shape": "Semicircle of large pavonazzetto slabs with one rectangle of red-brown speckled granite on the axis and one trapezoid of the same granite left and right near the wall. Between the columns a wide grey granite slab, in front of it the normal rotunda floor. A thin grey carpet may cover the granite between the columns.",
+  "size_m": {
+   "w": 7.6,
+   "h": 0.0,
+   "d": 4.0
+  },
+  "position": "level with the rotunda; the axis panel is 1.63 x 0.96 m and lies 1.1 m in front of the wall",
+  "size_basis": "axis panel measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error)",
+  "images": [
+   "west_a_ve2_wall_1.jpg",
+   "west_a_ve2_wreaths_1.jpg",
+   "west_a_ve2_wall_2.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ve2_plate",
+  "azimuth": 90,
+  "kind": "tomb",
+  "name": {
+   "it": "Tomba di Vittorio Emanuele II, lastra",
+   "en": "Tomb of King Vittorio Emanuele II, bronze plate",
+   "zh": "義大利國王維托里奧·埃馬努埃萊二世墓, 青銅板"
+  },
+  "author": "Manfredo Manfredi (architect)",
+  "date": "1885-1888",
+  "materials": [
+   "bronze, dark brown-black patina",
+   "gilt bronze letters"
+  ],
+  "shape": "Large flat rectangular box in front of the curved wall, no sarcophagus. Outer moulding all round, from outside to inside: plain fillet, large egg-and-dart, bead, narrow leaf band; the lower egg row is rubbed to a golden tone. Smooth field with one round boss (three rings, button) in each corner. Inner border: thin rope moulding, rectangle 4.2 x 1.75 m. On the axis from top: Iron Crown of Lombardy in relief, seen slightly from below, 0.55 m wide; two lines of gilt Roman capitals with triangular points; royal sword with figure grip and round guard, point to the right, a ribbon wound three times around the blade, 2.2 m long. A plain base shelf carries the eagle on top.",
+  "size_m": {
+   "w": 5.2,
+   "h": 2.84,
+   "d": 0.45
+  },
+  "position": "on the axis, lower edge about 3.3 m and upper edge about 6.15 m above the floor; stands 0.3 to 0.5 m off the wall; both ends are hidden behind the columns for a viewer on the axis",
+  "size_basis": "measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error) (lower outer edge 5.06 m, upper 5.29 m)",
+  "inscription": "VITTORIO · EMANVELE · II\nPADRE · DELLA · PATRIA",
+  "images": [
+   "west_a_ve2_plate_1.jpg",
+   "west_a_art_ve2_plate.jpg",
+   "west_a_ve2_plate_2.jpg",
+   "west_a_ve2_plate_3.jpg",
+   "west_a_ve2_wall_1.jpg",
+   "west_a_exedra_90_2.jpg"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL",
+   "https://lombardiabeniculturali.it/fotografie/schede-complete/IMM-3a130-0001367"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ve2_eagle",
+  "azimuth": 90,
+  "kind": "statue",
+  "name": {
+   "it": "Aquila romana con corona",
+   "en": "Roman eagle in a wreath",
+   "zh": "花環中的羅馬鷹"
+  },
+  "author": "Manfredo Manfredi (design)",
+  "date": "1885-1888",
+  "materials": [
+   "bronze, brown-black"
+  ],
+  "shape": "Eagle in the round, front view, head turned to its right (left for the viewer), beak a little open. Wings spread horizontally, the outer primaries almost level, tips slightly down. Body stands inside a thick round laurel wreath with cross ribbons and grips its lower edge with the claws. Under it a horizontal fasces bundle, tied in the middle and at the ends with fluttering bands.",
+  "size_m": {
+   "w": 3.0,
+   "h": 1.4,
+   "d": 0.6
+  },
+  "position": "on the upper edge of the plate, 6.15 m to 7.55 m above the floor, its head overlaps the middle roundel of the wall",
+  "size_basis": "measured from photo against the inscription line (3.47 m) and the plate width",
+  "images": [
+   "west_a_ve2_eagle_1.jpg",
+   "west_a_ve2_eagle_2.jpg",
+   "west_a_ve2_plate_1.jpg",
+   "west_a_ve2_plate_3.jpg"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ve2_crest",
+  "azimuth": 90,
+  "kind": "relief",
+  "name": {
+   "it": "Stemma sabaudo con palme",
+   "en": "Savoy shield with palm branches",
+   "zh": "薩伏依盾徽與棕櫚枝"
+  },
+  "author": "Manfredo Manfredi (design)",
+  "date": "1885-1888",
+  "materials": [
+   "bronze, almost black"
+  ],
+  "shape": "Under the plate, seen from below. A moulded bracket block 2.0 m wide with a dentil row carries the plate. In front of it a wide crescent-shaped antique shield (pelta), concave upper edge, both horns end in a lion head that looks inward, field with fine oak and laurel sprays. In the middle an oval ring with the Savoy shield: plain cross, the four quarters hatched; above it the closed royal crown. Behind it two long palm branches spread to the full plate width, ribs and single leaves, tips upward; at the bottom crossed stems with a small knob.",
+  "size_m": {
+   "w": 1.54,
+   "h": 1.0,
+   "d": 0.5
+  },
+  "position": "below the plate, 2.3 m to 3.3 m above the floor; palms 4.8 m from tip to tip",
+  "size_basis": "measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error)",
+  "images": [
+   "west_a_ve2_crest_1.jpg",
+   "west_a_ve2_wall_1.jpg",
+   "west_a_ve2_wall_2.jpg",
+   "west_a_ve2_wall_4.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ve2_wall_cross_left",
+  "azimuth": 99.2,
+  "kind": "relief",
+  "name": {
+   "it": "Croce in bronzo (sinistra)",
+   "en": "Bronze cross (left)",
+   "zh": "青銅十字 (左)"
+  },
+  "author": "Manfredo Manfredi (design)",
+  "date": "1885-1888",
+  "materials": [
+   "bronze, black"
+  ],
+  "shape": "Plain cross with almost equal arms, each arm widens to the end and has a raised border and a sunk middle.",
+  "size_m": {
+   "w": 1.05,
+   "h": 1.2,
+   "d": 0.08
+  },
+  "position": "middle of the left and right giallo fields, centre about 4.5 m above the floor, exactly above the candelabra for a viewer in the centre",
+  "size_basis": "measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error)",
+  "images": [
+   "west_a_ve2_cross_1.jpg",
+   "west_a_ve2_guard_1.jpg",
+   "west_a_exedra_90_1.jpg",
+   "west_a_ve2_candelabrum_2.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ve2_wall_cross_right",
+  "azimuth": 80.8,
+  "kind": "relief",
+  "name": {
+   "it": "Croce in bronzo (destra)",
+   "en": "Bronze cross (right)",
+   "zh": "青銅十字 (右)"
+  },
+  "author": "Manfredo Manfredi (design)",
+  "date": "1885-1888",
+  "materials": [
+   "bronze, black"
+  ],
+  "shape": "Plain cross with almost equal arms, each arm widens to the end and has a raised border and a sunk middle.",
+  "size_m": {
+   "w": 1.05,
+   "h": 1.2,
+   "d": 0.08
+  },
+  "position": "middle of the left and right giallo fields, centre about 4.5 m above the floor, exactly above the candelabra for a viewer in the centre",
+  "size_basis": "measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error)",
+  "images": [
+   "west_a_ve2_cross_1.jpg",
+   "west_a_ve2_guard_1.jpg",
+   "west_a_exedra_90_1.jpg",
+   "west_a_ve2_candelabrum_2.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ve2_candelabrum_left",
+  "azimuth": 98.8,
+  "kind": "lamp",
+  "name": {
+   "it": "Grande candelabro in bronzo (sinistro)",
+   "en": "Large bronze candelabrum (left)",
+   "zh": "大型青銅燭台 (左)"
+  },
+  "author": "Manfredo Manfredi (design)",
+  "date": "1885-1888",
+  "materials": [
+   "bronze, black",
+   "grey granite plinth"
+  ],
+  "shape": "From bottom to top: low square granite plinth; four lion paws; heavy square pedestal with cut corners and sloping sides, on each face the crowned Savoy shield in a hanging oak garland, on the corners lion heads with rams' horns; moulded cover slab with leaf band; spreading acanthus foot; vase-shaped knop with four handles; two flat discs with egg rim; collar of outward acanthus leaves; slim shaft that tapers upward, covered with scale-like leaves, with a ring at two thirds; fluted wide dish on top, empty, with a rolled rim.",
+  "size_m": {
+   "w": 0.8,
+   "h": 3.7,
+   "d": 0.8
+  },
+  "position": "one in each side opening between column and pilaster, on a plinth of 1.05 x 1.05 x 0.27 m, a little behind the column axis; pedestal 0.95 m high, upper dish 0.85 m wide",
+  "size_basis": "measured from photo against the column shaft diameter 1.12 m; pedestal measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error)",
+  "images": [
+   "west_a_ve2_candelabrum_1.jpg",
+   "west_a_ve2_candelabrum_2.jpg",
+   "west_a_exedra_90_1.jpg",
+   "west_a_exedra_90_2.jpg",
+   "west_a_exedra_90_3.jpg",
+   "west_a_exedra_90_5.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ve2_candelabrum_right",
+  "azimuth": 81.2,
+  "kind": "lamp",
+  "name": {
+   "it": "Grande candelabro in bronzo (destro)",
+   "en": "Large bronze candelabrum (right)",
+   "zh": "大型青銅燭台 (右)"
+  },
+  "author": "Manfredo Manfredi (design)",
+  "date": "1885-1888",
+  "materials": [
+   "bronze, black",
+   "grey granite plinth"
+  ],
+  "shape": "From bottom to top: low square granite plinth; four lion paws; heavy square pedestal with cut corners and sloping sides, on each face the crowned Savoy shield in a hanging oak garland, on the corners lion heads with rams' horns; moulded cover slab with leaf band; spreading acanthus foot; vase-shaped knop with four handles; two flat discs with egg rim; collar of outward acanthus leaves; slim shaft that tapers upward, covered with scale-like leaves, with a ring at two thirds; fluted wide dish on top, empty, with a rolled rim.",
+  "size_m": {
+   "w": 0.8,
+   "h": 3.7,
+   "d": 0.8
+  },
+  "position": "one in each side opening between column and pilaster, on a plinth of 1.05 x 1.05 x 0.27 m, a little behind the column axis; pedestal 0.95 m high, upper dish 0.85 m wide",
+  "size_basis": "measured from photo against the column shaft diameter 1.12 m; pedestal measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error)",
+  "images": [
+   "west_a_ve2_candelabrum_1.jpg",
+   "west_a_ve2_candelabrum_2.jpg",
+   "west_a_exedra_90_1.jpg",
+   "west_a_exedra_90_2.jpg",
+   "west_a_exedra_90_3.jpg",
+   "west_a_exedra_90_5.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ve2_lamp_centre",
+  "azimuth": 90,
+  "kind": "lamp",
+  "name": {
+   "it": "Lampada votiva centrale",
+   "en": "Central votive lamp",
+   "zh": "中央長明燈"
+  },
+  "author": "",
+  "date": "20th century; said to burn for Vittorio Emanuele III (died in exile 1947)",
+  "materials": [
+   "silver-grey metal",
+   "gilt metal"
+  ],
+  "shape": "Hangs on a long metal chain with three knots; small open basket of curved bars, crown-like upper ring, golden ball or bowl below.",
+  "size_m": {
+   "w": 0.45,
+   "h": 0.6,
+   "d": 0.45
+  },
+  "position": "from the soffit between the two columns on the axis, lamp at about 8.6 m above the floor",
+  "size_basis": "measured from photo against the roundel behind it",
+  "images": [
+   "west_a_ve2_lamp_1.jpg",
+   "west_a_exedra_90_4.jpg",
+   "west_a_exedra_90_2.jpg"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pantheon,_Rome"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "ve2_lamp_left",
+  "azimuth": 98.8,
+  "kind": "lamp",
+  "name": {
+   "it": "Lampadina laterale (sinistra)",
+   "en": "Side lamp (left)",
+   "zh": "側面吊燈 (左)"
+  },
+  "author": "",
+  "date": "20th century",
+  "materials": [
+   "dark cable",
+   "bronze socket",
+   "clear glass"
+  ],
+  "shape": "Thin straight cable, small turned socket with leaf collar, one flame-shaped glass bulb of about 0.2 m.",
+  "size_m": {
+   "w": 0.12,
+   "h": 0.35,
+   "d": 0.12
+  },
+  "position": "in the side openings, bulb about 5.5 m above the floor, straight above each candelabrum",
+  "size_basis": "measured from photo against the cross behind it",
+  "images": [
+   "west_a_ve2_cross_1.jpg",
+   "west_a_exedra_90_1.jpg",
+   "west_a_exedra_90_3.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ve2_lamp_right",
+  "azimuth": 81.2,
+  "kind": "lamp",
+  "name": {
+   "it": "Lampadina laterale (destra)",
+   "en": "Side lamp (right)",
+   "zh": "側面吊燈 (右)"
+  },
+  "author": "",
+  "date": "20th century",
+  "materials": [
+   "dark cable",
+   "bronze socket",
+   "clear glass"
+  ],
+  "shape": "Thin straight cable, small turned socket with leaf collar, one flame-shaped glass bulb of about 0.2 m.",
+  "size_m": {
+   "w": 0.12,
+   "h": 0.35,
+   "d": 0.12
+  },
+  "position": "in the side openings, bulb about 5.5 m above the floor, straight above each candelabrum",
+  "size_basis": "measured from photo against the cross behind it",
+  "images": [
+   "west_a_ve2_cross_1.jpg",
+   "west_a_exedra_90_1.jpg",
+   "west_a_exedra_90_3.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ve2_memorial_frame",
+  "azimuth": 90,
+  "kind": "relief",
+  "name": {
+   "it": "Quadro commemorativo in velluto e bronzo",
+   "en": "Framed bronze memorial on velvet",
+   "zh": "絲絨底青銅紀念框"
+  },
+  "author": "",
+  "date": "late 19th century",
+  "materials": [
+   "dark mahogany frame",
+   "dark red velvet",
+   "bronze"
+  ],
+  "shape": "Upright glazed or open wood frame, 0.12 m wide with carved leaf corners, moulded foot board. On red velvet a bronze group: on top a small eagle in a wreath, below an antique tablet, then a long unrolled parchment with small text, left a palm branch, right oak leaves, at the foot helmet and crossed weapons with ribbons. The frame stands on a carved dark wood cushion.",
+  "size_m": {
+   "w": 1.0,
+   "h": 1.75,
+   "d": 0.15
+  },
+  "position": "on the axis against the dado, 0.24 m above the floor on the cushion, upper edge under the shelf; mostly hidden by the dry wreath",
+  "size_basis": "measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error); height measured from photo against width",
+  "images": [
+   "west_a_ve2_frame_1.jpg",
+   "west_a_ve2_wall_2.jpg",
+   "west_a_ve2_wreaths_1.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ve2_wall_wreath_01",
+  "azimuth": 100.0,
+  "kind": "relief",
+  "name": {
+   "it": "Corona commemorativa 1",
+   "en": "Memorial wreath 1 on the dado",
+   "zh": "紀念花環 1"
+  },
+  "author": "donated by associations and cities",
+  "date": "late 19th - early 20th century",
+  "materials": [
+   "bronze"
+  ],
+  "shape": "Number 1 of 10 from left (azimuth 100) to right (azimuth 79.8): large ring of bronze bay leaves tied with crossed bands, on its lower part a small bronze scroll. Hangs on a round dark bronze knob.",
+  "size_m": {
+   "w": 0.95,
+   "h": 0.95,
+   "d": 0.12
+  },
+  "position": "on the dado, centre 1.35 to 1.45 m above the floor",
+  "size_basis": "measured from photo against the neighbours",
+  "images": [
+   "west_a_exedra_90_1.jpg",
+   "west_a_exedra_90_2.jpg",
+   "west_a_exedra_90_5.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "ve2_wall_wreath_02",
+  "azimuth": 98.5,
+  "kind": "relief",
+  "name": {
+   "it": "Corona commemorativa 2",
+   "en": "Memorial wreath 2 on the dado",
+   "zh": "紀念花環 2"
+  },
+  "author": "donated by associations and cities",
+  "date": "late 19th - early 20th century",
+  "materials": [
+   "bronze",
+   "velvet or cloth on wood"
+  ],
+  "shape": "Number 2 of 10 from left (azimuth 100) to right (azimuth 79.8): rectangle of dark red velvet with a bronze oak and laurel wreath and ribbon. Hangs on a round dark bronze knob.",
+  "size_m": {
+   "w": 0.62,
+   "h": 0.85,
+   "d": 0.12
+  },
+  "position": "on the dado, centre 1.35 to 1.45 m above the floor",
+  "size_basis": "measured from photo against the neighbours",
+  "images": [
+   "west_a_exedra_90_1.jpg",
+   "west_a_exedra_90_2.jpg",
+   "west_a_exedra_90_5.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "ve2_wall_wreath_03",
+  "azimuth": 97.0,
+  "kind": "relief",
+  "name": {
+   "it": "Corona commemorativa 3",
+   "en": "Memorial wreath 3 on the dado",
+   "zh": "紀念花環 3"
+  },
+  "author": "donated by associations and cities",
+  "date": "late 19th - early 20th century",
+  "materials": [
+   "bronze"
+  ],
+  "shape": "Number 3 of 10 from left (azimuth 100) to right (azimuth 79.8): small oval wreath of bronze olive leaves with bow, straight on the marble. Hangs on a round dark bronze knob.",
+  "size_m": {
+   "w": 0.45,
+   "h": 0.75,
+   "d": 0.12
+  },
+  "position": "on the dado, centre 1.35 to 1.45 m above the floor",
+  "size_basis": "measured from photo against the neighbours",
+  "images": [
+   "west_a_exedra_90_1.jpg",
+   "west_a_exedra_90_2.jpg",
+   "west_a_exedra_90_5.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "ve2_wall_wreath_04",
+  "azimuth": 95.0,
+  "kind": "relief",
+  "name": {
+   "it": "Corona commemorativa 4",
+   "en": "Memorial wreath 4 on the dado",
+   "zh": "紀念花環 4"
+  },
+  "author": "donated by associations and cities",
+  "date": "late 19th - early 20th century",
+  "materials": [
+   "bronze",
+   "velvet or cloth on wood"
+  ],
+  "shape": "Number 4 of 10 from left (azimuth 100) to right (azimuth 79.8): red velvet board with cut corners, dark laurel wreath with bow. Hangs on a round dark bronze knob.",
+  "size_m": {
+   "w": 0.65,
+   "h": 0.75,
+   "d": 0.12
+  },
+  "position": "on the dado, centre 1.35 to 1.45 m above the floor",
+  "size_basis": "measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error)",
+  "images": [
+   "west_a_ve2_wreaths_1.jpg",
+   "west_a_ve2_wall_1.jpg",
+   "west_a_ve2_wall_2.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ve2_wall_wreath_05",
+  "azimuth": 92.7,
+  "kind": "relief",
+  "name": {
+   "it": "Corona commemorativa 5",
+   "en": "Memorial wreath 5 on the dado",
+   "zh": "紀念花環 5"
+  },
+  "author": "donated by associations and cities",
+  "date": "late 19th - early 20th century",
+  "materials": [
+   "bronze",
+   "velvet or cloth on wood"
+  ],
+  "shape": "Number 5 of 10 from left (azimuth 100) to right (azimuth 79.8): gold-ochre cloth board with cut corners, bronze wreath, small bronze tablet in the middle. Hangs on a round dark bronze knob.",
+  "size_m": {
+   "w": 0.65,
+   "h": 0.83,
+   "d": 0.12
+  },
+  "position": "on the dado, centre 1.35 to 1.45 m above the floor",
+  "size_basis": "measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error)",
+  "images": [
+   "west_a_ve2_wreaths_1.jpg",
+   "west_a_ve2_wall_1.jpg",
+   "west_a_ve2_wall_2.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ve2_wall_wreath_06",
+  "azimuth": 88.0,
+  "kind": "relief",
+  "name": {
+   "it": "Corona commemorativa 6",
+   "en": "Memorial wreath 6 on the dado",
+   "zh": "紀念花環 6"
+  },
+  "author": "donated by associations and cities",
+  "date": "late 19th - early 20th century",
+  "materials": [
+   "bronze"
+  ],
+  "shape": "Number 6 of 10 from left (azimuth 100) to right (azimuth 79.8): large open oval wreath, laurel left and oak right, ribbon ends, small shield with the word LUGLIO and a date. Hangs on a round dark bronze knob.",
+  "size_m": {
+   "w": 0.78,
+   "h": 1.17,
+   "d": 0.12
+  },
+  "position": "on the dado, centre 1.35 to 1.45 m above the floor",
+  "size_basis": "measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error)",
+  "images": [
+   "west_a_ve2_wreaths_1.jpg",
+   "west_a_ve2_wall_1.jpg",
+   "west_a_ve2_wall_2.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ve2_wall_wreath_07",
+  "azimuth": 85.5,
+  "kind": "relief",
+  "name": {
+   "it": "Corona commemorativa 7",
+   "en": "Memorial wreath 7 on the dado",
+   "zh": "紀念花環 7"
+  },
+  "author": "donated by associations and cities",
+  "date": "late 19th - early 20th century",
+  "materials": [
+   "bronze",
+   "velvet or cloth on wood"
+  ],
+  "shape": "Number 7 of 10 from left (azimuth 100) to right (azimuth 79.8): rectangle of red velvet, wreath of rose stem left and large palm leaf right, bronze tablet, bow. Hangs on a round dark bronze knob.",
+  "size_m": {
+   "w": 0.68,
+   "h": 0.89,
+   "d": 0.12
+  },
+  "position": "on the dado, centre 1.35 to 1.45 m above the floor",
+  "size_basis": "measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error)",
+  "images": [
+   "west_a_ve2_wreaths_1.jpg",
+   "west_a_ve2_wall_1.jpg",
+   "west_a_ve2_wall_2.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ve2_wall_wreath_08",
+  "azimuth": 83.0,
+  "kind": "relief",
+  "name": {
+   "it": "Corona commemorativa 8",
+   "en": "Memorial wreath 8 on the dado",
+   "zh": "紀念花環 8"
+  },
+  "author": "donated by associations and cities",
+  "date": "late 19th - early 20th century",
+  "materials": [
+   "bronze",
+   "mahogany"
+  ],
+  "shape": "Number 8 of 10 from left (azimuth 100) to right (azimuth 79.8): landscape board of dark mahogany, bronze text tablet under a laurel branch. Hangs on a round dark bronze knob.",
+  "size_m": {
+   "w": 0.69,
+   "h": 0.45,
+   "d": 0.12
+  },
+  "position": "on the dado, centre 1.35 to 1.45 m above the floor",
+  "size_basis": "measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error)",
+  "images": [
+   "west_a_exedra_90_1.jpg",
+   "west_a_exedra_90_2.jpg",
+   "west_a_exedra_90_5.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ve2_wall_wreath_09",
+  "azimuth": 81.0,
+  "kind": "relief",
+  "name": {
+   "it": "Corona commemorativa 9",
+   "en": "Memorial wreath 9 on the dado",
+   "zh": "紀念花環 9"
+  },
+  "author": "donated by associations and cities",
+  "date": "late 19th - early 20th century",
+  "materials": [
+   "bronze",
+   "velvet or cloth on wood"
+  ],
+  "shape": "Number 9 of 10 from left (azimuth 100) to right (azimuth 79.8): large octagon of red-brown velvet, thin ivy wreath of dark metal, white enamel label A VITTORIO EMANUELE II RE D'ITALIA PADRE DELLA PATRIA and three small lines. Hangs on a round dark bronze knob.",
+  "size_m": {
+   "w": 0.93,
+   "h": 1.04,
+   "d": 0.12
+  },
+  "position": "on the dado, centre 1.35 to 1.45 m above the floor",
+  "size_basis": "measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error)",
+  "images": [
+   "west_a_exedra_90_1.jpg",
+   "west_a_exedra_90_2.jpg",
+   "west_a_exedra_90_5.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ve2_wall_wreath_10",
+  "azimuth": 79.8,
+  "kind": "relief",
+  "name": {
+   "it": "Corona commemorativa 10",
+   "en": "Memorial wreath 10 on the dado",
+   "zh": "紀念花環 10"
+  },
+  "author": "donated by associations and cities",
+  "date": "late 19th - early 20th century",
+  "materials": [
+   "bronze"
+  ],
+  "shape": "Number 10 of 10 from left (azimuth 100) to right (azimuth 79.8): round bronze laurel wreath with roses and ribbon. Hangs on a round dark bronze knob.",
+  "size_m": {
+   "w": 0.88,
+   "h": 0.95,
+   "d": 0.12
+  },
+  "position": "on the dado, centre 1.35 to 1.45 m above the floor",
+  "size_basis": "measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error)",
+  "images": [
+   "west_a_exedra_90_1.jpg",
+   "west_a_exedra_90_2.jpg",
+   "west_a_exedra_90_5.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ve2_grenade_relief",
+  "azimuth": 88,
+  "kind": "relief",
+  "name": {
+   "it": "Lastra con granata fiammeggiante",
+   "en": "Slab with a flaming grenade",
+   "zh": "火焰手榴彈浮雕石板"
+  },
+  "author": "",
+  "date": "20th century",
+  "materials": [
+   "white stone",
+   "red-brown stone or bronze relief"
+  ],
+  "shape": "Small upright slab that leans on the skirting. Relief of a flaming grenade (badge of the Grenadiers), ball below, twisted flame above; engraved lines left, right and below.",
+  "size_m": {
+   "w": 0.3,
+   "h": 0.5,
+   "d": 0.06
+  },
+  "position": "on the floor right of the memorial frame",
+  "size_basis": "measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error)",
+  "inscription": "GORIZIA [...] SELO\nCARSO 1917\nROMA 2[.] MAGGIO [...]",
+  "images": [
+   "west_a_ve2_wreaths_1.jpg",
+   "west_a_ve2_wall_1.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "ve2_wreath_umberto",
+  "azimuth": 86,
+  "kind": "relief",
+  "name": {
+   "it": "Corona di Umberto I",
+   "en": "Free-standing wreath of King Umberto I",
+   "zh": "翁貝托一世立式花環"
+  },
+  "author": "",
+  "date": "late 19th century",
+  "materials": [
+   "bronze, black"
+  ],
+  "shape": "Thick ring, left half bay leaves, right half oak with acorns, tied by crossed bands; on top the crowned Savoy shield; from it two long ribbons hang down inside the ring with raised letters; at the foot large curled ribbon ends on two short feet and a small sloping text plate.",
+  "size_m": {
+   "w": 0.95,
+   "h": 1.35,
+   "d": 0.4
+  },
+  "position": "on the floor, 1.6 m in front of the wall, right of the axis, turned a little to the middle",
+  "size_basis": "measured from photo against the wreath 6 behind it and the granite panel",
+  "inscription": "A S. M. UMBERTO I | RE D'ITALIA (ribbons)\nLE GUARDIE D'ONORE\n[.]ER LA SUA TOMBA AL PANTHEON (plate, partly read)",
+  "images": [
+   "west_a_ve2_wreaths_1.jpg",
+   "west_a_ve2_wall_1.jpg",
+   "west_a_ve2_wall_2.jpg",
+   "west_a_ve2_guard_1.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ve2_floral_shield",
+  "azimuth": 93,
+  "kind": "furniture",
+  "name": {
+   "it": "Scudo sabaudo di fiori",
+   "en": "Savoy shield of artificial flowers",
+   "zh": "薩伏依花盾"
+  },
+  "author": "Guardie d'Onore alle Reali Tombe del Pantheon",
+  "date": "modern",
+  "materials": [
+   "artificial carnations red and white",
+   "blue paper roses",
+   "green leaves",
+   "black iron tripod",
+   "silver or gilt metal crown"
+  ],
+  "shape": "Shield of red carnations with a white cross, blue-grey rose border, outer green leaves, a small open-work royal crown on a wire above it, on a black iron easel with curled feet.",
+  "size_m": {
+   "w": 0.55,
+   "h": 1.6,
+   "d": 0.5
+  },
+  "position": "on the floor left of the axis, 1.5 m in front of the wall; shield 0.55 x 0.75 m",
+  "size_basis": "measured from photo against the dado height",
+  "images": [
+   "west_a_ve2_wreaths_1.jpg",
+   "west_a_ve2_wall_1.jpg",
+   "west_a_ve2_guard_1.jpg",
+   "west_a_ve2_wall_2.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ve2_dry_wreath",
+  "azimuth": 90,
+  "kind": "furniture",
+  "name": {
+   "it": "Corona dorata con nastro tricolore",
+   "en": "Gilded dry wreath with tricolour ribbon",
+   "zh": "金色乾燥花環與三色緞帶"
+  },
+  "author": "",
+  "date": "modern, changed from time to time",
+  "materials": [
+   "gilded laurel leaves and berries",
+   "palm tips",
+   "green-white-red ribbon"
+  ],
+  "shape": "Full oval cushion of gilded leaves with gold berries and a fringe of palm tips, bow and two ribbon ends, script letters on the ribbon; stands on three thin green poles. In 2023 the ribbon was light blue on one of two wreaths.",
+  "size_m": {
+   "w": 0.95,
+   "h": 1.6,
+   "d": 0.35
+  },
+  "position": "on the axis directly in front of the memorial frame, 0.6 to 2.2 m above the floor",
+  "size_basis": "measured from photo against the memorial frame",
+  "images": [
+   "west_a_ve2_wreaths_1.jpg",
+   "west_a_ve2_wall_1.jpg",
+   "west_a_ve2_wall_3.jpg",
+   "west_a_ve2_wall_4.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ve2_vase_re_soldato",
+  "azimuth": 90,
+  "kind": "furniture",
+  "name": {
+   "it": "Vaso \"Al Re Soldato\"",
+   "en": "Vase \"To the Soldier King\"",
+   "zh": "士兵國王紀念花瓶"
+  },
+  "author": "Guardie d'Onore",
+  "date": "1969",
+  "materials": [
+   "bronze, dark",
+   "two-step travertine or peperino plinth"
+  ],
+  "shape": "Slim amphora with fluted body, narrow neck and two small scroll handles, round foot, with fresh flowers (lilies or strelitzias). Plinth of two square steps with engraved letters on the front. It honours Vittorio Emanuele III, born 1869.",
+  "size_m": {
+   "w": 0.35,
+   "h": 0.8,
+   "d": 0.35
+  },
+  "position": "on the axis between the columns, on the grey granite slab; plinth 0.52 x 0.25 x 0.45 m",
+  "size_basis": "measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error)",
+  "inscription": "AL RE SOLDATO\nLE GUARDIE D'ONORE\n1869 - 1969",
+  "images": [
+   "west_a_ve2_vase_1.jpg",
+   "west_a_ve2_guard_1.jpg",
+   "west_a_ve2_wall_4.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ve2_guard_platform_1",
+  "azimuth": 100,
+  "kind": "furniture",
+  "name": {
+   "it": "Pedana delle Guardie d'Onore 1",
+   "en": "Platform of the honour guard 1",
+   "zh": "榮譽衛隊站台 1"
+  },
+  "author": "Istituto Nazionale per la Guardia d'Onore alle Reali Tombe del Pantheon",
+  "date": "modern",
+  "materials": [
+   "reddish-brown wood",
+   "grey carpet top"
+  ],
+  "shape": "Low rectangular wooden boxes with grey carpet on top, four pieces. The guards stand on them only at times: dark cloak with the Savoy badge or dark suit, black beret. No fixed flags stand here on the photographs.",
+  "size_m": {
+   "w": 0.93,
+   "h": 0.16,
+   "d": 0.68
+  },
+  "position": "in front of both columns and both pilasters, on the rotunda floor",
+  "size_basis": "measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error); height estimate",
+  "images": [
+   "west_a_ve2_guard_1.jpg",
+   "west_a_exedra_90_2.jpg",
+   "west_a_exedra_90_1.jpg",
+   "west_a_exedra_90_5.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL",
+   "https://commons.wikimedia.org/wiki/File:La_Tomba_del_Re_Vittorio_Emanuele_II_-_DSC09277.JPG"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ve2_guard_platform_2",
+  "azimuth": 94.6,
+  "kind": "furniture",
+  "name": {
+   "it": "Pedana delle Guardie d'Onore 2",
+   "en": "Platform of the honour guard 2",
+   "zh": "榮譽衛隊站台 2"
+  },
+  "author": "Istituto Nazionale per la Guardia d'Onore alle Reali Tombe del Pantheon",
+  "date": "modern",
+  "materials": [
+   "reddish-brown wood",
+   "grey carpet top"
+  ],
+  "shape": "Low rectangular wooden boxes with grey carpet on top, four pieces. The guards stand on them only at times: dark cloak with the Savoy badge or dark suit, black beret. No fixed flags stand here on the photographs.",
+  "size_m": {
+   "w": 0.93,
+   "h": 0.16,
+   "d": 0.68
+  },
+  "position": "in front of both columns and both pilasters, on the rotunda floor",
+  "size_basis": "measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error); height estimate",
+  "images": [
+   "west_a_ve2_guard_1.jpg",
+   "west_a_exedra_90_2.jpg",
+   "west_a_exedra_90_1.jpg",
+   "west_a_exedra_90_5.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL",
+   "https://commons.wikimedia.org/wiki/File:La_Tomba_del_Re_Vittorio_Emanuele_II_-_DSC09277.JPG"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ve2_guard_platform_3",
+  "azimuth": 85.4,
+  "kind": "furniture",
+  "name": {
+   "it": "Pedana delle Guardie d'Onore 3",
+   "en": "Platform of the honour guard 3",
+   "zh": "榮譽衛隊站台 3"
+  },
+  "author": "Istituto Nazionale per la Guardia d'Onore alle Reali Tombe del Pantheon",
+  "date": "modern",
+  "materials": [
+   "reddish-brown wood",
+   "grey carpet top"
+  ],
+  "shape": "Low rectangular wooden boxes with grey carpet on top, four pieces. The guards stand on them only at times: dark cloak with the Savoy badge or dark suit, black beret. No fixed flags stand here on the photographs.",
+  "size_m": {
+   "w": 0.93,
+   "h": 0.16,
+   "d": 0.68
+  },
+  "position": "in front of both columns and both pilasters, on the rotunda floor",
+  "size_basis": "measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error); height estimate",
+  "images": [
+   "west_a_ve2_guard_1.jpg",
+   "west_a_exedra_90_2.jpg",
+   "west_a_exedra_90_1.jpg",
+   "west_a_exedra_90_5.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL",
+   "https://commons.wikimedia.org/wiki/File:La_Tomba_del_Re_Vittorio_Emanuele_II_-_DSC09277.JPG"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ve2_guard_platform_4",
+  "azimuth": 80,
+  "kind": "furniture",
+  "name": {
+   "it": "Pedana delle Guardie d'Onore 4",
+   "en": "Platform of the honour guard 4",
+   "zh": "榮譽衛隊站台 4"
+  },
+  "author": "Istituto Nazionale per la Guardia d'Onore alle Reali Tombe del Pantheon",
+  "date": "modern",
+  "materials": [
+   "reddish-brown wood",
+   "grey carpet top"
+  ],
+  "shape": "Low rectangular wooden boxes with grey carpet on top, four pieces. The guards stand on them only at times: dark cloak with the Savoy badge or dark suit, black beret. No fixed flags stand here on the photographs.",
+  "size_m": {
+   "w": 0.93,
+   "h": 0.16,
+   "d": 0.68
+  },
+  "position": "in front of both columns and both pilasters, on the rotunda floor",
+  "size_basis": "measured in the official Matterport survey of the Pantheon (built-in ruler, about 1-3 % error); height estimate",
+  "images": [
+   "west_a_ve2_guard_1.jpg",
+   "west_a_exedra_90_2.jpg",
+   "west_a_exedra_90_1.jpg",
+   "west_a_exedra_90_5.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL",
+   "https://commons.wikimedia.org/wiki/File:La_Tomba_del_Re_Vittorio_Emanuele_II_-_DSC09277.JPG"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ve2_register_lectern",
+  "azimuth": 77.5,
+  "kind": "furniture",
+  "name": {
+   "it": "Leggio con registro delle Guardie d'Onore",
+   "en": "Lectern with the book of the honour guard",
+   "zh": "榮譽衛隊簿冊台"
+  },
+  "author": "Istituto Nazionale per la Guardia d'Onore",
+  "date": "modern top on an antique column drum",
+  "materials": [
+   "dark walnut and glass case",
+   "travertine slab",
+   "fluted marble column piece"
+  ],
+  "shape": "Short fluted column piece of yellowish marble on a square foot, thick plain stone slab on top, on it a sloping dark wood desk with glass lid and brass corners. Under the glass two open printed sheets, one with the Savoy arms.",
+  "size_m": {
+   "w": 0.85,
+   "h": 1.2,
+   "d": 0.6
+  },
+  "position": "in front of pilaster 78.7, turned to the rotunda, inside or at the rope line. The tomb of Umberto I has a similar one",
+  "size_basis": "estimate against the station relief",
+  "images": [
+   "west_a_lectern_1.jpg",
+   "west_a_exedra_90_1.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ve2_rope_barrier",
+  "azimuth": 90,
+  "kind": "furniture",
+  "name": {
+   "it": "Cordoni e colonnine",
+   "en": "Rope barrier",
+   "zh": "繩欄"
+  },
+  "author": "",
+  "date": "modern",
+  "materials": [
+   "bronze-coloured steel posts",
+   "dark blue velvet rope",
+   "black iron ring hooks"
+  ],
+  "shape": "Posts 1.0 m high, ball top, flat round foot 0.35 m; ropes with brass ends hang 0.25 m. A thin black stand with a small white label. Small black iron quatrefoil rings for an older rope are fixed 1.05 m above the floor on both columns, both pilasters and on the candelabra pedestals. There is no balustrade, no step and no railing.",
+  "size_m": {
+   "w": 3.0,
+   "h": 1.0,
+   "d": 0.35
+  },
+  "position": "line of four to six posts about 1 m in front of the columns, from pilaster to pilaster and on to aedicule 67.5; the width given is one rope span",
+  "size_basis": "estimate",
+  "images": [
+   "west_a_exedra_90_1.jpg",
+   "west_a_exedra_90_2.jpg",
+   "west_a_ve2_guard_1.jpg"
+  ],
+  "sources": [
+   "https://my.matterport.com/show/?m=g5ZKRhmFibL"
+  ],
+  "confidence": "high"
+ }
+]

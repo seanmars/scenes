@@ -1,0 +1,988 @@
+[
+ {
+  "id": "agnes_peruzzi_bust",
+  "height": 0.66,
+  "size": [
+   0.568,
+   0.417,
+   0.66
+  ],
+  "bounds": [
+   [
+    -0.284,
+    -0.206,
+    -0.0
+   ],
+   [
+    0.284,
+    0.211,
+    0.66
+   ]
+  ],
+  "triangles": 30000,
+  "plinth": {
+   "included": false,
+   "height": 0.0
+  },
+  "origin": "foot centre, z = 0",
+  "note": "bust without socle, solid inside",
+  "source_images": [
+   "east_agnes_peruzzi_1.jpg"
+  ],
+  "licence": "CC BY-SA 4.0 | Cmholm",
+  "source": "File:Baldassare Peruzzi.jpg https://commons.wikimedia.org/wiki/File:Baldassare_Peruzzi.jpg",
+  "method": "Pixal3D (MIT) coarse shape, Marigold V2 normals (Apache-2.0), Direct3D-V3 1.1 refinement (MIT), manifold booleans and quadric simplification"
+ },
+ {
+  "id": "agnes_statue",
+  "height": 2.7,
+  "size": [
+   1.229,
+   0.926,
+   2.7
+  ],
+  "bounds": [
+   [
+    -0.594,
+    -0.566,
+    0.0
+   ],
+   [
+    0.635,
+    0.36,
+    2.7
+   ]
+  ],
+  "triangles": 90000,
+  "plinth": {
+   "included": true,
+   "height": 0.23
+  },
+  "origin": "foot centre, z = 0",
+  "note": "",
+  "source_images": [
+   "east_agnes_statue_4.jpg"
+  ],
+  "licence": "CC BY-SA 4.0 | Jordiferrer",
+  "source": "File:2016 Pantheon (Rome) - 010.jpg https://commons.wikimedia.org/wiki/File:2016_Pantheon_(Rome)_-_010.jpg",
+  "method": "Pixal3D (MIT) coarse shape, Marigold V2 normals (Apache-2.0), Direct3D-V3 1.1 refinement (MIT), manifold booleans and quadric simplification"
+ },
+ {
+  "id": "altar_crucifix",
+  "height": 0.52,
+  "size": [
+   0.47,
+   0.129,
+   0.52
+  ],
+  "bounds": [
+   [
+    -0.235,
+    -0.129,
+    -0.0
+   ],
+   [
+    0.235,
+    -0.0,
+    0.52
+   ]
+  ],
+  "triangles": 20000,
+  "plinth": {
+   "included": false,
+   "height": 0.0
+  },
+  "origin": "back plane y = 0, bottom edge z = 0, centred in x",
+  "note": "figure without cross; hands level and in the plane of the cross",
+  "source_images": [
+   "apse_crucifix_1.jpg"
+  ],
+  "licence": "CC0 | Wilfredo Rodríguez (Wilfredor)",
+  "source": "File:Main altar of the Pantheon with its candlesticks, Rome.jpg https://commons.wikimedia.org/wiki/File:Main_altar_of_the_Pantheon_with_its_candlesticks,_Rome.jpg",
+  "method": "Pixal3D (MIT) coarse shape, Marigold V2 normals (Apache-2.0), Direct3D-V3 1.1 refinement (MIT), manifold booleans and quadric simplification"
+ },
+ {
+  "id": "angel_left_cornucopia",
+  "height": 1.85,
+  "size": [
+   1.003,
+   0.934,
+   1.85
+  ],
+  "bounds": [
+   [
+    -0.46,
+    -0.642,
+    -0.0
+   ],
+   [
+    0.543,
+    0.292,
+    1.85
+   ]
+  ],
+  "triangles": 80000,
+  "plinth": {
+   "included": true,
+   "height": 0.25
+  },
+  "origin": "foot centre, z = 0",
+  "note": "cloud base included; the cornucopia is part of the mesh",
+  "source_images": [
+   "west_a_angel_left_1.jpg"
+  ],
+  "licence": "CC BY-SA 3.0 | Yair Haklai",
+  "source": "File:Angel-Pantheon.jpg https://commons.wikimedia.org/wiki/File:Angel-Pantheon.jpg",
+  "method": "Pixal3D (MIT) coarse shape, Marigold V2 normals (Apache-2.0), Direct3D-V3 1.1 refinement (MIT), manifold booleans and quadric simplification"
+ },
+ {
+  "id": "angel_right_crossed_arm",
+  "height": 1.85,
+  "size": [
+   0.916,
+   0.831,
+   1.85
+  ],
+  "bounds": [
+   [
+    -0.443,
+    -0.489,
+    -0.0
+   ],
+   [
+    0.474,
+    0.342,
+    1.85
+   ]
+  ],
+  "triangles": 80000,
+  "plinth": {
+   "included": true,
+   "height": 0.3
+  },
+  "origin": "foot centre, z = 0",
+  "note": "cloud base included",
+  "source_images": [
+   "west_a_angel_right_2.jpg"
+  ],
+  "licence": "CC BY-SA 2.0 | Bruno Rijsman",
+  "source": "File:Rome (Italy, October 2019) - 13 (50589654141).jpg https://commons.wikimedia.org/wiki/File:Rome_(Italy,_October_2019)_-_13_(50589654141).jpg",
+  "method": "Pixal3D (MIT) coarse shape, Marigold V2 normals (Apache-2.0), Direct3D-V3 1.1 refinement (MIT), manifold booleans and quadric simplification"
+ },
+ {
+  "id": "bust_left_wall_inner",
+  "height": 0.66,
+  "size": [
+   0.66,
+   0.397,
+   0.66
+  ],
+  "bounds": [
+   [
+    -0.334,
+    -0.137,
+    -0.0
+   ],
+   [
+    0.326,
+    0.26,
+    0.66
+   ]
+  ],
+  "triangles": 30000,
+  "plinth": {
+   "included": false,
+   "height": 0.0
+  },
+  "origin": "foot centre, z = 0",
+  "note": "made after a generated picture that follows the written description; no free photograph of this bust exists",
+  "source_images": [
+   "bust_left_inner.png"
+  ],
+  "licence": "generated for this project, no third party photograph | see west_a_sources.txt",
+  "source": "bust_left_inner.png",
+  "method": "Pixal3D (MIT) coarse shape, Marigold V2 normals (Apache-2.0), Direct3D-V3 1.1 refinement (MIT), manifold booleans and quadric simplification"
+ },
+ {
+  "id": "bust_left_wall_outer",
+  "height": 0.66,
+  "size": [
+   0.606,
+   0.345,
+   0.66
+  ],
+  "bounds": [
+   [
+    -0.306,
+    -0.163,
+    -0.0
+   ],
+   [
+    0.3,
+    0.182,
+    0.66
+   ]
+  ],
+  "triangles": 30000,
+  "plinth": {
+   "included": false,
+   "height": 0.0
+  },
+  "origin": "foot centre, z = 0",
+  "note": "made after a generated picture that follows the written description; no free photograph of this bust exists",
+  "source_images": [
+   "bust_left_outer.png"
+  ],
+  "licence": "generated for this project, no third party photograph | see west_a_sources.txt",
+  "source": "bust_left_outer.png",
+  "method": "Pixal3D (MIT) coarse shape, Marigold V2 normals (Apache-2.0), Direct3D-V3 1.1 refinement (MIT), manifold booleans and quadric simplification"
+ },
+ {
+  "id": "bust_right_wall_inner",
+  "height": 0.66,
+  "size": [
+   0.58,
+   0.348,
+   0.66
+  ],
+  "bounds": [
+   [
+    -0.293,
+    -0.146,
+    -0.0
+   ],
+   [
+    0.287,
+    0.202,
+    0.66
+   ]
+  ],
+  "triangles": 30000,
+  "plinth": {
+   "included": false,
+   "height": 0.0
+  },
+  "origin": "foot centre, z = 0",
+  "note": "made after a frontal picture derived from the oblique photograph",
+  "source_images": [
+   "bust_right_inner_2.png"
+  ],
+  "licence": "CC BY 2.0 | Anthony Majanlahti (picture derived from the photograph)",
+  "source": "bust_right_inner_2.png, derived from https://www.flickr.com/photos/93226994@N00/44148016/",
+  "method": "Pixal3D (MIT) coarse shape, Marigold V2 normals (Apache-2.0), Direct3D-V3 1.1 refinement (MIT), manifold booleans and quadric simplification"
+ },
+ {
+  "id": "bust_right_wall_outer",
+  "height": 0.66,
+  "size": [
+   0.514,
+   0.45,
+   0.66
+  ],
+  "bounds": [
+   [
+    -0.3,
+    -0.238,
+    -0.0
+   ],
+   [
+    0.214,
+    0.213,
+    0.66
+   ]
+  ],
+  "triangles": 30000,
+  "plinth": {
+   "included": false,
+   "height": 0.0
+  },
+  "origin": "foot centre, z = 0",
+  "note": "made after a frontal picture derived from the oblique photograph; both hands at the lower edge",
+  "source_images": [
+   "bust_right_outer_b_4.png"
+  ],
+  "licence": "CC BY 2.0 | Anthony Majanlahti (picture derived from the photograph)",
+  "source": "bust_right_outer_b_4.png, derived from https://www.flickr.com/photos/93226994@N00/44148016/",
+  "method": "Pixal3D (MIT) coarse shape, Marigold V2 normals (Apache-2.0), Direct3D-V3 1.1 refinement (MIT), manifold booleans and quadric simplification"
+ },
+ {
+  "id": "consalvi_bust",
+  "height": 0.74,
+  "size": [
+   0.57,
+   0.379,
+   0.74
+  ],
+  "bounds": [
+   [
+    -0.277,
+    -0.189,
+    -0.0
+   ],
+   [
+    0.293,
+    0.19,
+    0.74
+   ]
+  ],
+  "triangles": 30000,
+  "plinth": {
+   "included": true,
+   "height": 0.14
+  },
+  "origin": "foot centre, z = 0",
+  "note": "with its round socle",
+  "source_images": [
+   "south_consalvi_bust_1.jpg"
+  ],
+  "licence": "CC0 | Bertel Thorvaldsen",
+  "source": "File:Thorvaldsen - A271.jpg (Thorvaldsen's plaster model of the bust (A271)) https://commons.wikimedia.org/wiki/File:Thorvaldsen_-_A271.jpg",
+  "method": "Pixal3D (MIT) coarse shape, Marigold V2 normals (Apache-2.0), Direct3D-V3 1.1 refinement (MIT), manifold booleans and quadric simplification"
+ },
+ {
+  "id": "consalvi_relief",
+  "height": 0.58,
+  "size": [
+   1.207,
+   0.052,
+   0.58
+  ],
+  "bounds": [
+   [
+    -0.604,
+    -0.052,
+    0.0
+   ],
+   [
+    0.604,
+    0.0,
+    0.58
+   ]
+  ],
+  "triangles": 60000,
+  "plinth": {
+   "included": false,
+   "height": 0.0
+  },
+  "origin": "back plane y = 0, bottom edge z = 0, centred in x",
+  "note": "height field from the photograph (depth of the figures about 5 cm)",
+  "source_images": [
+   "south_art_consalvi_relief.jpg"
+  ],
+  "licence": "Public domain | Jakob Faurvig, Thorvaldsens Museum",
+  "source": "Cardinal Ercole Consalvi restores the Papal Provinces to Pius VII, A612 (plaster model by Bertel Thorvaldsen) (rectified crop) https://kataloget.thorvaldsensmuseum.dk/en/A612",
+  "method": "Marigold V2 normals (Apache-2.0), screened Poisson integration to a displaced slab, quadric simplification"
+ },
+ {
+  "id": "joseph_dove",
+  "height": 0.62,
+  "size": [
+   0.579,
+   0.149,
+   0.62
+  ],
+  "bounds": [
+   [
+    -0.289,
+    -0.15,
+    0.0
+   ],
+   [
+    0.289,
+    -0.0,
+    0.62
+   ]
+  ],
+  "triangles": 15000,
+  "plinth": {
+   "included": false,
+   "height": 0.0
+  },
+  "origin": "back plane y = 0, bottom edge z = 0, centred in x",
+  "note": "made after a cleaned picture derived from the photograph",
+  "source_images": [
+   "dove_c_3.png"
+  ],
+  "licence": "CC0 | Jebulon (picture derived from the photograph)",
+  "source": "dove_c_3.png, derived from https://commons.wikimedia.org/wiki/File:Saint_Joseph_%26_Jesus,_Vincenti_Florentini,_Pantheon,_Rome,_Italy.jpg",
+  "method": "Pixal3D (MIT) coarse shape, Marigold V2 normals (Apache-2.0), Direct3D-V3 1.1 refinement (MIT), manifold booleans and quadric simplification"
+ },
+ {
+  "id": "joseph_dream_relief",
+  "height": 2.6,
+  "size": [
+   1.15,
+   0.3,
+   2.6
+  ],
+  "bounds": [
+   [
+    -0.575,
+    -0.3,
+    -0.0
+   ],
+   [
+    0.575,
+    0.0,
+    2.6
+   ]
+  ],
+  "triangles": 60000,
+  "plinth": {
+   "included": false,
+   "height": 0.0
+  },
+  "origin": "back plane y = 0, bottom edge z = 0, centred in x",
+  "note": "made after a generated picture that follows the written description; the only photographs show this relief almost edge-on",
+  "source_images": [
+   "joseph_dream.png"
+  ],
+  "licence": "generated for this project, no third party photograph | see east_sources.txt",
+  "source": "joseph_dream.png",
+  "method": "Pixal3D (MIT) coarse shape, Marigold V2 normals (Apache-2.0), Direct3D-V3 1.1 refinement (MIT), manifold booleans and quadric simplification"
+ },
+ {
+  "id": "joseph_rest_on_flight_relief",
+  "height": 2.6,
+  "size": [
+   1.27,
+   0.3,
+   2.6
+  ],
+  "bounds": [
+   [
+    -0.635,
+    -0.3,
+    -0.0
+   ],
+   [
+    0.635,
+    0.0,
+    2.6
+   ]
+  ],
+  "triangles": 70000,
+  "plinth": {
+   "included": false,
+   "height": 0.0
+  },
+  "origin": "back plane y = 0, bottom edge z = 0, centred in x",
+  "note": "geometry corrected from an oblique photograph; ground 6 cm in front of the back plane; Mary and the palm pass the 1.15 m field by up to 6 cm",
+  "source_images": [
+   "east_joseph_rest_on_flight_2.jpg"
+  ],
+  "licence": "CC0 | Wilfredo Rodríguez (Wilfredor)",
+  "source": "File:Relief of the Rest on the Flight into Egypt, Pantheon, Rome (original raw).tif https://commons.wikimedia.org/wiki/File:Relief_of_the_Rest_on_the_Flight_into_Egypt,_Pantheon,_Rome_(original_raw).tif",
+  "method": "Pixal3D (MIT) coarse shape, Marigold V2 normals (Apache-2.0), Direct3D-V3 1.1 refinement (MIT), manifold booleans and quadric simplification"
+ },
+ {
+  "id": "joseph_statue",
+  "height": 2.5,
+  "size": [
+   1.591,
+   0.8,
+   2.5
+  ],
+  "bounds": [
+   [
+    -0.95,
+    -0.4,
+    -0.0
+   ],
+   [
+    0.64,
+    0.4,
+    2.5
+   ]
+  ],
+  "triangles": 90000,
+  "plinth": {
+   "included": false,
+   "height": 0.0
+  },
+  "origin": "foot centre, z = 0",
+  "note": "without halo, bronze lilies and the IESVS pedestal; the block under the left foot is part of the mesh",
+  "source_images": [
+   "east_joseph_statue_1.jpg"
+  ],
+  "licence": "CC0 | Jebulon",
+  "source": "File:Saint Joseph and Child Pantheon Rome.jpg https://commons.wikimedia.org/wiki/File:Saint_Joseph_and_Child_Pantheon_Rome.jpg",
+  "method": "Pixal3D (MIT) coarse shape, Marigold V2 normals (Apache-2.0), Direct3D-V3 1.1 refinement (MIT), manifold booleans and quadric simplification"
+ },
+ {
+  "id": "raphael_bronze_doves",
+  "height": 0.27,
+  "size": [
+   0.455,
+   0.274,
+   0.27
+  ],
+  "bounds": [
+   [
+    -0.139,
+    -0.228,
+    -0.0
+   ],
+   [
+    0.317,
+    0.046,
+    0.27
+   ]
+  ],
+  "triangles": 15000,
+  "plinth": {
+   "included": false,
+   "height": 0.0
+  },
+  "origin": "foot centre, z = 0",
+  "note": "made after a cleaned picture derived from the photograph; without the rods",
+  "source_images": [
+   "doves_b_3.png"
+  ],
+  "licence": "CC BY-SA 4.0 | C messier (picture derived from the photograph)",
+  "source": "doves_b_3.png",
+  "method": "Pixal3D (MIT) coarse shape, Marigold V2 normals (Apache-2.0), Direct3D-V3 1.1 refinement (MIT), manifold booleans and quadric simplification"
+ },
+ {
+  "id": "raphael_bust",
+  "height": 0.65,
+  "size": [
+   0.645,
+   0.378,
+   0.65
+  ],
+  "bounds": [
+   [
+    -0.322,
+    -0.189,
+    -0.0
+   ],
+   [
+    0.323,
+    0.189,
+    0.65
+   ]
+  ],
+  "triangles": 30000,
+  "plinth": {
+   "included": false,
+   "height": 0.0
+  },
+  "origin": "foot centre, z = 0",
+  "note": "bust without socle, solid inside",
+  "source_images": [
+   "raphael.jpg"
+  ],
+  "licence": "Public domain (PD-self) | Wikimedia Commons uploader",
+  "source": "File:Bronze bust Raphael Pantheon.jpg",
+  "method": "Pixal3D (MIT) coarse shape, Marigold V2 normals (Apache-2.0), Direct3D-V3 1.1 refinement (MIT), manifold booleans and quadric simplification"
+ },
+ {
+  "id": "raphael_madonna_del_sasso",
+  "height": 2.75,
+  "size": [
+   1.025,
+   0.64,
+   2.75
+  ],
+  "bounds": [
+   [
+    -0.525,
+    -0.32,
+    0.0
+   ],
+   [
+    0.5,
+    0.32,
+    2.75
+   ]
+  ],
+  "triangles": 90000,
+  "plinth": {
+   "included": true,
+   "height": 0.05
+  },
+  "origin": "foot centre, z = 0",
+  "note": "low base slab 1.0 x 0.64 x 0.05 m and the boulder under her left foot are part of the mesh",
+  "source_images": [
+   "east_raphael_madonna_4.jpg"
+  ],
+  "licence": "CC BY-SA 4.0 | Jordiferrer",
+  "source": "File:2016 Pantheon (Rome) - 009.jpg https://commons.wikimedia.org/wiki/File:2016_Pantheon_(Rome)_-_009.jpg",
+  "method": "Pixal3D (MIT) coarse shape, Marigold V2 normals (Apache-2.0), Direct3D-V3 1.1 refinement (MIT), manifold booleans and quadric simplification"
+ },
+ {
+  "id": "reliquary_putto",
+  "height": 0.24,
+  "size": [
+   0.177,
+   0.163,
+   0.24
+  ],
+  "bounds": [
+   [
+    -0.105,
+    -0.05,
+    -0.0
+   ],
+   [
+    0.071,
+    0.112,
+    0.24
+   ]
+  ],
+  "triangles": 15000,
+  "plinth": {
+   "included": false,
+   "height": 0.0
+  },
+  "origin": "foot centre, z = 0",
+  "note": "with the lamp base in his arm, without lid and wreath; made after a cleaned picture derived from the photograph",
+  "source_images": [
+   "putto_b_3.png"
+  ],
+  "licence": "CC0 | Wilfredo Rodríguez (Wilfredor) (picture derived from the photograph)",
+  "source": "putto_b_3.png, derived from https://commons.wikimedia.org/wiki/File:Wooden_crucifix_from_the_15th_in_the_third_Chapel_of_the_Pantheon_Basilica_in_Rome_(original_raw).tif",
+  "method": "Pixal3D (MIT) coarse shape, Marigold V2 normals (Apache-2.0), Direct3D-V3 1.1 refinement (MIT), manifold booleans and quadric simplification"
+ },
+ {
+  "id": "rivarola_bust",
+  "height": 0.55,
+  "size": [
+   0.497,
+   0.359,
+   0.55
+  ],
+  "bounds": [
+   [
+    -0.249,
+    -0.195,
+    -0.0
+   ],
+   [
+    0.249,
+    0.164,
+    0.55
+   ]
+  ],
+  "triangles": 30000,
+  "plinth": {
+   "included": false,
+   "height": 0.0
+  },
+  "origin": "foot centre, z = 0",
+  "note": "made after a cleaned, frontal picture derived from the photograph by Lalupa (CC BY-SA 3.0), which shows the bust steeply from below",
+  "source_images": [
+   "rivarola_clean_3.png"
+  ],
+  "licence": "CC BY-SA 3.0 | Lalupa (picture derived from the photograph)",
+  "source": "rivarola_clean_3.png",
+  "method": "Pixal3D (MIT) coarse shape, Marigold V2 normals (Apache-2.0), Direct3D-V3 1.1 refinement (MIT), manifold booleans and quadric simplification"
+ },
+ {
+  "id": "st_anastasius",
+  "height": 2.95,
+  "size": [
+   1.494,
+   1.0,
+   2.95
+  ],
+  "bounds": [
+   [
+    -0.544,
+    -0.5,
+    -0.0
+   ],
+   [
+    0.95,
+    0.5,
+    2.95
+   ]
+  ],
+  "triangles": 90000,
+  "plinth": {
+   "included": true,
+   "height": 0.13
+  },
+  "origin": "foot centre, z = 0",
+  "note": "",
+  "source_images": [
+   "south_st_anastasius_1.jpg"
+  ],
+  "licence": "Public domain | Gary Todd from Xinzheng, China",
+  "source": "File:Pantheon (Roman Catholic Church of St. Mary & the Martyrs) (48424394037).jpg (statue, frontal) https://commons.wikimedia.org/wiki/File:Pantheon_(Roman_Catholic_Church_of_St._Mary_&_the_Martyrs)_(48424394037).jpg",
+  "method": "Pixal3D (MIT) coarse shape, Marigold V2 normals (Apache-2.0), Direct3D-V3 1.1 refinement (MIT), manifold booleans and quadric simplification"
+ },
+ {
+  "id": "st_anne_and_virgin",
+  "height": 2.9,
+  "size": [
+   1.377,
+   0.803,
+   2.9
+  ],
+  "bounds": [
+   [
+    -0.706,
+    -0.442,
+    0.0
+   ],
+   [
+    0.671,
+    0.36,
+    2.9
+   ]
+  ],
+  "triangles": 90000,
+  "plinth": {
+   "included": true,
+   "height": 0.12
+  },
+  "origin": "foot centre, z = 0",
+  "note": "",
+  "source_images": [
+   "south_st_anne_1.jpg"
+  ],
+  "licence": "CC BY-SA 2.0 | Bruno Rijsman",
+  "source": "File:Rome (Italy, October 2019) - 14 (50588908283).jpg (group, frontal from below) https://commons.wikimedia.org/wiki/File:Rome_(Italy,_October_2019)_-_14_(50588908283).jpg",
+  "method": "Pixal3D (MIT) coarse shape, Marigold V2 normals (Apache-2.0), Direct3D-V3 1.1 refinement (MIT), manifold booleans and quadric simplification"
+ },
+ {
+  "id": "st_rasius",
+  "height": 2.95,
+  "size": [
+   1.481,
+   0.851,
+   2.95
+  ],
+  "bounds": [
+   [
+    -0.76,
+    -0.426,
+    -0.0
+   ],
+   [
+    0.721,
+    0.425,
+    2.95
+   ]
+  ],
+  "triangles": 90000,
+  "plinth": {
+   "included": true,
+   "height": 0.15
+  },
+  "origin": "foot centre, z = 0",
+  "note": "",
+  "source_images": [
+   "south_st_rasius_1.jpg"
+  ],
+  "licence": "Public domain | Gary Todd from Xinzheng, China",
+  "source": "File:Pantheon (Roman Catholic Church of St. Mary & the Martyrs) (48424254421).jpg (statue, frontal) https://commons.wikimedia.org/wiki/File:Pantheon_(Roman_Catholic_Church_of_St._Mary_&_the_Martyrs)_(48424254421).jpg",
+  "method": "Pixal3D (MIT) coarse shape, Marigold V2 normals (Apache-2.0), Direct3D-V3 1.1 refinement (MIT), manifold booleans and quadric simplification"
+ },
+ {
+  "id": "umberto_goodness",
+  "height": 2.925,
+  "size": [
+   1.184,
+   0.475,
+   2.925
+  ],
+  "bounds": [
+   [
+    -0.592,
+    -0.475,
+    0.001
+   ],
+   [
+    0.592,
+    0.0,
+    2.926
+   ]
+  ],
+  "triangles": 90000,
+  "plinth": {
+   "included": false,
+   "height": 0.0
+  },
+  "origin": "back plane y = 0, bottom edge z = 0, centred in x",
+  "note": "wall figure with a flat back; the arm ends at the inscription pillar",
+  "source_images": [
+   "east_umberto_goodness_1.jpg"
+  ],
+  "licence": "CC BY-SA 4.0 | Jilligate",
+  "source": "File:Tombe delle Loro Maestà Umberto I e Margherita di Savoia, secondo Re e prima Regina d’Italia - Pantheon, Roma.jpg (detail) https://commons.wikimedia.org/wiki/File:Tombe_delle_Loro_Maest%C3%A0_Umberto_I_e_Margherita_di_Savoia,_secondo_Re_e_prima_Regina_d%E2%80%99Italia_-_Pantheon,_Roma.jpg",
+  "method": "Pixal3D (MIT) coarse shape, Marigold V2 normals (Apache-2.0), Direct3D-V3 1.1 refinement (MIT), manifold booleans and quadric simplification"
+ },
+ {
+  "id": "umberto_lion_head",
+  "height": 0.36,
+  "size": [
+   0.275,
+   0.24,
+   0.36
+  ],
+  "bounds": [
+   [
+    -0.138,
+    -0.24,
+    -0.0
+   ],
+   [
+    0.138,
+    0.0,
+    0.36
+   ]
+  ],
+  "triangles": 15000,
+  "plinth": {
+   "included": false,
+   "height": 0.0
+  },
+  "origin": "back plane y = 0, bottom edge z = 0, centred in x",
+  "note": "made after a frontal picture derived from the photograph",
+  "source_images": [
+   "lion_head_1.png"
+  ],
+  "licence": "Public domain | Jastrow (picture derived from the photograph)",
+  "source": "lion_head_1.png, derived from https://commons.wikimedia.org/wiki/File:Tomb_Umberto_I_Pantheon_2006.jpg",
+  "method": "Pixal3D (MIT) coarse shape, Marigold V2 normals (Apache-2.0), Direct3D-V3 1.1 refinement (MIT), manifold booleans and quadric simplification"
+ },
+ {
+  "id": "umberto_munificence",
+  "height": 2.95,
+  "size": [
+   0.977,
+   0.488,
+   2.95
+  ],
+  "bounds": [
+   [
+    -0.489,
+    -0.487,
+    -0.0
+   ],
+   [
+    0.488,
+    0.0,
+    2.95
+   ]
+  ],
+  "triangles": 90000,
+  "plinth": {
+   "included": false,
+   "height": 0.0
+  },
+  "origin": "back plane y = 0, bottom edge z = 0, centred in x",
+  "note": "wall figure with a flat back; the raised arm ends at the inscription pillar",
+  "source_images": [
+   "east_umberto_munificence_1.jpg"
+  ],
+  "licence": "CC BY-SA 4.0 | Jilligate",
+  "source": "File:Tombe delle Loro Maestà Umberto I e Margherita di Savoia, secondo Re e prima Regina d’Italia - Pantheon, Roma.jpg (detail) https://commons.wikimedia.org/wiki/File:Tombe_delle_Loro_Maest%C3%A0_Umberto_I_e_Margherita_di_Savoia,_secondo_Re_e_prima_Regina_d%E2%80%99Italia_-_Pantheon,_Roma.jpg",
+  "method": "Pixal3D (MIT) coarse shape, Marigold V2 normals (Apache-2.0), Direct3D-V3 1.1 refinement (MIT), manifold booleans and quadric simplification"
+ },
+ {
+  "id": "ve2_eagle",
+  "height": 1.39,
+  "size": [
+   3.632,
+   0.75,
+   1.39
+  ],
+  "bounds": [
+   [
+    -1.787,
+    -0.375,
+    0.01
+   ],
+   [
+    1.845,
+    0.375,
+    1.4
+   ]
+  ],
+  "triangles": 60000,
+  "plinth": {
+   "included": false,
+   "height": 0.0
+  },
+  "origin": "foot centre, z = 0",
+  "note": "eagle, wreath, fasces and ribbons; the sloped slab below belongs to the plate; flat back",
+  "source_images": [
+   "west_a_ve2_eagle_1.jpg"
+  ],
+  "licence": "CC0 | Wilfredo Rodríguez (Wilfredor)",
+  "source": "File:A closeup shot of an eagle statue made of stone in the Pantheon, Rome.jpg https://commons.wikimedia.org/wiki/File:A_closeup_shot_of_an_eagle_statue_made_of_stone_in_the_Pantheon,_Rome.jpg",
+  "method": "Pixal3D (MIT) coarse shape, Marigold V2 normals (Apache-2.0), Direct3D-V3 1.1 refinement (MIT), manifold booleans and quadric simplification"
+ },
+ {
+  "id": "wooden_crucifix",
+  "height": 1.62,
+  "size": [
+   1.671,
+   0.328,
+   1.62
+  ],
+  "bounds": [
+   [
+    -0.835,
+    -0.328,
+    -0.0
+   ],
+   [
+    0.835,
+    0.0,
+    1.62
+   ]
+  ],
+  "triangles": 52000,
+  "plinth": {
+   "included": false,
+   "height": 0.0
+  },
+  "origin": "back plane y = 0, bottom edge z = 0, centred in x",
+  "note": "Christ without cross; head reconstructed separately from an enlarged detail, crown of thorns modelled; the loincloth is the second file with the same origin",
+  "source_images": [
+   "crucifix_body.png"
+  ],
+  "licence": "CC0 | Wilfredo Rodríguez (Wilfredor) (brightened detail of the photograph)",
+  "source": "crucifix_body.png, derived from https://commons.wikimedia.org/wiki/File:Wooden_crucifix_from_the_15th_in_the_third_Chapel_of_the_Pantheon_Basilica_in_Rome_(original_raw).tif",
+  "method": "Pixal3D (MIT) coarse shape, Marigold V2 normals (Apache-2.0), Direct3D-V3 1.1 refinement (MIT), manifold booleans and quadric simplification"
+ },
+ {
+  "id": "wooden_crucifix_cloth",
+  "height": 0.474,
+  "size": [
+   0.336,
+   0.113,
+   0.474
+  ],
+  "bounds": [
+   [
+    -0.165,
+    -0.113,
+    0.533
+   ],
+   [
+    0.171,
+    0.0,
+    1.007
+   ]
+  ],
+  "triangles": 18000,
+  "plinth": {
+   "included": false,
+   "height": 0.0
+  },
+  "origin": "foot centre, z = 0",
+  "note": "loincloth, second part of wooden_crucifix with the same origin and scale (do not rescale it to its own height); made by the entry wooden_crucifix",
+  "source_images": [
+   "crucifix_body.png"
+  ],
+  "licence": "CC0 | Wilfredo Rodríguez (Wilfredor) (brightened detail of the photograph)",
+  "source": "crucifix_body.png, derived from https://commons.wikimedia.org/wiki/File:Wooden_crucifix_from_the_15th_in_the_third_Chapel_of_the_Pantheon_Basilica_in_Rome_(original_raw).tif",
+  "method": "Pixal3D (MIT) coarse shape, Marigold V2 normals (Apache-2.0), Direct3D-V3 1.1 refinement (MIT), manifold booleans and quadric simplification"
+ }
+]

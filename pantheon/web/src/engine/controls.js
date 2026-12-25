@@ -2,6 +2,7 @@ import * as THREE from 'three';
 
 const EYE = 1.68;
 const BODY = 0.38;
+const WAIST = 0.85;
 const MOVE_KEYS = { KeyW: [0, 0, 1], KeyS: [0, 0, -1], KeyA: [-1, 0, 0], KeyD: [1, 0, 0], Space: [0, 1, 0], ShiftLeft: [0, -1, 0], ShiftRight: [0, -1, 0] };
 const LOOK_KEYS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
 const TEXT_FIELDS = 'input, textarea, select, [contenteditable]';
@@ -46,16 +47,32 @@ export class CollisionField {
   }
 }
 
-export function groundHeight(x, z) {
+export class Terrain {
+  constructor(grid) {
+    Object.assign(this, grid);
+  }
+
+  height(x, z) {
+    const last = this.count - 1.001;
+    const u = THREE.MathUtils.clamp((x - this.low) / this.spacing, 0, last);
+    const v = THREE.MathUtils.clamp((z - this.low) / this.spacing, 0, last);
+    const [i, j] = [Math.floor(u), Math.floor(v)];
+    const at = i + j * this.count;
+    const row = (k) => this.heights[k] + (this.heights[k + 1] - this.heights[k]) * (u - i);
+    return (row(at) + (row(at + this.count) - row(at)) * (v - j)) / 100;
+  }
+}
+
+function groundHeight(x, z, terrain) {
   const onPodium = Math.hypot(x, z) < 27 || (Math.abs(x) < 17.1 && z > 20 && z < 49.6);
   if (onPodium) return 0;
   const step = Math.max(Math.abs(x) - 17.1, z - 49.6);
-  return z > 34 && step < 0.72 ? -0.45 * Math.min(Math.max(step, 0) / 0.7, 1) : -0.45;
+  return z > 34 && step < 0.72 ? -0.45 * Math.min(Math.max(step, 0) / 0.7, 1) : terrain.height(x, z);
 }
 
 export class Controls {
-  constructor(camera, element, state, collision) {
-    Object.assign(this, { camera, element, state, collision });
+  constructor(camera, element, state, collision, terrain) {
+    Object.assign(this, { camera, element, state, collision, terrain });
     this.yaw = 0;
     this.pitch = 0;
     this.targetYaw = 0;
@@ -258,15 +275,24 @@ export class Controls {
     const steps = Math.min(Math.ceil(travel.length() / 0.18), 40);
     for (let k = 0; k < steps; k++) {
       this.camera.position.addScaledVector(travel, 1 / steps);
-      if (!this.state.noclip) this.collision.push(this.camera.position, BODY, walking);
+      if (!this.state.noclip) this.#collide(walking);
     }
     if (walking) this.#walk(dt, wish.y > 0.5);
     this.#bound();
   }
 
+  #collide(walking) {
+    const { position } = this.camera;
+    this.collision.push(position, BODY, walking);
+    if (!walking) return;
+    position.y -= WAIST;
+    this.collision.push(position, BODY, true);
+    position.y += WAIST;
+  }
+
   #walk(dt, jump) {
     const { position } = this.camera;
-    const floor = groundHeight(position.x, position.z) + EYE;
+    const floor = groundHeight(position.x, position.z, this.terrain) + EYE;
     if (position.y > floor + 0.02) {
       this.fall -= 9.81 * dt;
       position.y = Math.max(position.y + this.fall * dt, floor);
@@ -281,7 +307,7 @@ export class Controls {
     const { position } = this.camera;
     const reach = Math.hypot(position.x, position.z);
     if (reach > 420) position.multiplyScalar(420 / reach);
-    position.y = THREE.MathUtils.clamp(position.y, groundHeight(position.x, position.z) + (this.state.noclip ? 0.25 : 0.42), 260);
+    position.y = THREE.MathUtils.clamp(position.y, groundHeight(position.x, position.z, this.terrain) + (this.state.noclip ? 0.25 : 0.42), 260);
   }
 }
 

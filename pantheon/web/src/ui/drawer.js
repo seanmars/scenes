@@ -4,6 +4,8 @@ import { VIEWS, HOTSPOTS, TOURS, TIMELINE } from '../content/index.js';
 import { DAY_PRESETS, WEATHERS, clock, dateLabel, monthOf, signed } from './format.js';
 import { sunAt, sunTimes } from './astronomy.js';
 import { createWidgets } from './widgets.js';
+import { createCredits } from './credits.js';
+import { ROTUNDA_R } from '../dims.json';
 
 export const TABS = [
   { id: 'tours', name: '導覽', latin: 'ITINERA' },
@@ -37,11 +39,12 @@ function toursPage({ commands, startTour }) {
 
 function pointsPage({ widgets, openHotspot }) {
   const groups = [...new Set(HOTSPOTS.map((point) => point.group))];
+  const isModern = (group) => HOTSPOTS.every((point) => point.group !== group || point.era === 'today');
   return [
     widgets.toggle('在畫面中標示解說點', 'layers.hotspots', { key: 'L' }),
     h('ul.evidence-key', { 'aria-label': '證據類別' }, EVIDENCE_KEYS.map(([name, kind]) => h(`li.${kind}`, {}, h('i'), h('span', { text: name })))),
     ...groups.flatMap((group) => [
-      heading(group),
+      heading(group, isModern(group) ? '只在今日顯示' : ''),
       h('div.rows', {}, HOTSPOTS.filter((point) => point.group === group).map((point) => button('row', point.title, () => openHotspot(point.id), {},
         h('b', { text: String(point.number) }), h('span', {}, h('strong', { text: point.title }), h('small.latin', { text: point.latin }))))),
     ]),
@@ -97,7 +100,7 @@ function skyPage({ app, widgets, bindings }) {
     heading('天氣'),
     widgets.choice('天氣', 'weather', WEATHERS.map(({ id, name }) => ({ id, name, icon: icon(id) })), { compact: true }),
     heading('光線'),
-    widgets.toggle('入夜自動點燈', 'lights.auto'),
+    widgets.toggle('入夜自動點燈', 'lights.auto', { note: '小堂的燈在今日全天點亮' }),
     widgets.slider('外部泛光燈', 'lights.flood', { min: 0, max: 1, step: 0.01, format: percent }),
     widgets.slider('室內燈光', 'lights.interior', { min: 0, max: 1, step: 0.01, format: percent }),
     widgets.slider('空氣中的光束', 'volumetric', { min: 0, max: 2, step: 0.05, format: percent }),
@@ -131,7 +134,7 @@ function surveyPage(context) {
     heading('剖面'),
     ...sectionControls(context),
     heading('測繪圖層'),
-    widgets.toggle('內切球', 'overlays.sphere', { key: 'M', note: '直徑 43.4 m, 底點碰到地面' }),
+    widgets.toggle('內切球', 'overlays.sphere', { key: 'M', note: `直徑 ${(ROTUNDA_R * 2).toFixed(2)} m, 底點碰到地面` }),
     widgets.toggle('尺寸線', 'overlays.dims', { note: '內徑, 淨高, 總高, 柱高, 圓眼' }),
     widgets.toggle('平面軸線', 'overlays.axes', { note: '16 等分, 柱環, 真北方向' }),
     widgets.toggle('太陽路徑', 'overlays.sunpath', { note: '當日軌跡, 光束與落點' }),
@@ -149,14 +152,15 @@ function settingsPage({ app, widgets, bindings, commands, openHelp }) {
     widgets.slider('視角寬度', 'fov', { min: 12, max: 100, step: 1, format: (value) => `${Math.round(value)}°` }),
     widgets.slider('滑鼠靈敏度', 'sensitivity', { min: 0.2, max: 3, step: 0.05, format: (value) => value.toFixed(2) }),
     widgets.toggle('反轉垂直視角', 'invertY'),
-    heading('畫面'),
+    heading('畫面', '貼圖大小在載入時決定'),
     widgets.choice('品質', 'quality', [{ id: 'auto', name: '自動' }, { id: 'low', name: '低' }, { id: 'medium', name: '中' }, { id: 'high', name: '高' }, { id: 'ultra', name: '極致' }]),
-    widgets.toggle('周圍街區', 'layers.city'),
+    widgets.toggle('周邊景物', 'layers.surroundings', { note: '噴泉, 路燈, 桌椅與樹木' }),
     heading('聲音'),
     widgets.toggle('靜音', 'muted'),
     widgets.slider('音量', 'volume', { min: 0, max: 1, step: 0.01, format: percent }),
     h('div.button-row', {}, button('line-button', '操作說明', openHelp), button('line-button', '全螢幕', commands.toggleFullscreen)),
     stats,
+    createCredits(app),
   ];
   const update = () => {
     const { fps, triangles, drawCalls } = app.stats;

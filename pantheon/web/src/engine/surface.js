@@ -1,6 +1,12 @@
 import * as THREE from 'three';
-import { COMMON, SHADOW, GI, BRDF } from './glsl.js';
+import { COMMON, SHADOW, GI, BRDF, glslFloat } from './glsl.js';
 import { materialSettings } from './materials.js';
+import { INNER_ZONES } from './view.js';
+import { DRUM_R, ROTUNDA_R, Z_SPRINGING, COFFER_COLUMNS, COFFER_ROWS_ELEVATION_DEG, COFFER_ROWS_WIDTH_RATIO } from '../dims.json';
+
+const COFFER_ROWS = COFFER_ROWS_ELEVATION_DEG.map(([low, high], k) => `vec3(${[low, high, COFFER_ROWS_WIDTH_RATIO[k]].map(glslFloat).join(', ')})`);
+const COFFER_LIMITS = COFFER_ROWS_ELEVATION_DEG.slice(1).map(([low], k) => (low + COFFER_ROWS_ELEVATION_DEG[k][1]) / 2);
+const cofferRow = COFFER_LIMITS.map((limit, k) => `elevation < ${glslFloat(limit)} ? ${COFFER_ROWS[k]} : `).join('') + COFFER_ROWS.at(-1);
 
 const VERTEX = /* glsl */ `
 in vec4 packed;
@@ -52,6 +58,7 @@ uniform float uMetal;
 uniform float uPorosity;
 uniform float uBump;
 uniform float uDetailAmount;
+uniform float uSheen;
 uniform float uInner;
 uniform float uTime;
 uniform float uWet;
@@ -59,10 +66,11 @@ uniform float uPuddle;
 uniform float uRain;
 uniform float uSnow;
 uniform float uEraLevel;
+uniform float uFurnishing;
 uniform vec4 uSection;
 uniform float uMirrorY;
-uniform float uNightWindows;
 uniform float uLampGlow;
+uniform float uLensGlow;
 
 float fbm(vec2 p) {
   return 0.62 * texture(uDetail, p * 0.125).a + 0.38 * texture(uDetail, mat2(0.8, 0.6, -0.6, 0.8) * p * 0.31 + 0.37).a;
@@ -110,17 +118,32 @@ void applyAntiquity(inout Surface s, vec3 texel, vec3 geometric) {
   vec3 albedo = s.albedo;
   float rough = s.rough, metal = s.metal;
   #if ERA_STYLE == 1
+  if (uInner > 0.5) {
+    bool upright = abs(geometric.y) < 0.2;
+    float along = dot(vWorld.xz, normalize(vec2(geometric.z, -geometric.x) + 1e-5));
+    vec2 slab = vec2(along / 1.18, vWorld.y / 2.36);
+    float tone = hash12(floor(slab + 0.5));
+    float veins = smoothstep(0.52, 0.78, fbm(vec2(along * 1.6 + tone * 7.0, vWorld.y * 0.9 - along * 0.7)));
+    float joint = max(groove(slab.x, 0.003), groove(slab.y, 0.0015));
+    vec3 marble = mix(vec3(0.66, 0.62, 0.59), vec3(0.34, 0.27, 0.32), veins * 0.75) * (0.88 + 0.2 * tone) * (1.0 - 0.6 * joint);
+    vec3 plaster = vec3(0.78, 0.74, 0.66) * (0.92 + 0.14 * fbm(vWorld.xz * 0.9 + vWorld.y));
+    albedo = upright ? marble : plaster;
+    rough = upright ? 0.26 : 0.72;
+    metal = 0.0;
+    s.normal = normalize(mix(s.normal, geometric, 0.92));
+  } else {
     float radius = length(vWorld.xz);
-    float along = radius > 26.5 && abs(geometric.y) < 0.6 ? atan(vWorld.x, vWorld.z) * 27.9 : (abs(geometric.x) > 0.6 ? vWorld.z : vWorld.x);
+    float along = radius > 26.5 && abs(geometric.y) < 0.6 ? atan(vWorld.x, vWorld.z) * ${glslFloat(DRUM_R)} : (abs(geometric.x) > 0.6 ? vWorld.z : vWorld.x);
     float course = vWorld.y / 0.92;
     float block = along / 1.86 + 0.5 * mod(floor(course + 0.5), 2.0);
-    bool drum = abs(radius - 27.9) < 1.3;
+    bool drum = abs(radius - ${glslFloat(DRUM_R)}) < 1.3;
     float flatWall = drum || max(abs(geometric.x), abs(geometric.z)) > 0.985 ? 1.0 : 0.0;
     float joint = max(groove(course, 0.022), groove(block, 0.011)) * flatWall * step(14.0, max(vWorld.y, drum ? 99.0 : 0.0) + (abs(vWorld.x) > 16.0 ? 99.0 : 0.0));
     float tone = hash12(vec2(floor(block + 0.5), floor(course + 0.5)));
     albedo = vec3(0.80, 0.77, 0.70) * (0.93 + 0.09 * tone) * (0.94 + 0.12 * fbm(vec2(along, vWorld.y) * 0.8)) * (1.0 - 0.38 * joint);
     rough = 0.62;
     s.normal = normalize(mix(s.normal, geometric, 0.85));
+  }
   #elif ERA_STYLE == 2
     albedo = vec3(0.94, 0.66, 0.30) * (0.82 + 0.35 * detail);
     metal = 1.0;
@@ -129,22 +152,22 @@ void applyAntiquity(inout Surface s, vec3 texel, vec3 geometric) {
     albedo = mix(vec3(0.80, 0.775, 0.72), texel * 1.35, 0.32) * vTint;
     rough = mix(s.rough, 0.45, 0.7);
   #elif ERA_STYLE == 4
-    vec3 q = vWorld - vec3(0.0, 21.7, 0.0);
+    vec3 q = vWorld - vec3(0.0, ${glslFloat(Z_SPRINGING)}, 0.0);
     float r = length(q);
     albedo = vec3(0.79, 0.75, 0.67) * (0.9 + 0.2 * detail);
-    if (r < 23.6 && r > 21.0 && vWorld.y > 21.0) {
-      float azimuth = atan(q.x, q.z) / 6.2831853 * 28.0;
+    if (r < ${glslFloat(ROTUNDA_R + 1.9)} && r > ${glslFloat(ROTUNDA_R - 0.7)} && q.y > -0.7) {
+      float azimuth = atan(q.x, q.z) / 6.2831853 * ${glslFloat(COFFER_COLUMNS)};
       float u = fract(azimuth + 0.5) - 0.5;
       float elevation = degrees(asin(q.y / r));
-      vec2 row = elevation < 16.2 ? vec2(5.0, 14.8) : elevation < 28.1 ? vec2(17.6, 26.8) : elevation < 38.9 ? vec2(29.5, 37.7) : elevation < 48.5 ? vec2(40.2, 47.4) : vec2(49.7, 55.7);
+      vec3 row = ${cofferRow};
       float v = (elevation - 0.5 * (row.x + row.y)) / (row.y - row.x);
-      vec2 local = vec2(u / 0.8, v);
+      vec2 local = vec2(u / row.z, v);
       float inside = step(max(abs(local.x), abs(local.y)), 0.27);
       vec3 blue = vec3(0.045, 0.10, 0.27) * (0.8 + 0.5 * fbm(vWorld.xz * 3.0));
       float reach = length(local) / 0.2;
       float petals = 0.72 + 0.28 * cos(atan(local.y, local.x) * 8.0);
       float star = 1.0 - smoothstep(petals - 0.05, petals + 0.05, reach);
-      float recess = smoothstep(0.35, 0.6, r - 21.75);
+      float recess = smoothstep(0.35, 0.6, r - ${glslFloat(ROTUNDA_R + 0.05)});
       albedo = mix(albedo, blue, inside * recess);
       albedo = mix(albedo, vec3(0.94, 0.66, 0.30), star * recess);
       metal = star * recess;
@@ -180,7 +203,7 @@ void applyWeather(inout Surface s, vec3 geometric) {
     s.albedo *= mix(1.0, mix(0.78, 0.42, uPorosity), wet * step(s.metal, 0.6));
     s.rough = mix(s.rough, mix(0.16, 0.34, uPorosity), wet * 0.85);
     float puddle = 0.0;
-    if (up > 0.97 && vWorld.y < 0.2) {
+    if (KIND != 4 && up > 0.97 && vWorld.y < 0.2) {
       float basin = fbm(vWorld.xz * 0.21) * 0.75 + 0.25 * fbm(vWorld.xz * 1.3);
       puddle = smoothstep(0.60 - 0.22 * uPuddle, 0.66 - 0.18 * uPuddle, basin) * exposed * smoothstep(0.15, 0.7, uPuddle);
     }
@@ -207,6 +230,7 @@ void applyWeather(inout Surface s, vec3 geometric) {
 }
 
 Surface readSurface() {
+  if (uFurnishing > 0.5 && uEraLevel > 0.01 && vWorld.y < uEraLevel - 1.6) discard;
 #ifndef UNCUT
   if (dot(uSection.xyz, vWorld) > uSection.w) discard;
 #endif
@@ -224,10 +248,21 @@ Surface readSurface() {
       s.flatShade = 1.0;
       return s;
     }
+    #if KIND < 3
     geometric = -geometric;
+    #endif
   }
   vec3 texel = texture(uAlbedo, vUv).rgb;
   vec3 packedSurface = texture(uSurface, vUv).rgb;
+  #if KIND == 4
+  vec2 turned = mat2(0.8, 0.6, -0.6, 0.8) * vUv * 0.37 + 0.31;
+  float patchwork = smoothstep(0.38, 0.62, texture(uDetail, vUv * 0.17).a);
+  texel = mix(texel, texture(uAlbedo, turned).rgb, patchwork * 0.75);
+  float near = smoothstep(420.0, 90.0, length(cameraPosition - vWorld));
+  float field = 0.42 * mix(0.5, fbm(vWorld.xz * 0.31), near) + 0.33 * fbm(mat2(0.79, 0.61, -0.61, 0.79) * vWorld.xz * 0.047) + 0.25 * fbm(mat2(0.33, 0.94, -0.94, 0.33) * vWorld.xz * 0.0071);
+  texel *= mix(vec3(0.70, 0.78, 0.74), vec3(1.30, 1.16, 1.06), smoothstep(0.36, 0.64, field));
+  packedSurface = mix(packedSurface, texture(uSurface, turned).rgb, patchwork * 0.75);
+  #endif
   vec2 slope = (packedSurface.rb * 2.0 - 1.0) * vec2(uBump, -uBump);
   float closeness = uDetailAmount * smoothstep(9.0, 1.2, length(cameraPosition - vWorld));
   float grain = 0.5;
@@ -241,33 +276,22 @@ Surface readSurface() {
   float macro = fbm(vWorld.xz * 0.13 + vWorld.y * 0.17);
   vec3 dirt = 1.0 - (1.0 - uDark) * vAux.y * (1.0 - 0.85 * step(0.001, uEraLevel) * step(vWorld.y, uEraLevel));
   s.albedo = texel * uGain * vTint * dirt * (0.93 + 0.14 * macro) * (0.88 + 0.24 * grain);
+  if (uSheen > 0.0) s.albedo = mix(s.albedo, sqrt(s.albedo) * 0.8, uSheen * pow(1.0 - saturate(dot(s.normal, normalize(cameraPosition - vWorld))), 3.0));
   s.rough = clamp(packedSurface.g * uRough.x + uRough.y + (grain - 0.5) * 0.12, 0.04, 1.0);
   s.mirror = abs(vWorld.y - uMirrorY) < 0.035 && geometric.y > 0.97 ? 1.0 : 0.0;
   s.rough *= mix(1.0, 0.72, s.mirror * uInner);
   applyAntiquity(s, texel, geometric);
 #if KIND == 1
-  float lit = step(vTint.r, uNightWindows) * step(0.02, vTint.r);
-  s.albedo = mix(vec3(0.02, 0.022, 0.025), mix(vec3(1.0, 0.58, 0.26), vec3(1.0, 0.76, 0.50), fract(vTint.r * 37.0)), lit);
-  s.glow = lit * (0.10 + 0.22 * fract(vTint.r * 91.0));
-  s.rough = 0.06;
-  s.metal = 0.0;
+  float lit = uInner > 0.5 ? uLensGlow : uLampGlow;
+  s.albedo = mix(vec3(0.75, 0.72, 0.65), uInner > 0.5 ? vec3(1.0, 0.84, 0.62) : vec3(1.0, 0.66, 0.34), lit);
+  s.glow = lit;
 #elif KIND == 2
-  s.albedo = mix(vec3(0.75, 0.72, 0.65), vec3(1.0, 0.66, 0.34), uLampGlow);
-  s.glow = uLampGlow;
-#elif KIND == 3
   vec2 q = vWorld.xz * 3.1;
   vec2 wave = vec2(valueNoise(q + uTime * vec2(0.9, 0.7)) - valueNoise(q.yx * 1.3 - uTime * vec2(0.8, 1.1)), valueNoise(q * 1.7 - uTime * 1.1) - valueNoise(q + 9.0 + uTime * 0.6));
   s.albedo = vec3(0.018, 0.034, 0.030);
   s.normal = normalize(geometric + 0.10 * vec3(wave.x, 0.0, wave.y));
   s.rough = 0.05;
   s.metal = 0.0;
-#elif KIND == 5
-  float pane = texture(uAlbedo, vUv).a;
-  float home = hash12(floor(vUv * 4.0) + floor(vWorld.xz / 23.0) * 7.0);
-  float burning = pane * step(home, uNightWindows) * step(0.02, vTint.r);
-  s.albedo = mix(mix(s.albedo, vec3(0.03), pane * 0.6), vec3(1.0, 0.66, 0.36), burning);
-  s.glow = burning * 0.16 * fract(home * 71.0);
-  applyWeather(s, geometric);
 #else
   applyWeather(s, geometric);
 #endif
@@ -285,7 +309,7 @@ void main() {
   Surface s = readSurface();
   outAlbedo = vec4(sqrt(saturate(s.albedo)), s.ao);
   outNormal = vec4(packNormal(s.normal), s.rough);
-  outMisc = vec4(s.metal, (uInner * 128.0 + s.flatShade * 64.0) / 255.0, sqrt(saturate(s.glow)), s.mirror);
+  outMisc = vec4(s.metal, (uInner * 128.0 + s.flatShade * 64.0 + (KIND >= 3 ? 32.0 : 0.0)) / 255.0, sqrt(saturate(s.glow)), s.mirror);
 }
 `;
 
@@ -324,11 +348,10 @@ void main() {
 }`;
 const TOP_FRAGMENT = 'in float vHeight; layout(location = 0) out vec4 outHeight; void main() { outHeight = vec4(vHeight, 0.0, 0.0, 1.0); }';
 
-const PLAIN_IN_ANTIQUITY = new Set(['roof_tile', 'brick_roman', 'lead_sheet']);
-
 export class SurfaceLibrary {
-  constructor(uniforms) {
+  constructor(uniforms, registry) {
     this.uniforms = uniforms;
+    this.registry = registry;
     this.cache = new Map();
     this.textures = new Map();
     this.white = pixel(255, 255, 255);
@@ -351,16 +374,15 @@ export class SurfaceLibrary {
     this.textures.set(name, { albedo, surface });
   }
 
-  get(name, inner, tinted, zone) {
-    const plain = zone === 'antiquity' && PLAIN_IN_ANTIQUITY.has(name);
-    const key = `${name}|${inner}|${tinted}|${plain}`;
-    if (!this.cache.has(key)) this.cache.set(key, this.#create(name, inner, tinted, plain));
+  get(name, zone, tinted) {
+    const key = `${name}|${INNER_ZONES.includes(zone) ? zone : 'outside'}|${tinted}`;
+    if (!this.cache.has(key)) this.cache.set(key, this.#create(name, zone, tinted));
     return this.cache.get(key);
   }
 
-  #create(name, inner, tinted, plain) {
-    const settings = materialSettings(name);
-    const maps = this.textures.get(settings.texture ?? name);
+  #create(name, zone, tinted) {
+    const settings = materialSettings(name, this.registry);
+    const maps = this.textures.get(name);
     const own = {
       uAlbedo: { value: maps?.albedo ?? this.white },
       uSurface: { value: maps?.surface ?? this.flat },
@@ -371,10 +393,12 @@ export class SurfaceLibrary {
       uPorosity: { value: settings.porosity },
       uBump: { value: settings.bump },
       uDetailAmount: { value: settings.detail },
-      uInner: { value: inner ? 1 : 0 },
+      uSheen: { value: settings.sheen },
+      uInner: { value: INNER_ZONES.includes(zone) ? 1 : 0 },
+      uFurnishing: { value: zone === 'furnishing' ? 1 : 0 },
     };
     const uniforms = Object.assign(Object.create(this.uniforms), own);
-    const defines = { ERA_STYLE: plain ? 0 : settings.era, KIND: settings.kind };
+    const defines = { ERA_STYLE: settings.era, KIND: settings.kind };
     if (tinted) defines.TINTED = '';
     if (settings.uncut) defines.UNCUT = '';
     const base = { glslVersion: THREE.GLSL3, vertexShader: VERTEX, defines, side: THREE.DoubleSide };

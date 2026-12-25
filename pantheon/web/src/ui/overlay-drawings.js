@@ -1,13 +1,10 @@
 import { AXIS_OFFSET, skyDirection, sunAt, sunTimes } from './astronomy.js';
 import { clock } from './format.js';
+import {
+  ROTUNDA_R as R, DRUM_R as DRUM, OCULUS_R, Z_OCULUS_INNER as OCULUS_LOW, Z_OCULUS_RIM as OCULUS_TOP, Z_SPRINGING as SPRINGING, EXEDRA_COLUMN_R as COLUMN_RING, Z_BLOCK_TOP, Z_PEDIMENT_APEX, Z_PIAZZA, PORTICO_COLUMN_H,
+} from '../dims.json';
 
 const RAD = Math.PI / 180;
-const R = 21.7;
-const DRUM = 27.9;
-const COLUMN_RING = 22.26;
-const OCULUS_R = 4.46;
-const OCULUS_LOW = 42.94;
-const OCULUS_TOP = 44.85;
 const GROUND = -0.38;
 const FLOOR = 0.05;
 export const SKY_RADIUS = 68;
@@ -17,6 +14,7 @@ const BRONZE = [0.88, 0.68, 0.4];
 const PORPHYRY = [0.89, 0.55, 0.48];
 const SUN = [1, 0.85, 0.55];
 
+const metres = (value, digits = 1) => value.toFixed(digits);
 const range = (count) => Array.from({ length: count + 1 }, (_, k) => k / count);
 const polar = (radius, azimuth, y) => [Math.sin(azimuth * RAD) * radius, y, Math.cos(azimuth * RAD) * radius];
 const flatCircle = (radius, y, count = 96) => range(count).map((t) => polar(radius, t * 360, y));
@@ -42,7 +40,7 @@ export function drawSphere(pen, labels) {
   labels.push(
     { text: '球心', position: [0, R, 0], offset: [14, 0], align: 'left', color: BRONZE, size: 13 },
     { text: '接地點', position: [0, FLOOR, 0], offset: [16, -4], align: 'left', color: BRONZE, size: 13 },
-    { text: '起拱線 = 球的赤道', position: polar(R, 212, R), offset: [0, 14], color: STONE, size: 13 },
+    { text: `球的赤道, 起拱線高出約 ${metres(SPRINGING - R)} m`, position: polar(R, 212, R), offset: [0, 14], color: STONE, size: 13 },
   );
 }
 
@@ -58,16 +56,16 @@ function dimension(pen, labels, a, b, text, { tick = [0, 0, 1], witness = [], of
 
 export function drawDimensions(pen, labels) {
   const side = { offset: [12, 0], align: 'left' };
-  dimension(pen, labels, [-R, R, 0], [R, R, 0], '內徑 43.4 m', { tick: [0, 1, 0], at: 0.3 });
-  dimension(pen, labels, [0, 0, 0], [0, R * 2, 0], '淨高 43.4 m', { tick: [1, 0, 0], at: 0.74, ...side });
-  dimension(pen, labels, polar(20.8, 242, 0), polar(20.8, 242, R), '圓筒牆 21.7 m', { tick: polar(1, 152, 0), at: 0.4, ...side });
-  dimension(pen, labels, [-OCULUS_R, OCULUS_LOW, 0], [OCULUS_R, OCULUS_LOW, 0], '圓眼 8.92 m', { tick: [0, 1, 0], offset: [0, -15] });
-  dimension(pen, labels, polar(R, 292.5, 1.3), polar(DRUM, 292.5, 1.3), '牆厚 6.2 m', { tick: [0, 1, 0] });
-  dimension(pen, labels, [0, -0.45, -35], [0, OCULUS_TOP, -35], '總高 45.3 m', { tick: [0, 0, 1], witness: [[[0, OCULUS_TOP, -6.3], [0, OCULUS_TOP, -35.8]]], ...side, at: 0.84 });
-  dimension(pen, labels, [0, -0.45, -32.2], [0, 31, -32.2], '圓筒牆外高 31.5 m', { tick: [0, 0, 1], witness: [[[0, 31, -29.1], [0, 31, -33]]], ...side, at: 0.6 });
-  dimension(pen, labels, [-DRUM, GROUND, -38], [DRUM, GROUND, -38], '外徑 55.8 m', { tick: [0, 0, 1], witness: [[[-DRUM, GROUND, 0], [-DRUM, GROUND, -38.8]], [[DRUM, GROUND, 0], [DRUM, GROUND, -38.8]]] });
-  dimension(pen, labels, [-18.6, 0, 48.3], [-18.6, 14.15, 48.3], '柱高 14.15 m', { tick: [0, 0, 1], witness: [[[-16.6, 14.15, 48.3], [-19.3, 14.15, 48.3]]], offset: [-12, 0], align: 'right' });
-  dimension(pen, labels, [19.8, -0.45, 50.4], [19.8, 24.95, 50.4], '山牆頂 25.4 m', { tick: [1, 0, 0], witness: [[[0, 24.95, 50.4], [20.6, 24.95, 50.4]]], ...side });
+  dimension(pen, labels, [-R, R, 0], [R, R, 0], `內徑 ${metres(R * 2, 2)} m`, { tick: [0, 1, 0], at: 0.3 });
+  dimension(pen, labels, [0, 0, 0], [0, SPRINGING + R, 0], `地面到假想球頂 ${metres(SPRINGING + R, 2)} m`, { tick: [1, 0, 0], at: 0.74, ...side });
+  dimension(pen, labels, polar(20.8, 242, 0), polar(20.8, 242, SPRINGING), `圓筒牆 ${metres(SPRINGING, 2)} m`, { tick: polar(1, 152, 0), at: 0.4, ...side });
+  dimension(pen, labels, [-OCULUS_R, OCULUS_LOW, 0], [OCULUS_R, OCULUS_LOW, 0], `圓眼 ${metres(OCULUS_R * 2, 2)} m`, { tick: [0, 1, 0], offset: [0, -15] });
+  dimension(pen, labels, polar(R, 292.5, 1.3), polar(DRUM, 292.5, 1.3), `牆厚 ${metres(DRUM - R)} m`, { tick: [0, 1, 0] });
+  dimension(pen, labels, [0, Z_PIAZZA, -35], [0, OCULUS_TOP, -35], `總高 ${metres(OCULUS_TOP - Z_PIAZZA)} m`, { tick: [0, 0, 1], witness: [[[0, OCULUS_TOP, -6.3], [0, OCULUS_TOP, -35.8]]], ...side, at: 0.84 });
+  dimension(pen, labels, [0, Z_PIAZZA, -32.2], [0, Z_BLOCK_TOP, -32.2], `圓筒牆外高 ${metres(Z_BLOCK_TOP - Z_PIAZZA)} m`, { tick: [0, 0, 1], witness: [[[0, Z_BLOCK_TOP, -29.1], [0, Z_BLOCK_TOP, -33]]], ...side, at: 0.6 });
+  dimension(pen, labels, [-DRUM, GROUND, -38], [DRUM, GROUND, -38], `外徑 ${metres(DRUM * 2)} m`, { tick: [0, 0, 1], witness: [[[-DRUM, GROUND, 0], [-DRUM, GROUND, -38.8]], [[DRUM, GROUND, 0], [DRUM, GROUND, -38.8]]] });
+  dimension(pen, labels, [-18.6, 0, 48.3], [-18.6, PORTICO_COLUMN_H, 48.3], `柱高 ${metres(PORTICO_COLUMN_H, 2)} m`, { tick: [0, 0, 1], witness: [[[-16.6, PORTICO_COLUMN_H, 48.3], [-19.3, PORTICO_COLUMN_H, 48.3]]], offset: [-12, 0], align: 'right' });
+  dimension(pen, labels, [19.8, Z_PIAZZA, 50.4], [19.8, Z_PEDIMENT_APEX, 50.4], `山牆頂 ${metres(Z_PEDIMENT_APEX - Z_PIAZZA)} m`, { tick: [1, 0, 0], witness: [[[0, Z_PEDIMENT_APEX, 50.4], [20.6, Z_PEDIMENT_APEX, 50.4]]], ...side });
   dimension(pen, labels, [-15.95, GROUND, 52.6], [15.95, GROUND, 52.6], '角柱中心距 31.9 m', { tick: [0, 0, 1], witness: [[[-15.95, GROUND, 50.6], [-15.95, GROUND, 53.4]], [[15.95, GROUND, 50.6], [15.95, GROUND, 53.4]]], offset: [0, -15] });
   dimension(pen, labels, [-33, GROUND, -29.9], [-33, GROUND, 50.3], '全長 80.2 m', { tick: [1, 0, 0], witness: [[[-7.6, GROUND, -29.9], [-33.8, GROUND, -29.9]], [[-18, GROUND, 50.3], [-33.8, GROUND, 50.3]]] });
 }
@@ -95,7 +93,7 @@ export function drawAxes(pen, labels) {
   labels.push(
     { text: '真北', position: polar(62, north, GROUND), offset: [0, 16], color: STONE },
     { text: '軸線偏西 5.5°', position: polar(56, north / 2, GROUND), offset: [0, 15], color: STONE, size: 13 },
-    { text: '柱環 44.5 m = 150 羅馬尺', position: polar(COLUMN_RING, 45, FLOOR), offset: [0, 14], color: BRONZE },
+    { text: `柱環 ${metres(COLUMN_RING * 2)} m, 約 150 羅馬尺`, position: polar(COLUMN_RING, 45, FLOOR), offset: [0, 14], color: BRONZE },
     { text: '16 等分', position: polar(12, 78, FLOOR), offset: [0, 12], color: STONE, size: 13 },
     { text: '推測: 內接正方形', position: [0, FLOOR, -half], offset: [0, 13], color: PORPHYRY },
     { text: '推測: 翻轉後定出門廊柱位', position: [0, FLOOR, half * 3], offset: [0, -13], color: PORPHYRY },
@@ -144,8 +142,8 @@ function firstSurface(point, direction) {
   const a = dx * dx + dz * dz;
   const b = px * dx + pz * dz;
   const wall = a > 1e-9 ? (-b + Math.sqrt(b * b - a * (px * px + pz * pz - R * R))) / a : Infinity;
-  if (py + wall * dy > R) {
-    const cy = py - R;
+  if (py + wall * dy > SPRINGING) {
+    const cy = py - SPRINGING;
     const half = b + cy * dy;
     return { t: -half + Math.sqrt(Math.max(0, half * half - (px * px + cy * cy + pz * pz - R * R))), surface: 'dome' };
   }

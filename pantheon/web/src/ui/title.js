@@ -1,5 +1,6 @@
 import { h, s, button, setText } from './dom.js';
 import { profilePoints, sectionPoints, toPath } from './drawing.js';
+import { ROTUNDA_R } from '../dims.json';
 
 const VIEW = { left: -60, top: -52, width: 100, height: 52.45 };
 const TRACE_START = 0.45;
@@ -8,7 +9,7 @@ export function createTitle({ onEnter }) {
   const profile = s('path.title-profile', { d: toPath(profilePoints()) });
   const section = sectionPoints().map((points) => s('path.title-section', { d: toPath(points) }));
   const drawing = s('svg.title-drawing', { viewBox: `${VIEW.left} ${VIEW.top} ${VIEW.width} ${VIEW.height}`, 'aria-hidden': 'true' },
-    profile, s('g.title-inner', {}, section, s('circle.title-sphere', { cy: -21.7, r: 21.7 })));
+    profile, s('g.title-inner', {}, section, s('circle.title-sphere', { cy: -ROTUNDA_R, r: ROTUNDA_R })));
   const ground = h('i.title-ground');
   const status = h('p.title-status', { role: 'status' }, h('span', { text: '載入中' }), h('b', { text: '0 %' }));
   const enter = button('enter', '進入', onEnter, { disabled: true }, h('span', { text: '進入' }));
